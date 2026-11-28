@@ -95,3 +95,56 @@ jobs:
           bash scripts/verify/feedback_path.sh
           bash scripts/verify/paper_path.sh
           bash scripts/verify/stale_market.sh
+
+  # Line coverage of the Rust test suite, reported to Codecov. Measured on the public repository
+  # only: a private working copy would spend its quota on a report no one reads. Codecov accepts
+  # the upload on the workflow's OIDC token, so no upload token is stored.
+  coverage:
+    if: github.repository == 'BijectiveLabs/bijective'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Allow unprivileged user namespaces
+        run: |
+          if sysctl -n kernel.apparmor_restrict_unprivileged_userns >/dev/null 2>&1; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+
+      - name: Install the pinned Rust toolchain with the coverage tools
+        run: |
+          set -euo pipefail
+          pinned=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          case "$pinned" in
+            *[!0-9.]* | "" | .* | *..* | *. )
+              echo "Rejected toolchain '$pinned': not a bare version." >&2
+              exit 1 ;;
+          esac
+          rustup toolchain install "$pinned" --profile minimal --component llvm-tools-preview
+          rustup default "$pinned"
+
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        with:
+          tool: cargo-llvm-cov@0.9.2
+
+      - name: Install the Python packages under test
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet --upgrade pip
+          for pkg in python/*/; do
+            python3 -m pip install --quiet -e "${pkg}[test]"
+          done
+
+      - name: Measure coverage
+        run: cargo llvm-cov --workspace --locked --lcov --output-path lcov.info
+
+      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          files: lcov.info
+          use_oidc: true
+          fail_ci_if_error: true
