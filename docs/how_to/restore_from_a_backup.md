@@ -1,6 +1,6 @@
 # Restore the store from a backup
 
-Platform-Version: 0.1.1
+Platform-Version: 0.1.2
 Drill: scripts/verify/restore_drill.sh
 Applies-To: recovery, and the periodic rehearsal of it
 

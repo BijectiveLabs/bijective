@@ -51,7 +51,7 @@ Inside that Linux, the release artefact is the shortest start: no Rust toolchain
 Ubuntu ships `python3`, which strategies need.
 
 ```bash
-v=0.1.1
+v=0.1.2
 a=$(uname -m)
 base=https://github.com/BijectiveLabs/bijective/releases/download/v$v
 curl -fsSLO $base/bijective-$v-linux-$a.tar.gz
@@ -63,9 +63,8 @@ export PATH="$PWD/bijective-$v-linux-$a/bin:$PATH"
 
 Then follow the [Quickstart](quickstart.md). Measured 2026-11-28 in WSL 2 on Windows 11 with the
 0.1.1 artefact: `bijective-backtest --new alpha.py` and `bijective-backtest alpha.py` completed in
-1.6 seconds, each run bounded in a scope the command made itself. Releases after 0.1.1 publish an
-artefact for `x86_64` and for `aarch64`. 0.1.1 has the `x86_64` one only, so an Arm machine on 0.1.1
-builds from source below.
+1.6 seconds, each run bounded in a scope the command made itself. From 0.1.2 each release publishes
+an artefact for `x86_64` and for `aarch64`. 0.1.1 has the `x86_64` one only.
 
 ## Build
 
@@ -78,6 +77,9 @@ cargo build --release
 The binaries are in `target/release/`.
 
 ## Python packages
+
+The strategy library is on PyPI from 0.1.2: `python3 -m pip install bijective-strategy`. From a
+source checkout:
 
 ```bash
 python3 -m pip install -e "python/bijective-strategy[test]"
