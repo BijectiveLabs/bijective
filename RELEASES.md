@@ -8,6 +8,10 @@ at `ghcr.io/bijectivelabs/bijective`. Verify an artefact before installing it wi
 
 ## Unreleased
 
+- **Strategy performance per day.** The performance format carries each UTC day's fills, realized,
+  fees and closed result, the largest day's share of the closed result and the result without that
+  day, within format 1: an entry without them still reads. The console lists the days in a new
+  `strategy-days` table and adds the two figures to `strategy-performance`.
 - **One command installs a release**:
   `curl -fsSL https://github.com/BijectiveLabs/bijective/releases/latest/download/install.sh | sh`.
   It installs for the user with no root and no build, refuses an archive that differs from its
