@@ -11,6 +11,7 @@
 use std::sync::{Arc, OnceLock};
 use std::time::Duration;
 
+use bijective_venue::contract::LinkFault;
 use bytes::{Bytes, BytesMut};
 use futures_util::{SinkExt, StreamExt};
 use sockudo_ws::deflate::parse_deflate_offer;
@@ -42,18 +43,43 @@ pub struct Limits {
 
 /// Why no connection was made, or a send failed. Each carries the cause as text for the log.
 #[derive(Debug, Clone, PartialEq, Eq)]
+/// Name resolution is its own step, so a DNS failure is classified by where it happened rather
+/// than by the wording of a system message.
 pub enum SocketError {
     Address(String),
+    Resolve(String),
+    Refused(String),
+    TimedOut,
     Connect(String),
     Tls(String),
     Handshake(String),
     Send(String),
 }
 
+impl SocketError {
+    /// The class an operator reads in the data engine's readiness.
+    #[must_use]
+    pub fn fault(&self) -> LinkFault {
+        match self {
+            Self::Resolve(detail) => LinkFault::NameNotResolved { detail: detail.clone() },
+            Self::Refused(detail) => LinkFault::Refused { detail: detail.clone() },
+            Self::TimedOut => LinkFault::TimedOut,
+            Self::Tls(detail) => LinkFault::Tls { detail: detail.clone() },
+            Self::Handshake(detail) => LinkFault::Upgrade { detail: detail.clone() },
+            Self::Address(detail) | Self::Connect(detail) | Self::Send(detail) => {
+                LinkFault::Other { detail: detail.clone() }
+            }
+        }
+    }
+}
+
 impl core::fmt::Display for SocketError {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         match self {
             Self::Address(why) => write!(f, "the address cannot be used: {why}"),
+            Self::Resolve(why) => write!(f, "the host name did not resolve: {why}"),
+            Self::Refused(why) => write!(f, "the connection was refused: {why}"),
+            Self::TimedOut => write!(f, "no connection: timed out"),
             Self::Connect(why) => write!(f, "no connection: {why}"),
             Self::Tls(why) => write!(f, "TLS failed: {why}"),
             Self::Handshake(why) => write!(f, "the websocket upgrade failed: {why}"),
@@ -152,14 +178,29 @@ impl Socket {
 pub async fn connect(url: &str, limits: Limits) -> Result<Socket, SocketError> {
     tokio::time::timeout(limits.connect_timeout, open(url, limits))
         .await
-        .map_err(|_| SocketError::Connect("timed out".into()))?
+        .map_err(|_| SocketError::TimedOut)?
+}
+
+/// The connected TCP stream, with each failure in its class: resolution, refusal, or other.
+async fn reach(target: &Target) -> Result<TcpStream, SocketError> {
+    let addresses: Vec<std::net::SocketAddr> =
+        tokio::net::lookup_host((target.host.as_str(), target.port))
+            .await
+            .map_err(|e| SocketError::Resolve(e.to_string()))?
+            .collect();
+    if addresses.is_empty() {
+        return Err(SocketError::Resolve(format!("{} has no address", target.host)));
+    }
+    TcpStream::connect(addresses.as_slice()).await.map_err(|e| match e.kind() {
+        std::io::ErrorKind::ConnectionRefused => SocketError::Refused(e.to_string()),
+        std::io::ErrorKind::TimedOut => SocketError::TimedOut,
+        _ => SocketError::Connect(e.to_string()),
+    })
 }
 
 async fn open(url: &str, limits: Limits) -> Result<Socket, SocketError> {
     let target = Target::parse(url)?;
-    let tcp = TcpStream::connect((target.host.as_str(), target.port))
-        .await
-        .map_err(|e| SocketError::Connect(e.to_string()))?;
+    let tcp = reach(&target).await?;
     // A venue frame waits on no coalescing timer.
     let _ = tcp.set_nodelay(true);
     let mut io: Transport =

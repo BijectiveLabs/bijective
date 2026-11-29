@@ -224,6 +224,9 @@ Each entry is one JSON object:
 | `unrealized`, `net`, `peak_net`, `drawdown`, `arrival_cost`, `arrival_cost_bps` | Exact decimals, or `null` where none could be made |
 | `fees_excluded` | Assets a fee was charged in other than the quote currency, left out of `fees` and `net` |
 | `markouts` | One object per horizon: `horizon_s`, `bps` (an exact decimal or `null`, positive in the fill's favour) and `fills` measured |
+| `days` | One object per UTC day the subject filled on, oldest first: `day` (`YYYY-MM-DD`, the venue's time where it publishes one), `fills`, and exact decimals `traded_notional`, `realized`, `fees` and `closed` (realized less fees) for that day's fills. Unrealized belongs to no day. Absent or `null` from a writer that reports no days |
+| `largest_day_share` | The largest day's share of the closed result by size (the largest day's absolute closed result over the sum of every day's), an exact decimal from 0 to 1, or `null` when every day closed at zero. Near 1, the result is one day's |
+| `closed_without_largest_day` | The closed result with the largest day taken out, an exact decimal, or `null` without days |
 | `source`, `through` | The control stream folded and the last position of it the entry reflects |
 | `at_ns` | The record's time the entry was concluded at, UTC nanoseconds as a decimal string |
 
@@ -236,4 +239,8 @@ Each entry is one JSON object:
   side (decision 0017 stage 2). Commands stay with the console's own mode.
 - The markout horizons the console shows are 1, 5, 10, 30 and 60 seconds
   (`bijective_console::performance::MARKOUT_HORIZONS_S`); a writer measures at those.
+- The days and the two figures drawn from them were added within format 1: a reader of format 1
+  accepts an entry without them, and the `strategy-days` table lists each day of the newest
+  entry per subject. They answer whether a result belongs to the record or to one day, the check
+  that showed one candidate's result was 72.5 percent a single day's.
 

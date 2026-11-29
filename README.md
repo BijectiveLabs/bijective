@@ -7,6 +7,8 @@
 ![Rust 1.97.1](https://img.shields.io/badge/rust-1.97.1-orange?logo=rust)
 ![Python 3.12 to 3.14](https://img.shields.io/badge/python-3.12%E2%80%933.14-3776ab?logo=python&logoColor=white)
 [![Release](https://img.shields.io/github/v/release/BijectiveLabs/bijective?include_prereleases)](https://github.com/BijectiveLabs/bijective/releases)
+[![PyPI](https://img.shields.io/pypi/v/bijective-strategy?label=pypi&logo=pypi&logoColor=white)](https://pypi.org/project/bijective-strategy/)
+[![Coverage](https://codecov.io/gh/BijectiveLabs/bijective/graph/badge.svg)](https://codecov.io/gh/BijectiveLabs/bijective)
 
 [![Website](https://img.shields.io/badge/WEBSITE-1f6feb?style=for-the-badge)](https://www.bijectivelabs.dev/bijective)
 [![Docs](https://img.shields.io/badge/DOCS-0e8a5f?style=for-the-badge)](https://docs.bijectivelabs.dev/bijective/)
@@ -18,7 +20,7 @@
   <tr><th>Branch</th><th>Version</th><th>Build</th></tr>
   <tr>
     <td><code>master</code></td>
-    <td>0.1.2, the latest release</td>
+    <td>0.1.3, the latest release</td>
     <td><a href="https://github.com/BijectiveLabs/bijective/actions/workflows/ci.yml"><img src="https://github.com/BijectiveLabs/bijective/actions/workflows/ci.yml/badge.svg?branch=master" alt="build"></a></td>
   </tr>
   <tr>
@@ -33,7 +35,7 @@
 | Linux (x86_64, aarch64)  | Directly, with systemd 250 or newer | [Installation](docs/getting_started/installation.md) |
 | Windows 10 or 11         | Inside WSL 2: `wsl --install -d Ubuntu` | [On your computer](docs/getting_started/installation.md#on-your-computer), [a node on a Windows workstation](docs/how_to/run_a_node_on_a_windows_workstation.md) |
 | macOS                    | Inside a Linux virtual machine: `brew install lima`, `limactl start` | [On your computer](docs/getting_started/installation.md#on-your-computer) |
-| Container                | Data and control engines, no strategy sandbox yet | [Containers](docs/concepts/deployment.md#containers) |
+| Container                | Every program, client strategies bounded inside the container (cgroup v2 host) | [Containers](docs/concepts/deployment.md#containers) |
 
 Every strategy run is bounded by the Linux kernel (cgroup v2 and namespaces). On Windows and macOS
 the platform therefore runs inside a Linux, the way container and cluster tools do, and a first
@@ -59,8 +61,8 @@ the node writes is documented, so everything it holds can be read without anythi
 
 ## Status
 
-Early development: version 0.1.2, and interfaces will change before 1.0. Status as of
-2026-11-28, with the evidence for each venue on its [integration page](docs/integrations/index.md).
+Early development: version 0.1.3, and interfaces will change before 1.0. Status as of
+2026-11-29, with the evidence for each venue on its [integration page](docs/integrations/index.md).
 
 | Area | State |
 |---|---|
@@ -78,7 +80,7 @@ Early development: version 0.1.2, and interfaces will change before 1.0. Status 
 | Market history from a client's CSV or JSON Lines file | Built for top-of-book rows (decision 0016, stage 1) |
 | Reconciliation, execution cost, failure detection | Reconciliation on a cadence and on venue reports, and an execution cost table against the book at the decision, built. Missing-event evaluation planned |
 | Operator console | Built: one console for every run mode (decision 0017), TLS with client certificates, signed commands, tables and an event stream for programs, OpenMetrics |
-| Deployment kit | Built: release artefact and systemd units verified, container composition from the same manifest. The release workflow publishes the artefact and the node image from a version tag |
+| Deployment kit | Built: release artefact and systemd units verified, container composition from the same manifest, a paper node in containers drilled on every change. The release workflow publishes the artefact and the node image from a version tag |
 
 ## Design commitments
 
@@ -157,7 +159,8 @@ scripts/measure/  Measurement scripts
 
 On Linux, run it directly. On Windows, run it inside WSL 2 (`wsl --install -d Ubuntu`). On macOS,
 run it inside a Linux virtual machine (`brew install lima`, `limactl start`, then `lima`). The
-release artefact needs no build: see [Installation](docs/getting_started/installation.md#on-your-computer).
+release artefact needs no build, and from 0.1.3 a release installs with one command: see
+[Installation](docs/getting_started/installation.md#on-your-computer).
 
 ```bash
 cargo build --release

@@ -33,3 +33,34 @@ fn an_extension_not_offered_fails_the_connection() {
     let answered = accepted_deflate(Some("x-webkit-deflate-frame"));
     assert!(matches!(answered, Err(SocketError::Handshake(_))), "{answered:?}");
 }
+
+fn attempt(url: &str) -> Result<Socket, SocketError> {
+    let runtime = tokio::runtime::Builder::new_current_thread().enable_all().build().expect("rt");
+    let limits = Limits { connect_timeout: Duration::from_secs(5), max_message_bytes: 1024 };
+    runtime.block_on(connect(url, limits))
+}
+
+/// `.invalid` never resolves (RFC 2606), with or without a network.
+#[test]
+fn a_host_name_that_does_not_resolve_is_classified_as_such() {
+    let failed = attempt("ws://bijective.invalid:80/").err().expect("no connection");
+    assert!(matches!(failed, SocketError::Resolve(_)), "{failed:?}");
+    assert!(matches!(failed.fault(), LinkFault::NameNotResolved { .. }));
+}
+
+/// A port nothing listens on, found by binding it and letting it go.
+#[test]
+fn a_refused_connection_is_classified_as_refused() {
+    let port =
+        std::net::TcpListener::bind("127.0.0.1:0").expect("bind").local_addr().unwrap().port();
+    let failed = attempt(&format!("ws://127.0.0.1:{port}/")).err().expect("no connection");
+    assert!(matches!(failed.fault(), LinkFault::Refused { .. }), "{failed:?}");
+}
+
+#[test]
+fn every_class_reads_as_the_cause_an_operator_fixes() {
+    assert_eq!(SocketError::TimedOut.fault(), LinkFault::TimedOut);
+    assert!(matches!(SocketError::Tls("x".into()).fault(), LinkFault::Tls { .. }));
+    assert!(matches!(SocketError::Handshake("x".into()).fault(), LinkFault::Upgrade { .. }));
+    assert!(matches!(SocketError::Send("x".into()).fault(), LinkFault::Other { .. }));
+}

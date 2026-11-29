@@ -47,11 +47,30 @@ lima
 The machine has the architecture of the Mac: `aarch64` on Apple silicon, `x86_64` on Intel.
 Everything below runs inside it.
 
-Inside that Linux, the release artefact is the shortest start: no Rust toolchain and no build.
-Ubuntu ships `python3`, which strategies need.
+Inside that Linux, one command installs a release for your user, with no root, no Rust toolchain
+and no build. Every release from 0.1.3 publishes the installer. For 0.1.2 and earlier, follow the
+steps by hand below:
 
 ```bash
-v=0.1.2
+curl -fsSL https://github.com/BijectiveLabs/bijective/releases/latest/download/install.sh | sh
+```
+
+It refuses a computer that is not Linux and names the fix, downloads the artefact for the
+machine's architecture and its SHA-256 digest, and refuses the artefact unless it matches the
+digest and, once unpacked, the manifest it carries (`bijective-deploy verify-artefact`). Only then
+does it move it to `~/.local/lib/bijective/<version>` and link each program into `~/.local/bin`. A
+failed step installs nothing, and a file in `~/.local/bin` that is not one of its links is never
+replaced. `BIJECTIVE_VERSION` installs another release and `BIJECTIVE_PREFIX` another prefix.
+Running it again repairs an installation. To read it before it runs, download it first
+(`curl -fsSLO .../install.sh`, then `sh install.sh`), and to check that the release workflow built
+it, `gh attestation verify install.sh --repo BijectiveLabs/bijective`. To remove it:
+`find ~/.local/bin -lname "$HOME/.local/lib/bijective/*" -delete` and
+`rm -rf ~/.local/lib/bijective`. Ubuntu ships `python3`, which strategies need.
+
+The same, by hand:
+
+```bash
+v=0.1.3
 a=$(uname -m)
 base=https://github.com/BijectiveLabs/bijective/releases/download/v$v
 curl -fsSLO $base/bijective-$v-linux-$a.tar.gz

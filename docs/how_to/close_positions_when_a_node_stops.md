@@ -1,6 +1,6 @@
 # Close positions when a node stops
 
-Platform-Version: 0.1.2
+Platform-Version: 0.1.3
 Drill: crates/control_engine/tests/unit/path_tests.rs
 Applies-To: any node trading live
 

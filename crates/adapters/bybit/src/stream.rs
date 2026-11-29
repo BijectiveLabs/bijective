@@ -75,6 +75,11 @@ pub async fn run_market_stream(
                 }
             }
 
+            Signal::Unreachable(fault) => {
+                if out.send(MarketEvent::Unreachable(fault)).await.is_err() {
+                    break;
+                }
+            }
             Signal::State(state) => {
                 if drops_books(&state) {
                     feed.reset();

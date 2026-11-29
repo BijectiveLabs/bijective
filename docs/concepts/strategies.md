@@ -212,7 +212,8 @@ runtime:
   run of the same probe to succeed, so the refusal cannot pass by accident.
 - **Memory bound.** A run that exceeds its memory limit is killed by the kernel and recorded.
 - **Time bound.** The supervisor owns the clock. A run that hangs without consuming CPU is still
-  ended, and ending a run ends its whole process group.
+  ended, and ending a run ends every process in its cgroup (`cgroup.kill`), which holds a process
+  that left the run's process group and does not need `kill(1)` on the host.
 - **No credentials** are reachable from inside a run.
 - **Refuses rather than degrades.** Each missing precondition is a distinct refusal, detected by
   attempting the operation rather than by reading a setting.

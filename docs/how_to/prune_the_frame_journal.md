@@ -1,6 +1,6 @@
 # Prune the frame journal
 
-Platform-Version: 0.1.2
+Platform-Version: 0.1.3
 Drill: scripts/verify/market_archive.sh
 Applies-To: a data engine node whose journal disk use must be bounded
 

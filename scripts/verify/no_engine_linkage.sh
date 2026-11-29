@@ -30,6 +30,8 @@ for pkg in json.load(sys.stdin)["packages"]:
 }
 
 status=0
+CARGO_ERRORS="$(mktemp)"
+trap 'rm -f "$CARGO_ERRORS"' EXIT
 
 # Walked, not globbed: the tree is nested, and a one-level glob once matched nothing while
 # still exiting clean.
@@ -38,9 +40,11 @@ while IFS= read -r manifest; do
     crate_dir="$(dirname "$manifest")"
     crate_name="${crate_dir#"${CRATE_ROOT}/"}"
 
-    if ! meta="$(cd "$crate_dir" && cargo metadata --offline --format-version 1 2>&1)"; then
+    # Standard error apart from the JSON: a cargo that waits on a lock another build holds says so
+    # there, and mixed in, that notice made the licence data unreadable.
+    if ! meta="$(cd "$crate_dir" && cargo metadata --offline --format-version 1 2>"$CARGO_ERRORS")"; then
         echo "FAIL  ${crate_name}: dependency tree could not be resolved, so linkage is UNVERIFIED"
-        echo "$meta" | sed 's/^/        /' | head -5
+        sed 's/^/        /' "$CARGO_ERRORS" | head -5
         status=1
         continue
     fi

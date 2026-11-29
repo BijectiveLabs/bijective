@@ -1,6 +1,6 @@
 # Check whether a node is up
 
-Platform-Version: 0.1.2
+Platform-Version: 0.1.3
 Drill: crates/deployment/tests/unit/tests.rs
 Applies-To: any running host
 

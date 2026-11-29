@@ -131,6 +131,13 @@ impl RunCgroup {
             .any(|count| count.trim() != "0"))
     }
 
+    /// Ends every process in the run's cgroup through `cgroup.kill` (Linux 5.14 and later). The
+    /// cgroup holds what a process group does not: a process that called `setsid`, and the work
+    /// `unshare --fork` leaves behind when its parent is killed on a host without `kill(1)`.
+    pub fn end_all(&self) -> std::io::Result<()> {
+        fs::write(self.dir.join("cgroup.kill"), "1")
+    }
+
     #[must_use]
     pub fn path(&self) -> &Path {
         &self.dir

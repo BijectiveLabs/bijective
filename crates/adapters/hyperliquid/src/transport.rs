@@ -8,7 +8,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use bijective_common::clock::Clock;
-use bijective_venue::contract::{ConnectionState, StreamRequest};
+use bijective_venue::contract::{ConnectionState, LinkFault, StreamRequest};
 use bijective_venue::normalise::Scale;
 use bijective_venue::resilience::SplitMix64;
 use bijective_venue_socket::{Inbound as Received, Limits, Socket};
@@ -27,6 +27,8 @@ pub enum Signal {
         parsed: Result<VenueMessage, ParseError>,
     },
     State(ConnectionState),
+    /// An attempt to connect failed, and why. Sent before the state it leads to.
+    Unreachable(LinkFault),
 }
 
 /// How long a handshake may take by default.
@@ -163,7 +165,12 @@ impl Connection {
                             *socket = Some(ws);
                             Event::Connected
                         }
-                        Err(_) => Event::ConnectFailed,
+                        Err(failure) => {
+                            if out.send(Signal::Unreachable(failure.fault())).await.is_err() {
+                                return false;
+                            }
+                            Event::ConnectFailed
+                        }
                     };
                     let follow = self.session.step(event, elapsed_ns(base));
                     queue.extend(follow);

@@ -59,6 +59,69 @@ else
     fail "the recorder and the verifier disagree: ${out}"
 fi
 
+# The installer as the release workflow publishes it (the version written in), installing this
+# artefact from a release directory laid out as the published one: archive, digest, version path.
+NAME="bijective-${VERSION}-linux-$(uname -m)"
+RELEASES="${WORK}/releases"
+mkdir -p "${RELEASES}/v${VERSION}"
+cp -r "$ART" "${WORK}/${NAME}"
+tar -C "$WORK" -czf "${RELEASES}/v${VERSION}/${NAME}.tar.gz" "$NAME"
+(cd "${RELEASES}/v${VERSION}" && sha256sum "${NAME}.tar.gz" > "${NAME}.tar.gz.sha256")
+sed "s/@VERSION@/${VERSION}/" "${CORE}/scripts/release/install.sh" > "${WORK}/install.sh"
+
+install_into() { # <prefix> [releases]
+    BIJECTIVE_RELEASES="file://${2:-$RELEASES}" BIJECTIVE_PREFIX="$1" sh "${WORK}/install.sh" 2>&1
+}
+
+PREFIX="${WORK}/prefix"
+if out="$(install_into "$PREFIX")" \
+    && [ "$(readlink "${PREFIX}/bin/bijective-backtest")" = "${PREFIX}/lib/bijective/${VERSION}/bin/bijective-backtest" ]; then
+    say "PASS  the installer verified the release and linked its programs into a prefix, with no root"
+else
+    fail "the installer did not install the release: $(printf '%s' "$out" | tail -2)"
+fi
+mkdir -p "${WORK}/first"
+if (cd "${WORK}/first" && "${PREFIX}/bin/bijective-backtest" --new alpha.py >/dev/null 2>&1) \
+    && [ -x "${WORK}/first/alpha.py" ]; then
+    say "PASS  a linked program finds the Python library of its release"
+else
+    fail "bijective-backtest --new alpha.py did not write a strategy through the installed link"
+fi
+if out="$(install_into "$PREFIX")"; then
+    say "PASS  installing the same version again replaces it, so the installer also repairs"
+else
+    fail "a second install of the same version failed: $(printf '%s' "$out" | tail -1)"
+fi
+
+cp -r "$RELEASES" "${WORK}/tampered"
+printf 'x' >> "${WORK}/tampered/v${VERSION}/${NAME}.tar.gz"
+out="$(install_into "${WORK}/prefix-tampered" "${WORK}/tampered")"
+if printf '%s' "$out" | grep -q 'does not match its published SHA-256' \
+    && [ ! -e "${WORK}/prefix-tampered/lib/bijective" ] && [ ! -e "${WORK}/prefix-tampered/bin" ]; then
+    say "PASS  an archive that differs from its digest is refused and nothing is installed"
+else
+    fail "a tampered archive was not refused cleanly: $(printf '%s' "$out" | tail -1)"
+fi
+
+mkdir -p "${WORK}/prefix-taken/bin"
+printf 'another program\n' > "${WORK}/prefix-taken/bin/bijective"
+out="$(install_into "${WORK}/prefix-taken")"
+if printf '%s' "$out" | grep -q 'is not a Bijective link' \
+    && [ "$(cat "${WORK}/prefix-taken/bin/bijective")" = "another program" ] \
+    && [ ! -e "${WORK}/prefix-taken/lib/bijective/${VERSION}" ]; then
+    say "PASS  a file another program owns in the prefix is left alone, and the install is refused"
+else
+    fail "the installer replaced or ignored a file it does not own: $(printf '%s' "$out" | tail -1)"
+fi
+
+if out="$(BIJECTIVE_PREFIX="${WORK}/prefix-unset" sh "${CORE}/scripts/release/install.sh" 2>&1)"; then
+    fail "the unpublished installer ran with no version named"
+elif printf '%s' "$out" | grep -q 'set BIJECTIVE_VERSION'; then
+    say "PASS  the installer as checked in names no version and asks for one"
+else
+    fail "the unpublished installer failed for another reason: $(printf '%s' "$out" | tail -1)"
+fi
+
 refused_for() { # <what> <expected fragment>
     local what="$1" fragment="$2" out
     out="$("$DEPLOY" verify-artefact "$ART" 2>&1)"

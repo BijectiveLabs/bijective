@@ -5,7 +5,7 @@
 //! The instant is the platform's, not the venue's. Untracked venue instants stay `Moment::NotTracked`.
 
 use bijective_serialization::codec::{ClassId, DecodeError, Reader, Writer, writer::EncodeError};
-use bijective_venue::contract::{ConnectionState, DegradedReason, Moment};
+use bijective_venue::contract::{ConnectionState, DegradedReason, LinkFault, Moment};
 
 pub const VERSION: u16 = 1;
 
@@ -110,6 +110,16 @@ pub fn decode(payload: &[u8]) -> Result<LinkTransition, DecodeError> {
     let at_ns = r.i128()?;
     r.finish()?;
     Ok(LinkTransition { state, at_ns })
+}
+
+/// What readiness says about the link: its state, and while it is not usable, why the last
+/// attempt to open it failed. A usable link drops the old cause, which no longer describes it.
+#[must_use]
+pub fn readiness_detail(state: &ConnectionState, fault: Option<&LinkFault>) -> String {
+    match fault {
+        Some(fault) if !state.is_usable() => format!("link {state:?}, last attempt: {fault}"),
+        _ => format!("link {state:?}"),
+    }
 }
 
 trait Pair {

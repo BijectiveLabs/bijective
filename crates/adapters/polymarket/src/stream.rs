@@ -52,6 +52,11 @@ pub async fn run(request: &StreamRequest, out: mpsc::Sender<MarketEvent>) -> Res
                 }
             }
 
+            Signal::Unreachable(fault) => {
+                if out.send(MarketEvent::Unreachable(fault)).await.is_err() {
+                    break;
+                }
+            }
             Signal::State(state) => {
                 // Any state but connected drops the books: nothing joins across a reconnect on this
                 // venue. The consumer hears of the gap before the next observation.

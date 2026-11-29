@@ -6,6 +6,39 @@ GitHub release with the artefact, its SHA-256 digest and the strategy library, a
 at `ghcr.io/bijectivelabs/bijective`. Verify an artefact before installing it with
 [Verify a release before installing it](docs/how_to/verify_a_release.md).
 
+## 0.1.3
+
+Before upgrading: the shipped manifest's data engine now reads its venue profile from
+`/etc/bijective/profiles/${BIJECTIVE_VENUE}.json`, the path the venue check already used. A node
+that runs the data engine from the shipped units needs its profile there. A node whose manifest
+names `--profile` itself is unaffected. Nothing in the event store changes: format 2 stays.
+
+- **Strategy performance per day.** The performance format carries each UTC day's fills, realized,
+  fees and closed result, the largest day's share of the closed result and the result without that
+  day, within format 1: an entry without them still reads. The console lists the days in a new
+  `strategy-days` table and adds the two figures to `strategy-performance`. The Bijective Pro
+  console shows the days, and arrival cost by venue and UTC hour as a heatmap. Its status bar and
+  Control window now write times in the browser's locale, as its panes already did, still in UTC.
+- **One command installs a release**:
+  `curl -fsSL https://github.com/BijectiveLabs/bijective/releases/latest/download/install.sh | sh`.
+  It installs for the user with no root and no build, refuses an archive that differs from its
+  digest or its manifest before anything is installed, and links the programs into `~/.local/bin`
+  ([installation](docs/getting_started/installation.md#on-your-computer)). The release publishes
+  it with build provenance.
+- **A node runs in containers.** The strategy engine's service starts behind an entry step that
+  hands it a cgroup subtree and then drops every privilege, so client strategies run bounded in a
+  container ([containers](docs/concepts/deployment.md#containers)). The image carries Python, the
+  strategy library and the operator CLI. `scripts/verify/container.sh` and the CI `container` job
+  run a paper node in containers on every change.
+- **The shipped manifest's data engine starts.** It named no `--profile`, which the data engine
+  requires, so the shipped unit and service refused at start. It now reads
+  `/etc/bijective/profiles/${BIJECTIVE_VENUE}.json`, the path the venue check already used. The
+  strategy engine is given `--python-path /opt/bijective/lib/python`.
+- **Readiness names why a venue link did not open:** the host name did not resolve, the connection
+  was refused, nothing answered, TLS failed or the upgrade failed. It said only `link Disconnected`.
+- **Ending a run ends every process in its cgroup** (`cgroup.kill`), including one that left the
+  run's process group, and no longer depends on `kill(1)`, which the image does not hold.
+
 ## 0.1.2
 
 - **A stale market refuses market orders too.** A market order on a flat book was placed on a

@@ -29,7 +29,8 @@ fn every_program_is_a_service_that_runs_its_manifest_binary() {
     for program in &d.programs {
         let block = section(&text, &program.name);
         assert!(
-            block.contains(&format!("entrypoint: [{:?}]", program.binary)),
+            block.contains(&format!("{:?}]", program.binary))
+                && block.contains("    entrypoint: ["),
             "{} does not run {}",
             program.name,
             program.binary
@@ -77,4 +78,39 @@ fn a_writable_path_is_a_named_volume_shared_by_the_programs_that_declare_it() {
     assert!(text.contains("- var-lib-bijective-store:/var/lib/bijective/store"));
     assert!(text.contains("- run-bijective:/run/bijective"));
     assert_eq!(text.matches("\n  var-lib-bijective-store: {}").count(), 1);
+}
+
+/// A container is not given a cgroup subtree: the supervisor's service starts as root with the
+/// five capabilities that hand one over, and the entry step drops them all, the bounding set
+/// included, before the supervisor runs. No other service holds a capability or starts as root.
+#[test]
+fn only_the_delegating_program_starts_with_the_capabilities_to_hand_over_its_subtree() {
+    let text = composed();
+    let supervisor = section(&text, "strategy-engine");
+    assert!(supervisor.contains(
+        "entrypoint: [\"/opt/bijective/bin/bijective-cgroup-delegate\", \"/opt/bijective/bin/bijective-strategy-engine\"]"
+    ));
+    assert!(supervisor.contains("    user: \"0\"\n"));
+    assert!(supervisor.contains("    cgroup: private\n"));
+    assert!(
+        supervisor.contains(
+            "cap_add:\n      - CHOWN\n      - SETGID\n      - SETPCAP\n      - SETUID\n      - SYS_ADMIN\n"
+        )
+    );
+    assert!(supervisor.contains("- apparmor=unconfined"));
+    for other in ["data-engine", "control-engine", "operational-host"] {
+        let block = section(&text, other);
+        assert!(!block.contains("cap_add:"), "{other} holds a capability");
+        assert!(!block.contains("user:"), "{other} starts as another user");
+        assert!(!block.contains("apparmor"), "{other} leaves its confinement");
+    }
+}
+
+/// Inside a container the subtree is the one the entry step made, not one the operator names.
+#[test]
+fn the_supervisor_bounds_runs_under_the_subtree_its_entry_step_made() {
+    let supervisor = section(&composed(), "strategy-engine");
+    assert!(supervisor.contains("\"--cgroup-root\", \"/sys/fs/cgroup/bijective\""));
+    assert!(!supervisor.contains("BIJECTIVE_CGROUP_ROOT"));
+    assert!(supervisor.contains("\"--python-path\", \"/opt/bijective/lib/python\""));
 }

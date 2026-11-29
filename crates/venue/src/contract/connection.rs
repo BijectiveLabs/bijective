@@ -117,6 +117,43 @@ impl core::fmt::Display for ConnectionState {
     }
 }
 
+/// Why an attempt to open the link failed, classified where the transport saw it. Carried beside
+/// the state, not in it: `Disconnected` is the same state whatever the cause, and an operator
+/// needs the cause to choose the fix (finding 2026-11-27: an image without trust roots read only
+/// `link Disconnected`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum LinkFault {
+    /// The venue's host name did not resolve: DNS, or no network at all.
+    NameNotResolved { detail: String },
+    /// The host answered and refused the connection.
+    Refused { detail: String },
+    /// Nothing answered within the connect bound.
+    TimedOut,
+    /// The TLS session could not be set up: trust roots, certificate or protocol.
+    Tls { detail: String },
+    /// Connected, and the websocket upgrade failed.
+    Upgrade { detail: String },
+    /// Any other transport failure, in the system's own words.
+    Other { detail: String },
+}
+
+impl core::fmt::Display for LinkFault {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            LinkFault::NameNotResolved { detail } => {
+                write!(f, "the venue's host name did not resolve ({detail})")
+            }
+            LinkFault::Refused { detail } => {
+                write!(f, "the venue refused the connection ({detail})")
+            }
+            LinkFault::TimedOut => write!(f, "the venue did not answer within the connect bound"),
+            LinkFault::Tls { detail } => write!(f, "TLS failed ({detail})"),
+            LinkFault::Upgrade { detail } => write!(f, "the websocket upgrade failed ({detail})"),
+            LinkFault::Other { detail } => write!(f, "no connection ({detail})"),
+        }
+    }
+}
+
 /// Continuity travels with the state so a caller cannot take the connection and forget to ask.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Reconnected {

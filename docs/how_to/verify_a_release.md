@@ -1,6 +1,6 @@
 # Verify a release before installing it
 
-Platform-Version: 0.1.2
+Platform-Version: 0.1.3
 Drill: scripts/verify/release.sh
 Applies-To: any host, before the first install and before every upgrade
 
@@ -25,8 +25,12 @@ refused - a manifest that only checks what it names permits anything to be added
    Copy the release artefact to the host. **Nothing is fetched at install time** - no package
    index, no image registry, no download.
 2. Run `bijective-deploy verify-artefact <artefact-dir>`.
-3. A pass reports how many files were verified. **Any failure stops the install**; it is not a
+3. A pass reports how many files were verified. **Any failure stops the install**. It is not a
    warning to note and continue past.
+
+On a workstation, the installer ([Installation](../getting_started/installation.md#on-your-computer))
+checks the archive against its published digest and runs step 2 itself before it installs
+anything. A node is installed from a copied artefact as above.
 
 ## If it refuses
 

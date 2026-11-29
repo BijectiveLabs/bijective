@@ -68,3 +68,24 @@ fn each_venue_opens_its_own_link_stream() {
     drop(second);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// The readiness an operator reads while the link is down names why the last attempt failed.
+#[test]
+fn a_link_that_is_down_says_why_its_last_attempt_failed() {
+    let fault = LinkFault::Tls { detail: "this host holds no root certificate".into() };
+    let said = readiness_detail(&ConnectionState::Disconnected, Some(&fault));
+    assert!(said.starts_with("link Disconnected"), "{said}");
+    assert!(
+        said.contains("last attempt: TLS failed (this host holds no root certificate)"),
+        "{said}"
+    );
+}
+
+/// A cause from before the link came up is history, not the present.
+#[test]
+fn a_usable_link_carries_no_old_fault() {
+    let fault = LinkFault::TimedOut;
+    let up = ConnectionState::Connected { since: Moment::NotTracked };
+    assert_eq!(readiness_detail(&up, Some(&fault)), "link Connected { since: NotTracked }");
+    assert_eq!(readiness_detail(&ConnectionState::Connecting, None), "link Connecting");
+}
