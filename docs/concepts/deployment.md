@@ -61,7 +61,8 @@ strategy. It also sets what the manifest leaves to the operator (`BIJECTIVE_VENU
 engine's `--endpoint` and `--instruments` in place of the shipped `--recording`.
 `scripts/verify/container.sh` writes a complete one for a paper node, on the public market named
 by `BIJECTIVE_VENUE`, `BIJECTIVE_INSTRUMENT`, `BIJECTIVE_RULES_ENDPOINT` and
-`BIJECTIVE_STREAM_ENDPOINT`, as for the first run.
+`BIJECTIVE_STREAM_ENDPOINT` as for the first run, with `BIJECTIVE_SETTLES_IN` for a venue whose
+rules name no settlement currency.
 
 ### The strategy engine in a container
 
@@ -94,7 +95,8 @@ On Docker Desktop 29.0 (Windows 11, WSL 2 backend, cgroup v2), 2026-11-29, by
   operator CLI, the programs, `python3` from the distribution with no package installer, and the
   strategy library at `/opt/bijective/lib/python`.
 - With a profile drafted from the venue's published rules (`bijective-profile`), the data engine on
-  the Bybit public linear stream (ETHUSDT), the control engine in paper mode, the
+  the Bybit public linear stream (ETHUSDT) and again on the Hyperliquid ETH perpetual, the
+  control engine in paper mode, the
   strategy engine and the operational host each reported `ready` in their containers, under a
   read-only root.
 - A Python strategy ran bounded in a cgroup of its own under the handed-over subtree
@@ -104,7 +106,9 @@ On Docker Desktop 29.0 (Windows 11, WSL 2 backend, cgroup v2), 2026-11-29, by
 - A data engine aimed at a host that does not resolve said so in its readiness:
   `link not open, last attempt: the venue's host name did not resolve (...)`.
 
-The CI workflow runs the same drill on every change (`container` job). On a Linux host with
+The CI workflow runs the same drill on every change (`container` job), on the Hyperliquid ETH
+perpetual: Bybit's rules endpoint answered the hosted runners with something other than its API,
+so the profile could not be drafted there. On a Linux host with
 AppArmor the drill is the measurement: the composition lifts the confinement for the strategy
 engine's service because the container default denies the remount.
 
