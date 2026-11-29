@@ -1,0 +1,61 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Bijective Labs
+
+# Entry step for a program that bounds work in a cgroup v2 subtree of its own, inside a container.
+# A container is given no subtree, and the init system that would delegate one on a host is absent.
+# This step does what that delegation does, then runs the program with no privilege at all:
+#   1. remounts the container's own cgroup tree writable (CAP_SYS_ADMIN),
+#   2. moves every process of the container into a leaf, so the root may enable controllers,
+#   3. makes /sys/fs/cgroup/bijective with the memory and pids controllers and gives it to the
+#      program's user (CAP_CHOWN), with the program's own leaf inside it,
+#   4. changes to that user with no capability and an empty bounding set (CAP_SETUID, CAP_SETGID,
+#      CAP_SETPCAP), so nothing the program starts can regain one.
+# Refuses, and says how to fix it, when a step is not permitted: a program started without its
+# subtree would refuse every run later with a less useful reason.
+# Usage: bijective-cgroup-delegate <program> [argument ...]
+
+set -eu
+
+ROOT=/sys/fs/cgroup
+TREE="${ROOT}/bijective"
+RUNS_AS=10001
+
+refuse() {
+    printf 'bijective-cgroup-delegate: %s\n' "$1" >&2
+    printf 'bijective-cgroup-delegate: %s\n' "$2" >&2
+    exit 111
+}
+
+[ "$#" -ge 1 ] || refuse "no program was named" "name the program and its arguments"
+[ "$(id -u)" = 0 ] || refuse "this step runs as root and drops to uid ${RUNS_AS} itself" \
+    "set user: \"0\" for this service, as bijective-deploy compose writes it"
+[ -f "${ROOT}/cgroup.controllers" ] || refuse "${ROOT} is not a cgroup v2 tree" \
+    "use a host with cgroup v2 (the unified hierarchy) and cgroup: private for this service"
+
+if ! mount -o remount,rw "$ROOT" 2>/dev/null; then
+    refuse "the container may not remount its cgroup tree writable" \
+        "give this service cap_add SYS_ADMIN and security_opt apparmor=unconfined, as bijective-deploy compose writes it, or run the program under the host's init system"
+fi
+
+mkdir -p "${ROOT}/init" "${TREE}/supervisor"
+while read -r pid; do
+    # A process that ended since the list was read cannot be moved, and need not be.
+    printf '%s' "$pid" > "${ROOT}/init/cgroup.procs" 2>/dev/null || true
+done < "${ROOT}/cgroup.procs"
+
+if ! printf '+memory +pids' > "${ROOT}/cgroup.subtree_control" \
+    || ! printf '+memory +pids' > "${TREE}/cgroup.subtree_control"; then
+    refuse "the memory and pids controllers could not be delegated under ${TREE}" \
+        "the host must give containers the memory and pids controllers (cgroup v2, cgroup: private)"
+fi
+
+# The directory and the three files a delegatee writes, as the kernel documents delegation
+# (Documentation/admin-guide/cgroup-v2.rst, Delegation Containment). The subtree's own limits stay
+# root's, so the program cannot lift them.
+chown "${RUNS_AS}:${RUNS_AS}" "$TREE" "${TREE}/cgroup.procs" "${TREE}/cgroup.threads" \
+    "${TREE}/cgroup.subtree_control"
+printf '%s' "$$" > "${TREE}/supervisor/cgroup.procs"
+
+exec setpriv --reuid="$RUNS_AS" --regid="$RUNS_AS" --clear-groups \
+    --inh-caps=-all --bounding-set=-all --no-new-privs -- "$@"

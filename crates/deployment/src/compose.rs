@@ -14,6 +14,19 @@ use crate::manifest::{Deployment, Program, ProgramClass};
 
 const CREDENTIALS_DIRECTORY: &str = "/run/secrets";
 
+/// The image's entry step for a program that bounds work in a cgroup subtree of its own. A
+/// container is given none, so the step makes one, hands it to the program's user and drops every
+/// privilege before the program runs (`crates/deployment/container/bijective-cgroup-delegate`).
+const DELEGATE: &str = "/opt/bijective/bin/bijective-cgroup-delegate";
+
+/// The subtree the entry step makes. Inside a container it is not the operator's choice.
+const DELEGATED_ROOT: &str = "/sys/fs/cgroup/bijective";
+
+/// What the entry step needs and nothing more: remount the container's cgroup tree writable,
+/// give a subtree to the program's user, change to that user, and empty the bounding set so no
+/// later program can regain a capability.
+const DELEGATE_CAPABILITIES: [&str; 5] = ["CHOWN", "SETGID", "SETPCAP", "SETUID", "SYS_ADMIN"];
+
 fn quoted(text: &str) -> String {
     serde_json::to_string(text).unwrap_or_else(|_| "\"\"".to_string())
 }
@@ -70,9 +83,7 @@ pub fn compose(deployment: &Deployment) -> String {
 fn service(program: &Program, platform_version: &str) -> String {
     let mut out = format!("  {}:\n", program.name);
     out.push_str(&format!("    image: ${{BIJECTIVE_IMAGE:-bijective:{platform_version}}}\n"));
-    out.push_str(&format!("    entrypoint: [{}]\n", quoted(&program.binary)));
-    let arguments: Vec<String> = program.arguments.iter().map(|a| quoted(a)).collect();
-    out.push_str(&format!("    command: [{}]\n", arguments.join(", ")));
+    out.push_str(&invocation(program));
 
     if !program.after.is_empty() {
         let mut after: Vec<&str> = program.after.iter().map(String::as_str).collect();
@@ -89,9 +100,51 @@ fn service(program: &Program, platform_version: &str) -> String {
     out.push_str(&format!("    mem_limit: {}m\n", program.memory_max_mb));
     out.push_str("    read_only: true\n    tmpfs:\n      - /tmp\n");
     out.push_str("    cap_drop:\n      - ALL\n    security_opt:\n      - no-new-privileges:true\n");
+    if program.delegates_cgroup {
+        out.push_str(&delegation());
+    }
     out.push_str(&mounts(program));
     if program.class == ProgramClass::Operational {
         out.push_str("    profiles: [\"operational\"]\n");
+    }
+    out
+}
+
+/// The entrypoint and command. A delegating program runs behind the entry step, under the subtree
+/// that step makes.
+fn invocation(program: &Program) -> String {
+    let mut entrypoint = Vec::new();
+    if program.delegates_cgroup {
+        entrypoint.push(quoted(DELEGATE));
+    }
+    entrypoint.push(quoted(&program.binary));
+    let arguments: Vec<String> = program
+        .arguments
+        .iter()
+        .map(|argument| {
+            if program.delegates_cgroup {
+                quoted(&argument.replace("${BIJECTIVE_CGROUP_ROOT}", DELEGATED_ROOT))
+            } else {
+                quoted(argument)
+            }
+        })
+        .collect();
+    format!(
+        "    entrypoint: [{}]\n    command: [{}]\n",
+        entrypoint.join(", "),
+        arguments.join(", ")
+    )
+}
+
+/// Root at start with the capabilities the entry step spends, and none once it is done. AppArmor
+/// confinement is lifted because the container default denies the remount: the entry step is the
+/// only code that runs before the privileges are dropped, and it is part of the image.
+fn delegation() -> String {
+    let mut out =
+        String::from("      - apparmor=unconfined\n    user: \"0\"\n    cgroup: private\n");
+    out.push_str("    cap_add:\n");
+    for capability in DELEGATE_CAPABILITIES {
+        out.push_str(&format!("      - {capability}\n"));
     }
     out
 }
