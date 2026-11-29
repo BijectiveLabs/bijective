@@ -72,8 +72,7 @@ It reflects the tree as of 2026-11-29.
 
 In this order. The venues in item 6 start once items 1 to 5 are built and in production.
 
-1. **Console.** The lifecycle and accounts views, and number and date formats that follow the
-   operator's locale.
+1. **Console.** The lifecycle and accounts views.
 2. **Hyperliquid and Polymarket against the venue.** Their execution and venue evidence exercised
    end to end, as Bybit and Alpaca are.
 3. **Replay of a paper or live run** from its record, producing the same control stream.

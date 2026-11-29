@@ -12,7 +12,8 @@ at `ghcr.io/bijectivelabs/bijective`. Verify an artefact before installing it wi
   fees and closed result, the largest day's share of the closed result and the result without that
   day, within format 1: an entry without them still reads. The console lists the days in a new
   `strategy-days` table and adds the two figures to `strategy-performance`. The Bijective Pro
-  console shows the days, and arrival cost by venue and UTC hour as a heatmap.
+  console shows the days, and arrival cost by venue and UTC hour as a heatmap. Its status bar and
+  Control window now write times in the browser's locale, as its panes already did, still in UTC.
 - **One command installs a release**:
   `curl -fsSL https://github.com/BijectiveLabs/bijective/releases/latest/download/install.sh | sh`.
   It installs for the user with no root and no build, refuses an archive that differs from its
