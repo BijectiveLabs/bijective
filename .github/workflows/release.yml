@@ -149,12 +149,23 @@ jobs:
           awk -v v="## ${VERSION}" '$0 == v {on = 1; next} /^## / {on = 0} on' RELEASES.md > notes.md
           [ -s notes.md ] || { echo "RELEASES.md has no section for ${VERSION}." >&2; exit 1; }
 
+      # The installer names the version it was published with, so the release's own copy installs
+      # that release, and releases/latest/download/install.sh always installs the newest.
+      - name: Write the installer for this version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          sed "s/@VERSION@/${VERSION}/" scripts/release/install.sh > dist/install.sh
+          if grep -q '@VERSION@' dist/install.sh; then echo 'The installer names no version.' >&2; exit 1; fi
+
       # Before the release exists, so nothing is published that a provenance check cannot verify.
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: |
             dist/bijective-*-linux-*/*.tar.gz
             dist/python/*
+            dist/install.sh
 
       - name: Publish the release
         env:
@@ -164,7 +175,7 @@ jobs:
           set -euo pipefail
           gh release create "$TAG" --title "Bijective $TAG" --notes-file notes.md \
             dist/bijective-*-linux-*/*.tar.gz dist/bijective-*-linux-*/*.sha256 \
-            dist/python/*
+            dist/python/* dist/install.sh
 
       - name: Publish the image
         env:

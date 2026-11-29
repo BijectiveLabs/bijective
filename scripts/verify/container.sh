@@ -52,7 +52,7 @@ trap teardown EXIT
 
 for name in BIJECTIVE_VENUE BIJECTIVE_INSTRUMENT BIJECTIVE_RULES_ENDPOINT BIJECTIVE_STREAM_ENDPOINT; do
     if [ -z "${!name:-}" ]; then
-        say "NOT VERIFIED  ${name} is not set; this drill names no venue and guesses no endpoint"
+        say "NOT VERIFIED  ${name} is not set. This drill names no venue and guesses no endpoint"
         exit 1
     fi
 done
