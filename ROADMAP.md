@@ -1,7 +1,7 @@
 # Roadmap
 
 Priorities change as the platform is built and operated. This page states direction, not dates.
-It reflects the tree as of 2026-11-28.
+It reflects the tree as of 2026-11-29.
 
 ## Built
 
@@ -60,8 +60,8 @@ It reflects the tree as of 2026-11-28.
 
 In this order. The venues in item 8 start once items 1 to 7 are built and in production.
 
-1. **Packages on registries.** The strategy library on PyPI, and a `bijective` package that installs
-   the programs, so a first run needs neither a build nor a download by hand.
+1. **A package that installs the programs**, so a first run needs neither a build nor a download by
+   hand. The strategy library is on PyPI from 0.1.2 (`pip install bijective-strategy`).
 2. **A node in containers.** The control engine in the composition, a Python runtime in the image
    so it runs client strategies, and the cause of a lost venue link stated in readiness.
 3. **Console.** Analytics per day and by concentration, an execution heatmap by venue and hour, the

@@ -7,6 +7,8 @@
 ![Rust 1.97.1](https://img.shields.io/badge/rust-1.97.1-orange?logo=rust)
 ![Python 3.12 to 3.14](https://img.shields.io/badge/python-3.12%E2%80%933.14-3776ab?logo=python&logoColor=white)
 [![Release](https://img.shields.io/github/v/release/BijectiveLabs/bijective?include_prereleases)](https://github.com/BijectiveLabs/bijective/releases)
+[![PyPI](https://img.shields.io/pypi/v/bijective-strategy?label=pypi&logo=pypi&logoColor=white)](https://pypi.org/project/bijective-strategy/)
+[![Coverage](https://codecov.io/gh/BijectiveLabs/bijective/graph/badge.svg)](https://codecov.io/gh/BijectiveLabs/bijective)
 
 [![Website](https://img.shields.io/badge/WEBSITE-1f6feb?style=for-the-badge)](https://www.bijectivelabs.dev/bijective)
 [![Docs](https://img.shields.io/badge/DOCS-0e8a5f?style=for-the-badge)](https://docs.bijectivelabs.dev/bijective/)
