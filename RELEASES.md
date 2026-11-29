@@ -6,7 +6,12 @@ GitHub release with the artefact, its SHA-256 digest and the strategy library, a
 at `ghcr.io/bijectivelabs/bijective`. Verify an artefact before installing it with
 [Verify a release before installing it](docs/how_to/verify_a_release.md).
 
-## Unreleased
+## 0.1.3
+
+Before upgrading: the shipped manifest's data engine now reads its venue profile from
+`/etc/bijective/profiles/${BIJECTIVE_VENUE}.json`, the path the venue check already used. A node
+that runs the data engine from the shipped units needs its profile there. A node whose manifest
+names `--profile` itself is unaffected. Nothing in the event store changes: format 2 stays.
 
 - **Strategy performance per day.** The performance format carries each UTC day's fills, realized,
   fees and closed result, the largest day's share of the closed result and the result without that

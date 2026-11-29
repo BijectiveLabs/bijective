@@ -65,7 +65,7 @@ It reflects the tree as of 2026-11-29.
 - One command that installs a release for the user, with no root and no build: it verifies the
   archive against its digest and its manifest before anything is installed, and links the
   programs into `~/.local/bin` ([installation](docs/getting_started/installation.md#on-your-computer)).
-  Published with each release after 0.1.2. The strategy library is on PyPI from 0.1.2.
+  Published with each release from 0.1.3. The strategy library is on PyPI from 0.1.2.
 - Thirty-four crates along the architectural layers, each with one reason to change.
 
 ## Next

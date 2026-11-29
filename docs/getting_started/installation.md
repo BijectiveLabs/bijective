@@ -48,8 +48,8 @@ The machine has the architecture of the Mac: `aarch64` on Apple silicon, `x86_64
 Everything below runs inside it.
 
 Inside that Linux, one command installs a release for your user, with no root, no Rust toolchain
-and no build. Releases after 0.1.2 publish the installer, so until the first of them the steps
-by hand below are the way:
+and no build. Every release from 0.1.3 publishes the installer. For 0.1.2 and earlier, follow the
+steps by hand below:
 
 ```bash
 curl -fsSL https://github.com/BijectiveLabs/bijective/releases/latest/download/install.sh | sh
@@ -70,7 +70,7 @@ it, `gh attestation verify install.sh --repo BijectiveLabs/bijective`. To remove
 The same, by hand:
 
 ```bash
-v=0.1.2
+v=0.1.3
 a=$(uname -m)
 base=https://github.com/BijectiveLabs/bijective/releases/download/v$v
 curl -fsSLO $base/bijective-$v-linux-$a.tar.gz

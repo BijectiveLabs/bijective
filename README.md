@@ -20,7 +20,7 @@
   <tr><th>Branch</th><th>Version</th><th>Build</th></tr>
   <tr>
     <td><code>master</code></td>
-    <td>0.1.2, the latest release</td>
+    <td>0.1.3, the latest release</td>
     <td><a href="https://github.com/BijectiveLabs/bijective/actions/workflows/ci.yml"><img src="https://github.com/BijectiveLabs/bijective/actions/workflows/ci.yml/badge.svg?branch=master" alt="build"></a></td>
   </tr>
   <tr>
@@ -61,8 +61,8 @@ the node writes is documented, so everything it holds can be read without anythi
 
 ## Status
 
-Early development: version 0.1.2, and interfaces will change before 1.0. Status as of
-2026-11-28, with the evidence for each venue on its [integration page](docs/integrations/index.md).
+Early development: version 0.1.3, and interfaces will change before 1.0. Status as of
+2026-11-29, with the evidence for each venue on its [integration page](docs/integrations/index.md).
 
 | Area | State |
 |---|---|
@@ -159,7 +159,7 @@ scripts/measure/  Measurement scripts
 
 On Linux, run it directly. On Windows, run it inside WSL 2 (`wsl --install -d Ubuntu`). On macOS,
 run it inside a Linux virtual machine (`brew install lima`, `limactl start`, then `lima`). The
-release artefact needs no build, and releases after 0.1.2 install with one command: see
+release artefact needs no build, and from 0.1.3 a release installs with one command: see
 [Installation](docs/getting_started/installation.md#on-your-computer).
 
 ```bash
