@@ -13,6 +13,7 @@ license.workspace = true
 crate-type = ["rlib"]
 
 [dependencies]
+bijective-venue = { path = "../../venue" }
 bytes = "1"
 futures-util = { version = "0.3", features = ["sink"] }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }

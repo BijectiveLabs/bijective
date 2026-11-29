@@ -137,7 +137,12 @@ async fn carry_out(
                         *socket = Some(ws);
                         LinkEvent::Connected
                     }
-                    Err(_) => LinkEvent::ConnectFailed,
+                    Err(failure) => {
+                        if out.send(MarketEvent::Unreachable(failure.fault())).await.is_err() {
+                            return false;
+                        }
+                        LinkEvent::ConnectFailed
+                    }
                 };
                 session.step(event, elapsed_ns(base))
             }

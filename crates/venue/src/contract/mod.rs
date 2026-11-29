@@ -8,7 +8,7 @@ pub mod connection;
 pub mod record;
 pub mod subscription;
 
-pub use connection::{ConnectionState, Continuity, DegradedReason, Moment, Reconnected};
+pub use connection::{ConnectionState, Continuity, DegradedReason, LinkFault, Moment, Reconnected};
 pub use record::{RecordDefect, check_record, class_of};
 pub use subscription::{SubscribeError, SubscriptionAck};
 
@@ -234,6 +234,8 @@ pub enum MarketEvent {
     Refused(FeedError),
     /// Continuity broke and books were dropped. A consumer that misses it holds pre-gap data.
     ContinuityLost,
+    /// An attempt to open the link failed, and why. Sent before the state the failure leads to.
+    Unreachable(LinkFault),
 }
 
 /// One frame as the socket delivered it, with its arrival on the platform clock.

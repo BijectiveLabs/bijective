@@ -7,7 +7,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use bijective_common::clock::Clock;
-use bijective_venue::contract::StreamRequest;
+use bijective_venue::contract::{LinkFault, StreamRequest};
 use bijective_venue::profile::InstrumentScales;
 use bijective_venue::resilience::SplitMix64;
 use bijective_venue_socket::{Inbound, Limits, Socket, connect};
@@ -27,6 +27,8 @@ pub enum Signal {
         parsed: Result<VenueMessage, ParseError>,
     },
     State(ConnectionState),
+    /// An attempt to connect failed, and why. Sent before the state it leads to.
+    Unreachable(LinkFault),
 }
 
 /// One frame exactly as sent, with its arrival time on the platform clock. The source for
@@ -175,7 +177,12 @@ impl Connection {
                             *socket = Some(ws);
                             Event::Connected
                         }
-                        Err(_) => Event::ConnectFailed,
+                        Err(failure) => {
+                            if out.send(Signal::Unreachable(failure.fault())).await.is_err() {
+                                return false;
+                            }
+                            Event::ConnectFailed
+                        }
                     };
                     let follow = self.session.step(ev, elapsed_ns(base));
                     if !self.drain(follow, socket, out, base).await {

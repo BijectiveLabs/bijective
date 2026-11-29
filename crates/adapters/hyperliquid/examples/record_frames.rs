@@ -56,6 +56,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     frames += 1;
                 }
                 Signal::State(state) => eprintln!("state: {state:?}"),
+                Signal::Unreachable(fault) => eprintln!("unreachable: {fault}"),
             },
         }
     }

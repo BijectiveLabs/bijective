@@ -12,7 +12,7 @@ use bijective_common::readiness::{Health, Surface};
 use bijective_data_engine::link::{self, LinkTransition};
 use bijective_data_engine::recorder::{BATCH_LIMIT, Recorder, RecorderError};
 use bijective_event_store::store::StreamWriter;
-use bijective_venue::contract::{ConnectionState, MarketEvent, StreamRequest};
+use bijective_venue::contract::{ConnectionState, LinkFault, MarketEvent, StreamRequest};
 use tokio::sync::mpsc;
 
 use crate::replay::Read;
@@ -54,7 +54,7 @@ pub(crate) async fn run_live(
         Ok(w) => w,
         Err(e) => return die(surface, format!("the link stream refused to open: {e:?}")),
     };
-    let mut ingest = Ingest { recorder, links, usable: false, last_reported: None };
+    let mut ingest = Ingest { recorder, links, usable: false, last_reported: None, fault: None };
     if let Err(e) = ingest.recorder.session_started(now_ns()) {
         return die(surface, e.to_string());
     }
@@ -76,7 +76,10 @@ pub(crate) async fn run_live(
 
             _ = beat.tick() => {
                 let counts = ingest.recorder.counts();
-                let text = detail(counts, ingest.recorder.archive_counts(), "from the venue");
+                let mut text = detail(counts, ingest.recorder.archive_counts(), "from the venue");
+                if let (false, Some(fault)) = (ingest.usable, ingest.fault.as_ref()) {
+                    text = format!("{text}, last link attempt: {fault}");
+                }
                 let health = if ingest.usable { Health::Ready } else { Health::Starting };
                 surface.report_or_warn(health, text, now_ns());
             }
@@ -99,6 +102,8 @@ struct Ingest<'a> {
     links: StreamWriter,
     usable: bool,
     last_reported: Option<ConnectionState>,
+    /// Why the last attempt to open the link failed, until the link is usable again.
+    fault: Option<LinkFault>,
 }
 
 impl Ingest<'_> {
@@ -128,9 +133,12 @@ impl Ingest<'_> {
             MarketEvent::Observation(top) => self.recorder.top(&top)?,
             MarketEvent::State(state) => {
                 self.usable = state.is_usable();
+                if self.usable {
+                    self.fault = None;
+                }
                 surface.report_or_warn(
                     if self.usable { Health::Ready } else { Health::Starting },
-                    format!("link {state:?}"),
+                    link::readiness_detail(&state, self.fault.as_ref()),
                     now_ns(),
                 );
                 self.record_link(state);
@@ -139,6 +147,16 @@ impl Ingest<'_> {
             MarketEvent::Refused(e) => {
                 eprintln!("{PROGRAM}: venue frame refused: {e}");
                 self.recorder.refused(&e)?;
+            }
+            // Readiness and the log name the cause: `Disconnected` alone does not say what to fix.
+            MarketEvent::Unreachable(fault) => {
+                eprintln!("{PROGRAM}: the venue link did not open: {fault}");
+                surface.report_or_warn(
+                    Health::Starting,
+                    format!("link not open, last attempt: {fault}"),
+                    now_ns(),
+                );
+                self.fault = Some(fault);
             }
             MarketEvent::ContinuityLost => {
                 self.usable = false;

@@ -11,7 +11,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use bijective_common::clock::WallClock;
-use bijective_venue::contract::{ConnectionState, StreamRequest};
+use bijective_venue::contract::{ConnectionState, LinkFault, StreamRequest};
 use bijective_venue::normalise::Scale;
 use bijective_venue_hyperliquid::message::VenueMessage;
 use bijective_venue_hyperliquid::transport::{Connection, Signal};
@@ -212,6 +212,61 @@ fn a_handshake_that_never_completes_is_given_up_on_and_reported() {
     );
 }
 
+/// A port nothing listens on. The driver says why the attempt failed before the state it leads
+/// to, so readiness can name the cause instead of only `Disconnected`.
+#[test]
+fn a_refused_connection_is_reported_with_its_cause_before_the_state() {
+    let seen = run(async {
+        let port = std::net::TcpListener::bind("127.0.0.1:0")
+            .expect("a local port")
+            .local_addr()
+            .expect("an address")
+            .port();
+        let request = StreamRequest {
+            endpoint: format!("ws://127.0.0.1:{port}"),
+            instruments: vec!["BTC".to_string()],
+            scales: bijective_venue::profile::InstrumentScales::uniform_over(
+                ["BTC"],
+                bijective_venue::profile::Scales {
+                    price: Scale::new(2).expect("price scale"),
+                    quantity: Scale::new(3).expect("quantity scale"),
+                },
+            ),
+            clock: Arc::new(WallClock::new()),
+        };
+        let (tx, mut rx) = mpsc::channel::<Signal>(64);
+        tokio::spawn(
+            Connection::new(&request, request.scales.uniform().expect("one pair"))
+                .expect("a session")
+                .run(tx),
+        );
+        let mut seen = Vec::new();
+        let _ = tokio::time::timeout(BOUND, async {
+            while let Some(signal) = rx.recv().await {
+                let fault = matches!(signal, Signal::Unreachable(_));
+                seen.push(signal);
+                if fault {
+                    if let Some(next) = rx.recv().await {
+                        seen.push(next);
+                    }
+                    return;
+                }
+            }
+        })
+        .await;
+        seen
+    });
+
+    let at = seen.iter().position(|s| matches!(s, Signal::Unreachable(LinkFault::Refused { .. })));
+    let Some(at) = at else {
+        panic!("no refusal was reported with its cause");
+    };
+    assert!(
+        matches!(seen.get(at + 1), Some(Signal::State(state)) if !state.is_usable()),
+        "the cause did not come before the state it leads to"
+    );
+}
+
 /// A peer that sends one frame past the bound. The driver drops the connection instead of holding
 /// the frame, and nothing larger than the bound is ever delivered.
 #[test]
@@ -251,7 +306,7 @@ fn a_frame_past_the_size_bound_is_not_delivered_and_the_connection_is_dropped() 
                 match signal {
                     Signal::Frame { frame, .. } => largest = largest.max(frame.len()),
                     Signal::State(ConnectionState::Disconnected) => return true,
-                    Signal::State(_) => {}
+                    Signal::State(_) | Signal::Unreachable(_) => {}
                 }
             }
             false

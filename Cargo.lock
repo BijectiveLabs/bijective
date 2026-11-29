@@ -467,6 +467,7 @@ name = "bijective-venue-socket"
 version = "0.1.2"
 dependencies = [
  "bijective-common",
+ "bijective-venue",
  "bytes",
  "futures-util",
  "rustls",

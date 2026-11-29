@@ -84,6 +84,7 @@ async fn main() {
             Some(MarketEvent::State(state)) => println!("state: {state:?}"),
             Some(MarketEvent::Refused(e)) => println!("refused: {e}"),
             Some(MarketEvent::ContinuityLost) => println!("continuity lost"),
+            Some(MarketEvent::Unreachable(fault)) => println!("unreachable: {fault}"),
             None => break,
         }
     }
