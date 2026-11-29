@@ -108,9 +108,11 @@ On Docker Desktop 29.0 (Windows 11, WSL 2 backend, cgroup v2), 2026-11-29, by
 
 The CI workflow runs the same drill on every change (`container` job), on the Hyperliquid ETH
 perpetual: Bybit's rules endpoint answered the hosted runners with something other than its API,
-so the profile could not be drafted there. On a Linux host with
-AppArmor the drill is the measurement: the composition lifts the confinement for the strategy
-engine's service because the container default denies the remount.
+so the profile could not be drafted there. On the hosted Ubuntu runner, a Linux host with
+AppArmor, every program reported `ready` in its container and the strategy ran bounded under the
+handed-over subtree (2026-11-29, CI run 46220152377). The same run's first proposal was refused
+because the node's mark was 5.1 s old against a 5 s bound, as a stale market must be, so the
+drill's strategy asks again on a later book.
 
 ### Not yet covered
 
