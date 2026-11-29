@@ -16,8 +16,11 @@ permissions:
   contents: read
 
 jobs:
+  # The private working repository runs on a host of its own (CEO decision 2026-11-29), so its
+  # checks do not wait on hosted minutes. Only the private one: on the public repository a pull
+  # request from a fork could run its code on that host.
   gates:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.repository == 'BijectiveLabs/bijective-pro' && 'self-hosted' || 'ubuntu-latest' }}
     timeout-minutes: 45
 
     steps:
@@ -61,12 +64,16 @@ jobs:
 
       # Packages are installed, not only pytest: the src/ layout means tests cannot import a
       # package from the working directory.
+      # Into an environment of the job's own: a host's system Python may refuse installs (PEP 668),
+      # and a self-hosted runner must not change the host's packages.
       - name: Install the Python packages under test
         run: |
           set -euo pipefail
-          python3 -m pip install --quiet --upgrade pip
+          python3 -m venv "$RUNNER_TEMP/python"
+          echo "$RUNNER_TEMP/python/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/python/bin/python3" -m pip install --quiet --upgrade pip
           for pkg in python/*/; do
-            python3 -m pip install --quiet -e "${pkg}[test]"
+            "$RUNNER_TEMP/python/bin/python3" -m pip install --quiet -e "${pkg}[test]"
           done
 
       # Pinned, so a new release cannot change what the advisories gate accepts between two runs.
@@ -95,6 +102,49 @@ jobs:
           bash scripts/verify/feedback_path.sh
           bash scripts/verify/paper_path.sh
           bash scripts/verify/stale_market.sh
+
+  # A paper node in containers from the shipped composition (scripts/verify/container.sh): the
+  # image built from this tree, every program ready in its container, a Python strategy bounded
+  # in the subtree the entry step hands over and filled on paper, and the cause of a link that
+  # cannot open in readiness. It reads the Bybit public stream, so it needs the network.
+  container:
+    runs-on: ${{ github.repository == 'BijectiveLabs/bijective-pro' && 'self-hosted' || 'ubuntu-latest' }}
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      # The entry step drops to an unprivileged user before the strategy engine enters its user
+      # namespaces, so the runner's AppArmor restriction applies inside the container too.
+      - name: Allow unprivileged user namespaces
+        run: |
+          if sysctl -n kernel.apparmor_restrict_unprivileged_userns >/dev/null 2>&1; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+
+      - name: Install the pinned Rust toolchain
+        run: |
+          set -euo pipefail
+          pinned=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          case "$pinned" in
+            *[!0-9.]* | "" | .* | *..* | *. )
+              echo "Rejected toolchain '$pinned': not a bare version." >&2
+              exit 1 ;;
+          esac
+          rustup toolchain install "$pinned" --profile minimal
+          rustup default "$pinned"
+
+      - name: Fetch Rust dependencies
+        run: cargo fetch --locked
+
+      # The drill names no venue: the public market is chosen here, as an operator chooses it.
+      - name: Run the container drill
+        env:
+          BIJECTIVE_VENUE: bybit
+          BIJECTIVE_INSTRUMENT: ETHUSDT
+          BIJECTIVE_RULES_ENDPOINT: https://api.bybit.com
+          BIJECTIVE_STREAM_ENDPOINT: wss://stream.bybit.com/v5/public/linear
+        run: bash scripts/verify/container.sh
 
   # Line coverage of the Rust test suite, reported to Codecov. Measured on the public repository
   # only: a private working copy would spend its quota on a report no one reads. Codecov accepts
