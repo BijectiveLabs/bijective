@@ -8,6 +8,12 @@ at `ghcr.io/bijectivelabs/bijective`. Verify an artefact before installing it wi
 
 ## Unreleased
 
+- **One command installs a release**:
+  `curl -fsSL https://github.com/BijectiveLabs/bijective/releases/latest/download/install.sh | sh`.
+  It installs for the user with no root and no build, refuses an archive that differs from its
+  digest or its manifest before anything is installed, and links the programs into `~/.local/bin`
+  ([installation](docs/getting_started/installation.md#on-your-computer)). The release publishes
+  it with build provenance.
 - **A node runs in containers.** The strategy engine's service starts behind an entry step that
   hands it a cgroup subtree and then drops every privilege, so client strategies run bounded in a
   container ([containers](docs/concepts/deployment.md#containers)). The image carries Python, the

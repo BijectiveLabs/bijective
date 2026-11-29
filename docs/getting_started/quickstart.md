@@ -12,7 +12,8 @@ On Windows or macOS, first get a Linux to run it in, as
 export PATH="$PWD/target/release:$PATH"
 ```
 
-With the release artefact instead of a build, the path is the artefact's `bin` directory.
+With the release artefact instead of a build, the path is the artefact's `bin` directory, or
+`~/.local/bin` after the installer.
 
 Runs are bounded by cgroup v2. Where `BIJECTIVE_CGROUP_ROOT` names a delegated subtree, it is used;
 otherwise the command asks the init system for a user scope and says which subtree it created. It

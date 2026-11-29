@@ -159,7 +159,8 @@ scripts/measure/  Measurement scripts
 
 On Linux, run it directly. On Windows, run it inside WSL 2 (`wsl --install -d Ubuntu`). On macOS,
 run it inside a Linux virtual machine (`brew install lima`, `limactl start`, then `lima`). The
-release artefact needs no build: see [Installation](docs/getting_started/installation.md#on-your-computer).
+release artefact needs no build, and releases after 0.1.2 install with one command: see
+[Installation](docs/getting_started/installation.md#on-your-computer).
 
 ```bash
 cargo build --release

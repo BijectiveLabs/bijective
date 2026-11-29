@@ -65,6 +65,6 @@ Several drills need a Linux host with a delegated cgroup v2 subtree; see
 | **Order path** | A proposal is answered exactly once, a restart does not answer it again, and the running loop checks that a halt was honoured |
 | **Replay parity** | A program's output stream is a function of its clock and its store, and of nothing the host decided |
 | **Proposal streams** | The stream the control engine reads is written only by a live strategy session |
-| **Release path** | A release artefact can be assembled, recorded and verified, and is refused when a byte changes, a file is added or a listed file is missing |
+| **Release path** | A release artefact can be assembled, recorded and verified, and is refused when a byte changes, a file is added or a listed file is missing. The installer as published installs it into a prefix, repairs it when run again, and refuses an archive that differs from its digest and a file in the prefix it does not own |
 | **Gate inventory** | This table lists exactly the gates the runner executes |
 | **Format and lint** | `cargo fmt --check`, `clippy -D warnings` and pyflakes are clean on every crate and package |
