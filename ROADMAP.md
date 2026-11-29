@@ -54,28 +54,30 @@ It reflects the tree as of 2026-11-29.
 - A first run on any computer (decision 0022): Linux directly, Windows through WSL 2 and macOS
   through a Linux virtual machine, with the first command naming the fix on a computer that cannot
   bound a run ([installation](docs/getting_started/installation.md#on-your-computer)).
+- A paper node in containers from one composition and one override: every program ready in its
+  container, client strategies in Python bounded in a subtree the image's entry step hands over,
+  and the cause of a venue link that cannot open stated in readiness
+  ([containers](docs/concepts/deployment.md#containers)).
 - Thirty-four crates along the architectural layers, each with one reason to change.
 
 ## Next
 
-In this order. The venues in item 8 start once items 1 to 7 are built and in production.
+In this order. The venues in item 7 start once items 1 to 6 are built and in production.
 
 1. **A package that installs the programs**, so a first run needs neither a build nor a download by
    hand. The strategy library is on PyPI from 0.1.2 (`pip install bijective-strategy`).
-2. **A node in containers.** The control engine in the composition, a Python runtime in the image
-   so it runs client strategies, and the cause of a lost venue link stated in readiness.
-3. **Console.** Analytics per day and by concentration, an execution heatmap by venue and hour, the
+2. **Console.** Analytics per day and by concentration, an execution heatmap by venue and hour, the
    lifecycle and accounts views, and number and date formats that follow the operator's locale.
-4. **Hyperliquid and Polymarket against the venue.** Their execution and venue evidence exercised
+3. **Hyperliquid and Polymarket against the venue.** Their execution and venue evidence exercised
    end to end, as Bybit and Alpaca are.
-5. **Replay of a paper or live run** from its record, producing the same control stream.
-6. **Export of everything a client owns** (data, configuration and audit trail) through the open
+4. **Replay of a paper or live run** from its record, producing the same control stream.
+5. **Export of everything a client owns** (data, configuration and audit trail) through the open
    core, restorable on another host.
-7. **Order feedback in a backtest**, and **more of your own data**: the strategy told of its fills
+6. **Order feedback in a backtest**, and **more of your own data**: the strategy told of its fills
    at the position paper and live would tell it (decision 0015, stage 2), and trades, funding, mark
    prices, open interest, Parquet input and bars from a client's files (decision 0016, stage 2).
-8. **Venues.** Binance and Kalshi as native adapters, then OKX and Interactive Brokers.
-9. **Market state.** A point-in-time, cross-venue market state, versioned and auditable, that
+7. **Venues.** Binance and Kalshi as native adapters, then OKX and Interactive Brokers.
+8. **Market state.** A point-in-time, cross-venue market state, versioned and auditable, that
    strategies, the risk engine and models can consume in the same form in backtest and live.
 10. **Exchange calendars** for venues that trade in sessions, so simulated and backtest runs keep
     the same hours as the venue.

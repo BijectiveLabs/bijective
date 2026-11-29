@@ -35,7 +35,7 @@
 | Linux (x86_64, aarch64)  | Directly, with systemd 250 or newer | [Installation](docs/getting_started/installation.md) |
 | Windows 10 or 11         | Inside WSL 2: `wsl --install -d Ubuntu` | [On your computer](docs/getting_started/installation.md#on-your-computer), [a node on a Windows workstation](docs/how_to/run_a_node_on_a_windows_workstation.md) |
 | macOS                    | Inside a Linux virtual machine: `brew install lima`, `limactl start` | [On your computer](docs/getting_started/installation.md#on-your-computer) |
-| Container                | Data and control engines, no strategy sandbox yet | [Containers](docs/concepts/deployment.md#containers) |
+| Container                | Every program, client strategies bounded inside the container (cgroup v2 host) | [Containers](docs/concepts/deployment.md#containers) |
 
 Every strategy run is bounded by the Linux kernel (cgroup v2 and namespaces). On Windows and macOS
 the platform therefore runs inside a Linux, the way container and cluster tools do, and a first
@@ -80,7 +80,7 @@ Early development: version 0.1.2, and interfaces will change before 1.0. Status 
 | Market history from a client's CSV or JSON Lines file | Built for top-of-book rows (decision 0016, stage 1) |
 | Reconciliation, execution cost, failure detection | Reconciliation on a cadence and on venue reports, and an execution cost table against the book at the decision, built. Missing-event evaluation planned |
 | Operator console | Built: one console for every run mode (decision 0017), TLS with client certificates, signed commands, tables and an event stream for programs, OpenMetrics |
-| Deployment kit | Built: release artefact and systemd units verified, container composition from the same manifest. The release workflow publishes the artefact and the node image from a version tag |
+| Deployment kit | Built: release artefact and systemd units verified, container composition from the same manifest, a paper node in containers drilled on every change. The release workflow publishes the artefact and the node image from a version tag |
 
 ## Design commitments
 
