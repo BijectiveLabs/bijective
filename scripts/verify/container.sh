@@ -125,26 +125,33 @@ DESK="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["desks"
 . "${CORE}/scripts/verify/drill_fixtures.sh"
 drill_operators "${WORK}/operators.json"
 
-# Buys once across the ask, a few lots above the venue's minimum, read from the rules the session
-# sends, and when told it filled, proposes again under a name that says so: the strategy's own
-# output witnesses what reached it.
+# Buys across the ask, a few lots above the venue's minimum, read from the rules the session sends.
+# A refusal is an answer, not an end: a mark beyond the freshness bound is refused, and on a slow
+# host the first books can be. It asks again on a later book, a bounded number of times. When told
+# it filled, it proposes under a name that says so: its own output witnesses what reached it.
 cat >"${WORK}/strategy.py" <<PY
 #!/usr/bin/env python3
 from bijective_strategy import Book, OrderUpdate, Venue, events, propose
 
 rules = None
-proposed = heard = False
+pending = heard = False
+attempts = 0
 for event in events():
     if isinstance(event, Venue):
         rules = next((r for r in event.instruments if r.instrument == "${INSTRUMENT}"), None)
-    elif isinstance(event, Book) and rules and not proposed and event.ask_price:
-        proposed = True
+    elif isinstance(event, Book) and rules and not (pending or heard) and attempts < 30 \
+            and event.ask_price:
+        pending = True
+        attempts += 1
         lot = int(rules.quantity_lot)
         quantity = max(int(rules.minimum_size), lot) * 5
         price = int(event.ask_price) + 100 * int(rules.price_tick)
         propose(desk="${DESK}", instrument=event.instrument, side="buy",
                 quantity_scaled=str(quantity), price_scaled=str(price),
-                client_id="container-buy", decided_at_ns=event.received_at_ns or "1")
+                client_id=f"container-buy-{attempts}",
+                decided_at_ns=event.received_at_ns or "1")
+    elif isinstance(event, OrderUpdate) and event.status in ("refused", "rejected"):
+        pending = False
     elif isinstance(event, OrderUpdate) and event.status == "filled" and not heard:
         heard = True
         propose(desk="${DESK}", instrument="${INSTRUMENT}", side="sell", quantity_scaled="1",
@@ -257,7 +264,7 @@ for _ in $(seq 1 $((FILL_SECONDS / 5))); do
     sleep 5
 done
 order_id="$(printf '%s' "$control" \
-    | sed -n 's/.*Intent { decision_id: "container-buy".*client_id: "\(bl-[a-z0-9-]*\)".*/\1/p' | head -1)"
+    | sed -n 's/.*Intent { decision_id: "container-buy-[0-9]*".*client_id: "\(bl-[a-z0-9-]*\)".*/\1/p' | head -1)"
 if [ -n "$order_id" ] && printf '%s' "$control" | grep -q "Filled { client_id: \"${order_id}\""; then
     say "PASS  the paper control engine filled the Python strategy's order (${order_id})"
 else
