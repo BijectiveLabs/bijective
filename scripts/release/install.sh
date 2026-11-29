@@ -14,7 +14,7 @@
 # version, so it also repairs an installation. A file in <prefix>/bin that is not a link into
 # <prefix>/lib/bijective is never replaced.
 # Environment: BIJECTIVE_VERSION (default: the release this script was published with),
-# BIJECTIVE_PREFIX (default ~/.local), BIJECTIVE_RELEASES (default the platform's GitHub releases;
+# BIJECTIVE_PREFIX (default ~/.local), BIJECTIVE_RELEASES (default the platform's GitHub releases,
 # https or file only). Exit codes: 0 installed, 1 refused or failed.
 
 set -eu
