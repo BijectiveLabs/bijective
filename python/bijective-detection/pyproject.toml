@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bijective-detection"
-version = "0.1.2"
+version = "0.1.3"
 description = "Missing-event detection - read-side expectation registry and evaluator."
 readme = "README.md"
 license = "Apache-2.0"
