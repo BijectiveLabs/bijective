@@ -1,5 +1,7 @@
 # <img src="assets/bijective_banner.svg" alt="Bijective" width="100%">
 
+<div align="center">
+
 [![CI](https://github.com/BijectiveLabs/bijective/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/BijectiveLabs/bijective/actions/workflows/ci.yml)
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue)](LICENSE)
 ![Rust 1.97.1](https://img.shields.io/badge/rust-1.97.1-orange?logo=rust)
@@ -10,23 +12,36 @@
 [![Docs](https://img.shields.io/badge/DOCS-0e8a5f?style=for-the-badge)](https://docs.bijectivelabs.dev/bijective/)
 [![Insight](https://img.shields.io/badge/INSIGHT-7c3aed?style=for-the-badge)](https://www.bijectivelabs.dev/insights)
 
-| Branch   | Version | Build |
-| :------- | :------ | :---- |
-| `master` | 0.1.1, the latest release | [![build](https://github.com/BijectiveLabs/bijective/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/BijectiveLabs/bijective/actions/workflows/ci.yml) |
-| `dev`    | development, the default branch | [![build](https://github.com/BijectiveLabs/bijective/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/BijectiveLabs/bijective/actions/workflows/ci.yml) |
+</div>
 
-| Platform                      | Rust   | Python      | Notes |
-| :---------------------------- | :----- | :---------- | :---- |
-| Linux (x86_64)                | 1.97.1 | 3.12 to 3.14 | Built and tested in CI on every push |
-| Windows 11 through WSL 2      | 1.97.1 | 3.12 to 3.14 | A Linux host with systemd ([run a node on a Windows workstation](docs/how_to/run_a_node_on_a_windows_workstation.md)) |
-| Container (Linux)             | 1.97.1 | not included | Data and control engines, no strategy sandbox ([containers](docs/concepts/deployment.md#containers)) |
+<table align="center">
+  <tr><th>Branch</th><th>Version</th><th>Build</th></tr>
+  <tr>
+    <td><code>master</code></td>
+    <td>0.1.2, the latest release</td>
+    <td><a href="https://github.com/BijectiveLabs/bijective/actions/workflows/ci.yml"><img src="https://github.com/BijectiveLabs/bijective/actions/workflows/ci.yml/badge.svg?branch=master" alt="build"></a></td>
+  </tr>
+  <tr>
+    <td><code>dev</code></td>
+    <td>development, the default branch</td>
+    <td><a href="https://github.com/BijectiveLabs/bijective/actions/workflows/ci.yml"><img src="https://github.com/BijectiveLabs/bijective/actions/workflows/ci.yml/badge.svg?branch=dev" alt="build"></a></td>
+  </tr>
+</table>
 
-macOS and native Windows are not supported: the strategy sandbox is built on Linux namespaces and
-cgroup v2.
+| Computer                 | How the platform runs | Guide |
+| :----------------------- | :-------------------- | :---- |
+| Linux (x86_64, aarch64)  | Directly, with systemd 250 or newer | [Installation](docs/getting_started/installation.md) |
+| Windows 10 or 11         | Inside WSL 2: `wsl --install -d Ubuntu` | [On your computer](docs/getting_started/installation.md#on-your-computer), [a node on a Windows workstation](docs/how_to/run_a_node_on_a_windows_workstation.md) |
+| macOS                    | Inside a Linux virtual machine: `brew install lima`, `limactl start` | [On your computer](docs/getting_started/installation.md#on-your-computer) |
+| Container                | Data and control engines, no strategy sandbox yet | [Containers](docs/concepts/deployment.md#containers) |
 
-- **Documentation**: [docs.bijectivelabs.dev/bijective](https://docs.bijectivelabs.dev/bijective/), built from [docs/](docs/index.md)
-- **Roadmap**: [ROADMAP.md](ROADMAP.md)
-- **Security**: [SECURITY.md](SECURITY.md)
+Every strategy run is bounded by the Linux kernel (cgroup v2 and namespaces). On Windows and macOS
+the platform therefore runs inside a Linux, the way container and cluster tools do, and a first
+command started outside one names the fix for that computer.
+
+- **Bijective Labs**: [www.bijectivelabs.dev](https://www.bijectivelabs.dev)
+- **About us**: [www.bijectivelabs.dev/about](https://www.bijectivelabs.dev/about)
+- **Contact us**: [www.bijectivelabs.dev/contact](https://www.bijectivelabs.dev/contact)
 
 ## Introduction
 
@@ -44,8 +59,8 @@ the node writes is documented, so everything it holds can be read without anythi
 
 ## Status
 
-Early development: version 0.1.1, and interfaces will change before 1.0. Status as of
-2026-11-27, with the evidence for each venue on its [integration page](docs/integrations/index.md).
+Early development: version 0.1.2, and interfaces will change before 1.0. Status as of
+2026-11-28, with the evidence for each venue on its [integration page](docs/integrations/index.md).
 
 | Area | State |
 |---|---|
@@ -106,7 +121,7 @@ Early development: version 0.1.1, and interfaces will change before 1.0. Status 
 ## Engineering practices
 
 What an operator relies on is checked by a machine on every push, not by a reviewer's memory. The
-gate runner (`scripts/ci/run_gates.sh`) runs 41 gates, and a gate that cannot run is a failure. The
+gate runner (`scripts/ci/run_gates.sh`) runs 42 gates, and a gate that cannot run is a failure. The
 full list is in [Quality gates](docs/developer_guide/ci_gates.md). Among them:
 
 - **The order path is closed.** An order cannot be submitted without a clearance that only the risk
@@ -140,7 +155,9 @@ scripts/measure/  Measurement scripts
 
 ## Quick start
 
-The platform targets Linux. Strategy runs are bounded with cgroup v2 and Linux namespaces.
+On Linux, run it directly. On Windows, run it inside WSL 2 (`wsl --install -d Ubuntu`). On macOS,
+run it inside a Linux virtual machine (`brew install lima`, `limactl start`, then `lima`). The
+release artefact needs no build: see [Installation](docs/getting_started/installation.md#on-your-computer).
 
 ```bash
 cargo build --release

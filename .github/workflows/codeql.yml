@@ -1,0 +1,56 @@
+# CodeQL code scanning of the Rust crates, the Python packages and the workflows themselves.
+# Findings appear under the repository's Security tab. Code scanning is free on a public repository
+# only, so a private working copy of this file skips the job rather than spend quota on a refusal.
+
+name: CodeQL
+
+on:
+  push:
+    branches: [master, dev]
+  pull_request:
+    branches: [master, dev]
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    if: github.repository == 'BijectiveLabs/bijective'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [rust, python, actions]
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      # CodeQL reads Rust through cargo, so the pinned toolchain is installed as in CI.
+      - name: Install the pinned Rust toolchain
+        if: matrix.language == 'rust'
+        run: |
+          set -euo pipefail
+          pinned=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          case "$pinned" in
+            *[!0-9.]* | "" | .* | *..* | *. )
+              echo "Rejected toolchain '$pinned': not a bare version." >&2
+              exit 1 ;;
+          esac
+          rustup toolchain install "$pinned" --profile minimal
+          rustup default "$pinned"
+
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:${{ matrix.language }}
