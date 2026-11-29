@@ -59,8 +59,9 @@ It reflects the tree as of 2026-11-29.
   and the cause of a venue link that cannot open stated in readiness
   ([containers](docs/concepts/deployment.md#containers)).
 - Strategy figures per UTC day and the largest day's share of the result, written by the analytics
-  program in the open performance format and shown in the console's Strategies view
-  ([strategy performance](docs/concepts/observability.md#strategy-performance)).
+  program in the open performance format and listed in the console's `strategy-days` table
+  ([strategy performance](docs/concepts/observability.md#strategy-performance)). The Bijective Pro
+  console shows them, and arrival cost by venue and UTC hour as a heatmap.
 - One command that installs a release for the user, with no root and no build: it verifies the
   archive against its digest and its manifest before anything is installed, and links the
   programs into `~/.local/bin` ([installation](docs/getting_started/installation.md#on-your-computer)).
@@ -71,8 +72,8 @@ It reflects the tree as of 2026-11-29.
 
 In this order. The venues in item 6 start once items 1 to 5 are built and in production.
 
-1. **Console.** An execution heatmap by venue and hour, the
-   lifecycle and accounts views, and number and date formats that follow the operator's locale.
+1. **Console.** The lifecycle and accounts views, and number and date formats that follow the
+   operator's locale.
 2. **Hyperliquid and Polymarket against the venue.** Their execution and venue evidence exercised
    end to end, as Bybit and Alpaca are.
 3. **Replay of a paper or live run** from its record, producing the same control stream.
