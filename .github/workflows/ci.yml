@@ -137,13 +137,16 @@ jobs:
       - name: Fetch Rust dependencies
         run: cargo fetch --locked
 
-      # The drill names no venue: the public market is chosen here, as an operator chooses it.
+      # The drill names no venue: the public market is chosen here, as an operator chooses it. A
+      # market the hosted runners can reach: Bybit's rules endpoint answered them with something
+      # other than its API (run 46216363986).
       - name: Run the container drill
         env:
-          BIJECTIVE_VENUE: bybit
-          BIJECTIVE_INSTRUMENT: ETHUSDT
-          BIJECTIVE_RULES_ENDPOINT: https://api.bybit.com
-          BIJECTIVE_STREAM_ENDPOINT: wss://stream.bybit.com/v5/public/linear
+          BIJECTIVE_VENUE: hyperliquid
+          BIJECTIVE_INSTRUMENT: ETH
+          BIJECTIVE_SETTLES_IN: usdc
+          BIJECTIVE_RULES_ENDPOINT: https://api.hyperliquid.xyz
+          BIJECTIVE_STREAM_ENDPOINT: wss://api.hyperliquid.xyz/ws
         run: bash scripts/verify/container.sh
 
   # Line coverage of the Rust test suite, reported to Codecov. Measured on the public repository

@@ -15,7 +15,8 @@
 #   4. a container without the capability to hand over a subtree is refused with the fix,
 #   5. a venue that cannot be reached is named in the data engine's readiness.
 # The venue and its endpoints are named by the operator, as for scripts/verify/first_run.sh:
-# BIJECTIVE_VENUE, BIJECTIVE_INSTRUMENT, BIJECTIVE_RULES_ENDPOINT, BIJECTIVE_STREAM_ENDPOINT.
+# BIJECTIVE_VENUE, BIJECTIVE_INSTRUMENT, BIJECTIVE_RULES_ENDPOINT, BIJECTIVE_STREAM_ENDPOINT, and
+# BIJECTIVE_SETTLES_IN for a venue whose rules name no settlement currency.
 # BIJECTIVE_DOCKER names the client (default `docker`). Exit codes: 0 every step passed, 1 otherwise.
 # Without them, or without Docker and Compose, it says NOT VERIFIED and exits 1: an unrun drill
 # proves nothing.
@@ -103,8 +104,10 @@ fi
 
 # The profile and a starter configuration drafted from the venue's published rules, as a first run
 # drafts them, with the profile placed where the containers read it.
+settles=()
+[ -n "${BIJECTIVE_SETTLES_IN:-}" ] && settles=(--settles-in "$BIJECTIVE_SETTLES_IN")
 if ! (cd "$WORK" && "${CORE}/target/debug/bijective-profile" "$VENUE" "$SYMBOL" \
-        "$BIJECTIVE_RULES_ENDPOINT" --out setup) >"${WORK}/profile.log" 2>&1; then
+        "$BIJECTIVE_RULES_ENDPOINT" "${settles[@]}" --out setup) >"${WORK}/profile.log" 2>&1; then
     fail "the profile was not drafted: $(tail -1 "${WORK}/profile.log")"; exit 1
 fi
 cp "${WORK}/setup/profile.json" "${WORK}/profile.json"
