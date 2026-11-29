@@ -13,6 +13,8 @@
         "/run/bijective/data-engine.json",
         "--venue",
         "${BIJECTIVE_VENUE}",
+        "--profile",
+        "/etc/bijective/profiles/${BIJECTIVE_VENUE}.json",
         "--recording",
         "${BIJECTIVE_RECORDING}"
       ],
@@ -95,7 +97,9 @@
         "--stage",
         "${BIJECTIVE_STAGE}",
         "--events-behind",
-        "1024"
+        "1024",
+        "--python-path",
+        "/opt/bijective/lib/python"
       ],
       "after": [
         "data-engine"

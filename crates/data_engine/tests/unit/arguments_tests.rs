@@ -162,3 +162,25 @@ fn streams_are_named_after_the_venue_unless_a_stream_name_is_given() {
     bad.extend(["--stream-name".to_string(), "a.b".to_string()]);
     assert_eq!(refusal(bad, "a dot was admitted").field, "--stream-name");
 }
+
+/// The shipped manifest names this program with arguments it accepts, once the operator's values
+/// are in place. A manifest this program refuses is a node that cannot start.
+#[test]
+fn the_shipped_manifest_starts_this_program() {
+    let manifest: serde_json::Value =
+        serde_json::from_str(include_str!("../../../deployment/deployment.json")).expect("json");
+    let programs = manifest["programs"].as_array().expect("programs");
+    let program = programs.iter().find(|p| p["name"] == "data-engine").expect("data-engine");
+    let arguments: Vec<String> = program["arguments"]
+        .as_array()
+        .expect("arguments")
+        .iter()
+        .map(|a| {
+            a.as_str()
+                .expect("text")
+                .replace("${BIJECTIVE_VENUE}", registered())
+                .replace("${BIJECTIVE_RECORDING}", "/rec.jsonl")
+        })
+        .collect();
+    assert!(parse_args(arguments.into_iter()).is_ok());
+}
