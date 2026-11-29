@@ -478,6 +478,37 @@ fn stopping_a_live_strategy_ends_the_work_and_not_only_the_shell() {
     assert!(until(|| !running()), "the work outlived the shell that started it");
 }
 
+/// The cgroup is the boundary, not the process group: a process that left the group, or a host
+/// image without `kill(1)`, must still be ended.
+#[test]
+fn ending_a_run_ends_every_process_in_its_cgroup() {
+    let dir = scratch("end-all");
+    let Some(cgroup) = bounded("end-all") else {
+        return;
+    };
+
+    let script = dir.join("escape.sh");
+    let marker = script.display().to_string();
+    std::fs::write(&script, "#!/bin/sh\nsetsid sh -c 'while :; do sleep 1; done' &\nwait\n")
+        .expect("write");
+    let populated = || {
+        std::fs::read_to_string(cgroup.path().join("cgroup.procs"))
+            .map(|procs| !procs.trim().is_empty())
+            .unwrap_or(false)
+    };
+
+    let mut child = Command::new("/bin/sh")
+        .arg("-c")
+        .arg(format!("printf %s $$ > '{}' && exec sh '{marker}'", cgroup.procs_path().display()))
+        .spawn()
+        .expect("start");
+    assert!(until(populated), "nothing entered the run's cgroup, so there is nothing to end");
+
+    cgroup.end_all().expect("end");
+    assert!(until(|| !populated()), "a process outlived the end of its run's cgroup");
+    let _ = child.wait();
+}
+
 /// A live session has no wall bound: a strategy that stops reading must fill a queue and be noticed, not block the supervisor in a write.
 #[test]
 fn a_live_strategy_that_stops_reading_is_noticed_rather_than_waited_on() {

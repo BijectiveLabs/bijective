@@ -180,7 +180,7 @@ impl Live {
                 }
                 // Out of grace, or unaskable. Ending the group also releases a writer blocked on a stalled pipe.
                 _ => {
-                    crate::end_group(self.child.id());
+                    crate::end_group(cgroup, self.child.id());
                     let _ = self.child.kill();
                     break;
                 }

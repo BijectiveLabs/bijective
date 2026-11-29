@@ -86,8 +86,11 @@ fn isolation_args() -> [&'static str; 6] {
     ["--user", "--map-root-user", "--net", "--pid", "--mount", "--fork"]
 }
 
-/// End every process in the run's group, through `kill(1)` like `unshare(1)`, so the crate stays inside its `unsafe` prohibition.
-fn end_group(pid: u32) {
+/// End every process in the run: its cgroup first, then its process group through `kill(1)` for a
+/// kernel older than `cgroup.kill`, so the crate stays inside its `unsafe` prohibition. Both are
+/// best effort because the caller kills the direct child and reads the outcome from the cgroup.
+fn end_group(cgroup: &RunCgroup, pid: u32) {
+    let _ = cgroup.end_all();
     let _ = Command::new("kill")
         .args(["-KILL", "--", &format!("-{pid}")])
         .stdout(Stdio::null())
@@ -182,7 +185,7 @@ pub fn run(
             Ok(Some(_)) => break,
             Ok(None) => {
                 if started.elapsed() >= limits.wall {
-                    end_group(child.id());
+                    end_group(cgroup, child.id());
                     let _ = child.kill();
                     timed_out = true;
                     break;
