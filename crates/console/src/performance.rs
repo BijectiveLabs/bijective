@@ -43,6 +43,21 @@ pub struct Markout {
     pub fills: u64,
 }
 
+/// What one UTC day's fills came to for a subject, counted when they filled: the realized gain or
+/// loss of the lots they closed and the fees they paid in the quote currency. Unrealized is not a
+/// day's: it moves with every mark and belongs to the subject's total.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Day {
+    /// `YYYY-MM-DD`, the UTC date of the fills: the venue's time where it publishes one.
+    pub day: String,
+    pub fills: u64,
+    pub traded_notional: String,
+    pub realized: String,
+    pub fees: String,
+    /// Realized less fees.
+    pub closed: String,
+}
+
 /// One subject: a desk's strategy on one instrument of one venue. Money is an exact decimal in
 /// the instrument's quote currency. A figure that cannot be made is `None`, never zero.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -72,6 +87,14 @@ pub struct Performance {
     pub arrival_cost: Option<String>,
     pub arrival_cost_bps: Option<String>,
     pub markouts: Vec<Markout>,
+    /// Each day the subject filled on, oldest first. `None` from a writer that reports no days.
+    pub days: Option<Vec<Day>>,
+    /// The largest day's share of the subject's closed result, by size: `|largest day| / sum of
+    /// |each day|`, from 0 to 1. Near 1, the result is one day's (BL-IS-015's single-day check).
+    /// `None` without days or when every day closed at zero.
+    pub largest_day_share: Option<String>,
+    /// The closed result with the largest day taken out.
+    pub closed_without_largest_day: Option<String>,
     /// The control stream folded, and the last position of it this entry reflects.
     pub source: String,
     pub through: u64,
@@ -91,6 +114,16 @@ pub fn encode(p: &Performance) -> Vec<u8> {
         .iter()
         .map(|m| json!({ "horizon_s": m.horizon_s, "bps": m.bps, "fills": m.fills }))
         .collect();
+    let days: Option<Vec<Value>> = p.days.as_ref().map(|days| {
+        days.iter()
+            .map(|d| {
+                json!({
+                    "day": d.day, "fills": d.fills, "traded_notional": d.traded_notional,
+                    "realized": d.realized, "fees": d.fees, "closed": d.closed,
+                })
+            })
+            .collect()
+    });
     let value = json!({
         "format": PERFORMANCE_FORMAT,
         "desk": p.desk, "strategy": p.strategy, "venue": p.venue, "instrument": p.instrument,
@@ -102,12 +135,15 @@ pub fn encode(p: &Performance) -> Vec<u8> {
         "net": p.net, "peak_net": p.peak_net, "drawdown": p.drawdown,
         "arrival_cost": p.arrival_cost, "arrival_cost_bps": p.arrival_cost_bps,
         "markouts": markouts,
+        "days": days, "largest_day_share": p.largest_day_share,
+        "closed_without_largest_day": p.closed_without_largest_day,
         "source": p.source, "through": p.through.to_string(), "at_ns": p.at_ns.to_string(),
     });
     value.to_string().into_bytes()
 }
 
-/// Accepts exactly what `encode` writes: every field present, names and figures well formed.
+/// Accepts exactly what `encode` writes: every field present, names and figures well formed. The
+/// days and the two figures drawn from them may be absent, from a writer that predates them.
 ///
 /// # Errors
 /// `Refused` naming the first field that is missing or malformed.
@@ -139,6 +175,9 @@ pub fn decode(payload: &[u8]) -> Result<Performance, Refused> {
         arrival_cost: figure(o, "arrival_cost")?,
         arrival_cost_bps: figure(o, "arrival_cost_bps")?,
         markouts: markouts(o)?,
+        days: days(o)?,
+        largest_day_share: absent_or_figure(o, "largest_day_share")?,
+        closed_without_largest_day: absent_or_figure(o, "closed_without_largest_day")?,
         source: named(o, "source")?,
         through: digits(o, "through")?,
         at_ns: text(o, "at_ns")?.parse::<i128>().map_err(|_| Refused("at_ns"))?,
@@ -158,6 +197,50 @@ fn markouts(o: &Map<String, Value>) -> Result<Vec<Markout>, Refused> {
             })
         })
         .collect()
+}
+
+fn days(o: &Map<String, Value>) -> Result<Option<Vec<Day>>, Refused> {
+    let listed = match o.get("days") {
+        None | Some(Value::Null) => return Ok(None),
+        Some(Value::Array(listed)) => listed,
+        Some(_) => return Err(Refused("days")),
+    };
+    listed
+        .iter()
+        .map(|d| {
+            let d = d.as_object().ok_or(Refused("days"))?;
+            let day = text(d, "day").map_err(|_| Refused("days"))?;
+            if !is_utc_date(&day) {
+                return Err(Refused("days"));
+            }
+            Ok(Day {
+                day,
+                fills: count(d, "fills")?,
+                traded_notional: required(d, "traded_notional")?,
+                realized: required(d, "realized")?,
+                fees: required(d, "fees")?,
+                closed: required(d, "closed")?,
+            })
+        })
+        .collect::<Result<Vec<_>, _>>()
+        .map(Some)
+}
+
+/// `YYYY-MM-DD` with digits where the digits go. The calendar is the writer's to get right.
+fn is_utc_date(day: &str) -> bool {
+    let bytes = day.as_bytes();
+    bytes.len() == 10
+        && bytes.iter().enumerate().all(|(i, b)| match i {
+            4 | 7 => *b == b'-',
+            _ => b.is_ascii_digit(),
+        })
+}
+
+fn absent_or_figure(
+    o: &Map<String, Value>,
+    field: &'static str,
+) -> Result<Option<String>, Refused> {
+    if o.contains_key(field) { figure(o, field) } else { Ok(None) }
 }
 
 fn text(o: &Map<String, Value>, field: &'static str) -> Result<String, Refused> {

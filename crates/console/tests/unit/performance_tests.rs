@@ -28,6 +28,26 @@ pub(crate) fn sample() -> Performance {
         arrival_cost: None,
         arrival_cost_bps: None,
         markouts: vec![Markout { horizon_s: 1, bps: Some("-0.42".into()), fills: 3 }],
+        days: Some(vec![
+            Day {
+                day: "2026-11-28".into(),
+                fills: 2,
+                traded_notional: "200.00".into(),
+                realized: "0.00".into(),
+                fees: "0.10".into(),
+                closed: "-0.10".into(),
+            },
+            Day {
+                day: "2026-11-29".into(),
+                fills: 1,
+                traded_notional: "101.25".into(),
+                realized: "1.20".into(),
+                fees: "0.05".into(),
+                closed: "1.15".into(),
+            },
+        ]),
+        largest_day_share: Some("0.9200".into()),
+        closed_without_largest_day: Some("-0.10".into()),
         source: "control".into(),
         through: 41,
         at_ns: 1_800_000_000_000_000_000,
@@ -63,4 +83,25 @@ fn another_format_or_a_missing_field_is_refused() {
 fn each_mode_has_its_own_stream() {
     assert_eq!(stream_of("live"), "performance");
     assert_eq!(stream_of("paper"), "performance-paper");
+}
+
+/// A writer from before the days were written still reads: its entries say nothing of days, which
+/// is not a day of nothing.
+#[test]
+fn an_entry_without_days_reads_as_reporting_none() {
+    let mut value: serde_json::Value = serde_json::from_slice(&encode(&sample())).expect("json");
+    let o = value.as_object_mut().expect("object");
+    for field in ["days", "largest_day_share", "closed_without_largest_day"] {
+        o.remove(field);
+    }
+    let read = decode(value.to_string().as_bytes()).expect("an older entry reads");
+    assert_eq!(read.days, None);
+    assert_eq!(read.largest_day_share, None);
+}
+
+#[test]
+fn a_day_that_is_not_a_utc_date_is_refused() {
+    let mut value: serde_json::Value = serde_json::from_slice(&encode(&sample())).expect("json");
+    value["days"][0]["day"] = serde_json::json!("28/11/2026");
+    assert_eq!(decode(value.to_string().as_bytes()), Err(Refused("days")));
 }

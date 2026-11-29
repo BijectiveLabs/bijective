@@ -44,6 +44,8 @@ const COLUMNS: &[(&str, Unit)] = &[
     ("markout 30s bps", Unit::Decimal),
     ("markout 60s bps", Unit::Decimal),
     ("markout 60s fills", Unit::Count),
+    ("largest day share", Unit::Decimal),
+    ("closed without largest day", Unit::Decimal),
     ("source", Unit::Text),
     ("through", Unit::Count),
 ];
@@ -95,6 +97,8 @@ fn cells(run: &str, p: &Performance) -> Vec<Cell> {
         optional(p.arrival_cost_bps.as_ref()),
     ];
     row.extend(markout_cells(p));
+    row.push(optional(p.largest_day_share.as_ref()));
+    row.push(optional(p.closed_without_largest_day.as_ref()));
     row.push(Cell::text(p.source.clone()));
     row.push(Cell::Integer(i128::from(p.through)));
     row
@@ -150,6 +154,76 @@ impl Panel for StrategiesPanel {
     fn rows(&self) -> Option<Table> {
         let mut table = Table::new(COLUMNS);
         table.rows.extend(self.latest.values().map(|(run, p)| cells(run, p)));
+        Some(table)
+    }
+}
+
+/// The columns of a subject's day.
+pub(crate) const DAY_COLUMNS: &[(&str, Unit)] = &[
+    ("run", Unit::Text),
+    ("desk", Unit::Text),
+    ("strategy", Unit::Text),
+    ("venue", Unit::Text),
+    ("instrument", Unit::Text),
+    ("quote currency", Unit::Text),
+    ("day", Unit::Text),
+    ("fills", Unit::Count),
+    ("traded notional", Unit::Decimal),
+    ("realized", Unit::Decimal),
+    ("fees", Unit::Decimal),
+    ("closed", Unit::Decimal),
+];
+
+/// What each subject's fills came to on each UTC day, from its newest entry: whether a result is
+/// the whole record's or one day's (BL-IS-015).
+#[derive(Default)]
+pub struct StrategyDaysPanel {
+    pub latest: BTreeMap<Subject, (String, Performance)>,
+}
+
+impl Panel for StrategyDaysPanel {
+    fn title(&self) -> &'static str {
+        "Strategy days"
+    }
+
+    fn apply(&mut self, entry: &Entry<'_>) {
+        let Entry::Performance { run, performance: p } = entry else { return };
+        let key = (
+            (*run).to_string(),
+            p.desk.clone(),
+            p.strategy.clone(),
+            p.venue.clone(),
+            p.instrument.clone(),
+        );
+        self.latest.insert(key, ((*run).to_string(), (*p).clone()));
+    }
+
+    fn render(&self, out: &mut String) {
+        let days: usize =
+            self.latest.values().map(|(_, p)| p.days.as_ref().map_or(0, Vec::len)).sum();
+        out.push_str(&format!("<p class=\"none\">{days} subject day(s).</p>"));
+    }
+
+    fn rows(&self) -> Option<Table> {
+        let mut table = Table::new(DAY_COLUMNS);
+        for (run, p) in self.latest.values() {
+            for day in p.days.iter().flatten() {
+                table.rows.push(vec![
+                    Cell::text(run.clone()),
+                    Cell::text(p.desk.clone()),
+                    optional(p.strategy.as_ref()),
+                    Cell::text(p.venue.clone()),
+                    Cell::text(p.identity.clone().unwrap_or_else(|| p.instrument.clone())),
+                    optional(p.quote_currency.as_ref()),
+                    Cell::text(day.day.clone()),
+                    Cell::Integer(i128::from(day.fills)),
+                    Cell::text(day.traded_notional.clone()),
+                    Cell::text(day.realized.clone()),
+                    Cell::text(day.fees.clone()),
+                    Cell::text(day.closed.clone()),
+                ]);
+            }
+        }
         Some(table)
     }
 }

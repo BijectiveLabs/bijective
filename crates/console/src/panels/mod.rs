@@ -39,7 +39,7 @@ pub use orders::{DecisionsPanel, OrdersPanel, RefusedPanel};
 pub use risk::{LimitsPanel, PostconditionsPanel, SafeStatePanel};
 pub use scopes::ScopesPanel;
 pub use standing::{Standing, StandingPanel};
-pub use strategies::{StrategiesPanel, StrategyHistoryPanel};
+pub use strategies::{StrategiesPanel, StrategyDaysPanel, StrategyHistoryPanel};
 pub use venues::{ReconciliationPanel, VenuesPanel};
 
 use crate::panel::Panel;
@@ -111,7 +111,11 @@ pub fn groups() -> Vec<Group> {
         group(
             "strategies",
             "Strategies",
-            vec![Box::new(StrategiesPanel::default()), Box::new(StrategyHistoryPanel::default())],
+            vec![
+                Box::new(StrategiesPanel::default()),
+                Box::new(StrategyDaysPanel::default()),
+                Box::new(StrategyHistoryPanel::default()),
+            ],
         ),
         group(
             "detections",
