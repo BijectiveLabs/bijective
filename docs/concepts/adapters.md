@@ -27,6 +27,17 @@ depend on the target list; venue selection remains a registry and adapter concer
 
 ## The contract
 
+<div class="diagram-light">
+
+![Venue Adapter Contract, Connection State, and Continuity](/diagrams/08-adapter-contract-boundary-light.svg)
+
+</div>
+<div class="diagram-dark">
+
+![Venue Adapter Contract, Connection State, and Continuity](/diagrams/08-adapter-contract-boundary-dark.svg)
+
+</div>
+
 Market data and execution are separate traits, `VenueData` and `VenueExecution`. They have
 different lifecycles, failure modes and credentials: a read-only key can serve data with no
 execution capability at all. `VenueFactory` builds both and is the only place a venue name appears

@@ -7,6 +7,17 @@ the same code as a live run. It opens nothing and reads no clock: every instant 
 
 ## One step
 
+<div class="diagram-light">
+
+![Run Modes Parity and Simulated Venue Step Loop](/diagrams/06-run-modes-parity-light.svg)
+
+</div>
+<div class="diagram-dark">
+
+![Run Modes Parity and Simulated Venue Step Loop](/diagrams/06-run-modes-parity-dark.svg)
+
+</div>
+
 For each market input, in this order:
 
 1. **The market moves.** The record updates the book, and orders already resting are matched

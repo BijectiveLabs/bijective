@@ -19,6 +19,17 @@ risk gate, the order path and the record of every decision.
 
 ## How a decision travels
 
+<div class="diagram-light">
+
+![Decision and Order Path Algorithm](/diagrams/02-decision-order-path-light.svg)
+
+</div>
+<div class="diagram-dark">
+
+![Decision and Order Path Algorithm](/diagrams/02-decision-order-path-dark.svg)
+
+</div>
+
 ```
 venue -> adapter -> data engine -> market stream
                                        |

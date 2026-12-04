@@ -22,6 +22,17 @@ system-clock read anywhere outside the clock crate.
 
 ## The event store
 
+<div class="diagram-light">
+
+![Event Sourcing, Hash-Chained Store, and Dual Clock](/diagrams/05-event-sourcing-store-light.svg)
+
+</div>
+<div class="diagram-dark">
+
+![Event Sourcing, Hash-Chained Store, and Dual Clock](/diagrams/05-event-sourcing-store-dark.svg)
+
+</div>
+
 `bijective-event-store` stores each stream as a directory of segment files.
 
 ```

@@ -1,0 +1,39 @@
+...@_styles
+
+title: |md
+  ### Venue Adapter Contract, Connection State, and Continuity
+|
+
+direction: right
+
+venue: "External Venue\n(REST + WebSocket)" {class: core-box}
+
+adapter: "Isolated Venue Crate (crates/adapters/<venue>)" {
+  class: boundary
+  conn: "ConnectionState\nDisconnected -> Connecting -> Connected\nDegraded (Backlogged / Stale / Incomplete)" {class: gate-box}
+  normalise: "bijective-venue::normalise\nDecimal strings -> Scaled integers\nError taxonomy mapping" {class: core-box}
+  resilience: "Resilience Layer\nRate Budget + Circuit Breaker + Jitter Backoff" {class: warn-box}
+  vdata: "VenueData Trait\nConfirmed SubscriptionAck only" {class: engine-box}
+  vexec: "VenueExecution Trait\nsubmit(Clearance) / cancel()" {class: engine-box}
+
+  conn -> vdata: "is_usable() == true only" {class: immutable-edge}
+  normalise -> vdata
+  resilience -> vexec
+}
+
+reconnect: "Reconnect Continuity Protocol" {
+  class: boundary
+  unbroken: "Continuity::Unbroken\nContinue stream" {class: safe-box}
+  gap: "Continuity::Gap(from_seq, to_seq)\nDrop book -> Snapshot resync" {class: warn-box}
+  unknown_gap: "Continuity::GapOfUnknownExtent\nDrop book -> Snapshot resync + Alert" {class: danger-box}
+}
+
+core_boundary: "Platform Core Boundary\n(Zero venue names above adapter contract)" {class: gate-box}
+
+venue -> adapter.conn: "Frames"
+adapter.vexec -> venue: "Signed requests"
+adapter.conn -> reconnect.unbroken: "Seq intact"
+adapter.conn -> reconnect.gap: "Bounded seq jump" {class: async-edge}
+adapter.conn -> reconnect.unknown_gap: "Seq unknown" {class: danger-edge}
+adapter.vdata -> core_boundary: "Normalised MarketEvent" {class: immutable-edge}
+core_boundary -> adapter.vexec: "Clearance + OrderRequest" {class: immutable-edge}

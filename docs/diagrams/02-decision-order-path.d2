@@ -1,0 +1,47 @@
+...@_styles
+
+title: |md
+  ### Decision and Order Path Algorithm (OrderPath::place)
+|
+
+direction: down
+
+proposal: "Strategy Proposal\n(from proposals stream)" {class: core-box}
+
+state_check: "1. TradingState Check\nIs state == Active?" {class: gate-box}
+refuse_halted: "Refused (NotActive)\nLimit state not consulted" {class: danger-box}
+
+instrument_check: "2. Instrument Check\n(instrument_refusal)\nTrading and qty >= min_size?" {class: gate-box}
+refuse_inst: "Refused (InstrumentRefused)" {class: danger-box}
+
+risk_eval: "3. PreTradeCheck::assess\n(bijective-limits)" {class: gate-box}
+refuse_risk: "Refused + SafeStateDriven\n(Breached / Unjudged / Stale / ClockSkew)" {class: danger-box}
+
+mint_clearance: "4. clear_to_submit\nMints Clearance token\n(Only mint site in platform)" {class: safe-box}
+
+write_intent: "5. Write Intent to control stream\n(Durable sync BEFORE venue call)" {class: engine-box}
+
+venue_submit: "6. VenueExecution::submit(Clearance)\nAdapter translates and sends" {class: gate-box}
+
+outcome_known: "Settled (Accepted / Rejected)\nRecord Settled in control stream" {class: safe-box}
+outcome_unknown: "Settled (Unknown)\nKeep budget reservation\nRoute to Reconciliation" {class: warn-box}
+
+cancel_path: "Cancel Path (Reduce-Only)\nRequires NO Clearance\nRecords Withdrawn" {class: core-box}
+
+proposal -> state_check
+state_check -> refuse_halted: "Halted or Reducing" {class: danger-edge}
+state_check -> instrument_check: "Active" {class: immutable-edge}
+
+instrument_check -> refuse_inst: "Unknown / Halted / Below min" {class: danger-edge}
+instrument_check -> risk_eval: "Valid" {class: immutable-edge}
+
+risk_eval -> refuse_risk: "Drive(SafeState, Reason)" {class: danger-edge}
+risk_eval -> mint_clearance: "Continue" {class: immutable-edge}
+
+mint_clearance -> write_intent: "Clearance" {class: immutable-edge}
+write_intent -> venue_submit: "Persisted" {class: immutable-edge}
+
+venue_submit -> outcome_known: "Venue answered"
+venue_submit -> outcome_unknown: "Timeout / Drop / Unreadable" {class: async-edge}
+
+refuse_risk -> cancel_path: "Sweep working non-exits" {class: async-edge}

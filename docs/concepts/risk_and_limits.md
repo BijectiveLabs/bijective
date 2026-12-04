@@ -50,6 +50,17 @@ A deployment with one desk and one venue uses the same model with levels collaps
 
 ## Judging
 
+<div class="diagram-light">
+
+![Risk Evaluation Gate and Fail-Closed Hierarchy](/diagrams/04-risk-evaluation-gate-light.svg)
+
+</div>
+<div class="diagram-dark">
+
+![Risk Evaluation Gate and Fail-Closed Hierarchy](/diagrams/04-risk-evaluation-gate-dark.svg)
+
+</div>
+
 A comparison across units refuses rather than returning "no breach". A limit that cannot be
 evaluated is treated as failed, never as passed.
 

@@ -990,3 +990,29 @@ nav#VPSidebarNav a[href="#"] .vp-external-link-icon,
   opacity: 1;
 }
 
+/* Dual-theme D2 diagrams */
+.diagram-dark {
+  display: none;
+}
+
+.diagram-light {
+  display: block;
+}
+
+.dark .diagram-dark {
+  display: block;
+}
+
+.dark .diagram-light {
+  display: none;
+}
+
+.diagram-dark img,
+.diagram-light img {
+  display: block;
+  margin: 1.25rem auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+

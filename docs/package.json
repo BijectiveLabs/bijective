@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vitepress dev",
     "build": "vitepress build",
-    "preview": "vitepress preview"
+    "preview": "vitepress preview",
+    "diagrams": "node scripts/build_diagrams.mjs"
   },
   "devDependencies": {
     "vitepress": "^1.6.3",

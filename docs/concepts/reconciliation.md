@@ -20,6 +20,17 @@ wall-clock moment is ambiguous across streams; a sequence position is not.
 
 ## Classes of divergence
 
+<div class="diagram-light">
+
+![Read-Only Reconciliation Algorithm](/diagrams/07-reconciliation-loop-light.svg)
+
+</div>
+<div class="diagram-dark">
+
+![Read-Only Reconciliation Algorithm](/diagrams/07-reconciliation-loop-dark.svg)
+
+</div>
+
 | Class | Response |
 |---|---|
 | In-flight | A window, recomputed every run. A divergence that outlives the window is reclassified rather than staying quiet |

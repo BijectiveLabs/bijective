@@ -1,0 +1,42 @@
+...@_styles
+
+title: |md
+  ### Risk Evaluation Gate and Fail-Closed Hierarchy
+|
+
+direction: down
+
+scopes: "6-Level Scope Hierarchy (Scaled Int, Amount::SCALE = 8)" {
+  class: boundary
+  s1: "portfolio" {class: core-box}
+  s2: "desk" {class: core-box}
+  s3: "venue" {class: core-box}
+  s4: "strategy" {class: core-box}
+  s5: "underlying" {class: core-box}
+  s6: "instrument" {class: core-box}
+  s1 -> s2 -> s3 -> s4 -> s5 -> s6
+}
+
+assess: "PreTradeCheck::assess(now_ns)\nZero I/O, Zero Lock, Zero Allocation" {
+  class: boundary
+  c1: "1. HeldState present?\n(NeverPrimed)" {class: gate-box}
+  c2: "2. now_ns - received_at_ns <= staleness_bound_ns?\n(InputsStale)" {class: gate-box}
+  c3: "3. All limit scopes present and unit-matched?\n(Unjudgeable)" {class: gate-box}
+  c4: "4. limit.judge(observed)\n(Breached)" {class: gate-box}
+  c1 -> c2 -> c3 -> c4
+}
+
+verdicts: "PreTradeVerdict and SafeState Selection" {
+  class: boundary
+  v_cont: "PreTradeVerdict::Continue\nProceed to clear_to_submit" {class: safe-box}
+  v_red: "SafeState::Reducing\nWithdraw entries, allow reduce-only exits" {class: warn-box}
+  v_halt: "SafeState::Halted\nRefuse all new orders immediately" {class: danger-box}
+}
+
+scopes -> assess.c1: "ExposureSnapshot"
+assess.c1 -> verdicts.v_halt: "Missing" {class: danger-edge}
+assess.c2 -> verdicts.v_halt: "Stale" {class: danger-edge}
+assess.c3 -> verdicts.v_halt: "Unjudgeable / UnitMismatch" {class: danger-edge}
+assess.c4 -> verdicts.v_red: "Breach + reduce-only enforced" {class: async-edge}
+assess.c4 -> verdicts.v_halt: "Breach (loss, drawdown, or no exit enforcement)" {class: danger-edge}
+assess.c4 -> verdicts.v_cont: "All limits compliant" {class: immutable-edge}

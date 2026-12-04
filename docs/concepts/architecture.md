@@ -6,6 +6,17 @@ can halt trading.
 
 ## Dependency direction
 
+<div class="diagram-light">
+
+![Bijective System Architecture and Process Isolation](/diagrams/01-system-architecture-light.svg)
+
+</div>
+<div class="diagram-dark">
+
+![Bijective System Architecture and Process Isolation](/diagrams/01-system-architecture-dark.svg)
+
+</div>
+
 ```
 Market data       (venue adapters -> data engine)
   |

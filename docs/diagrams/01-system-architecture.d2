@@ -1,0 +1,81 @@
+...@_styles
+
+title: |md
+  ### Bijective System Architecture and Process Isolation
+|
+
+direction: right
+
+venues: "External Venues" {
+  class: boundary
+  cex: "CEX / DEX\n(Bybit, Hyperliquid)" {class: core-box}
+  pred: "Prediction\n(Polymarket)" {class: core-box}
+  eq: "Equities\n(Alpaca)" {class: core-box}
+}
+
+adapters: "Adapter Layer (crates/adapters/*)" {
+  class: boundary
+  venue_data: "VenueData\nNormalised Market Feed" {class: core-box}
+  venue_exec: "VenueExecution\nRequires Clearance" {class: gate-box}
+  secrets: "SecretsBroker\nSealed Keystore" {class: warn-box}
+  secrets -> venue_exec: "Scoped credential" {class: async-edge}
+}
+
+core_engines: "Core Processes (Isolated Failure Boundaries)" {
+  class: boundary
+
+  data_engine: "bijective-data-engine" {
+    class: engine-box
+    ingestor: "Frame Capture + Gap Detection" {class: core-box}
+    normaliser: "Model Normalisation (Scaled Int)" {class: core-box}
+    ingestor -> normaliser
+  }
+
+  strategy_engine: "bijective-strategy-engine" {
+    class: engine-box
+    supervisor: "Sandbox Supervisor (cgroup v2)" {class: core-box}
+    strategy_proc: "Strategy Process\nstdin JSON -> stdout Proposals\n(No Network / No Secrets)" {class: warn-box}
+    supervisor -> strategy_proc: "Market events"
+  }
+
+  control_engine: "bijective-control-engine" {
+    class: engine-box
+    trading_state: "TradingState\n(Starts Halted)" {class: danger-box}
+    risk_gate: "PreTradeCheck + Limits\n(clear_to_submit -> Clearance)" {class: gate-box}
+    order_path: "OrderPath::place\nIntent -> Submit -> Settled" {class: gate-box}
+    trading_state -> risk_gate: "Active only"
+    risk_gate -> order_path: "Clearance" {class: immutable-edge}
+  }
+}
+
+event_store: "bijective-event-store\nAppend-Only, Hash-Chained, Single-Writer Streams" {
+  class: store-shape
+}
+
+operational: "Operational and Surface (Read-Side Only)" {
+  class: boundary
+  op_host: "bijective-operational-host\nStore Verification Sweep" {class: core-box}
+  verify_venue: "bijective-verify-venue\nScheduled Venue Assurance" {class: core-box}
+  reconcile: "bijective-reconciliation\nRead-Only Sequence Compare" {class: core-box}
+  console: "bijective-console\nLoopback / mTLS HTTPS" {class: core-box}
+}
+
+venues.cex -> adapters.venue_data: "Frames"
+venues.pred -> adapters.venue_data
+venues.eq -> adapters.venue_data
+
+adapters.venue_data -> core_engines.data_engine.ingestor: "Raw frames"
+core_engines.data_engine.normaliser -> event_store: "frames-*, market-*, facts-*" {class: immutable-edge}
+
+event_store -> core_engines.strategy_engine.supervisor: "market-*, facts-*" {class: immutable-edge}
+core_engines.strategy_engine.strategy_proc -> event_store: "proposals (live / paper / research)" {class: immutable-edge}
+
+event_store -> core_engines.control_engine.order_path: "proposals, commands" {class: immutable-edge}
+core_engines.control_engine.order_path -> adapters.venue_exec: "submit(Clearance)" {class: immutable-edge}
+adapters.venue_exec -> venues.cex: "Signed order"
+core_engines.control_engine.order_path -> event_store: "control, limits, control-feedback" {class: immutable-edge}
+
+event_store -> operational.op_host: "Verify segments" {class: async-edge}
+event_store -> operational.reconcile: "PlatformPosition" {class: async-edge}
+event_store -> operational.console: "Read streams" {class: async-edge}
+adapters.venue_exec -> operational.reconcile: "VenuePosition (read-only)" {class: async-edge}

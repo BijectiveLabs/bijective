@@ -6,6 +6,17 @@ replay fold the same events to the same state.
 
 ## States
 
+<div class="diagram-light">
+
+![Order Lifecycle State Machine](/diagrams/03-order-state-machine-light.svg)
+
+</div>
+<div class="diagram-dark">
+
+![Order Lifecycle State Machine](/diagrams/03-order-state-machine-dark.svg)
+
+</div>
+
 ```
 Created -> Submitted -> Accepted -> PartiallyFilled -> Filled
                |            |              |

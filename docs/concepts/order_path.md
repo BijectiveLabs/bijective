@@ -18,6 +18,17 @@ minting lives in the control engine because the evaluation crate is kept free of
 
 ## Placing an order
 
+<div class="diagram-light">
+
+![Decision and Order Path Algorithm](/diagrams/02-decision-order-path-light.svg)
+
+</div>
+<div class="diagram-dark">
+
+![Decision and Order Path Algorithm](/diagrams/02-decision-order-path-dark.svg)
+
+</div>
+
 `OrderPath::place` is the only caller of `submit`. Inside it:
 
 1. A halted platform is refused before limit state is consulted. A halt already decided is not
