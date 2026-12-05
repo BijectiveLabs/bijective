@@ -16,6 +16,15 @@
 
 </div>
 
+Trading systems often separate research scripts from live execution, letting strategies drift between backtest and production or reach a venue without an enforced risk check and audit trail.
+
+- **One execution path from research to live:** Backtest, paper, and live runs execute the same strategy process through the same Rust order path and write the same event record.
+- **Deterministic risk gate:** Every order requires a clearance minted by six-level risk evaluation, and nodes fail closed on stale inputs or unrecovered limits.
+- **Sandboxed strategies in any language:** Strategies run in isolated Linux cgroup v2 processes over JSON lines, with a Python library provided and no access to venue keys.
+- **Multi-asset, multi-venue architecture:** One core model across crypto spot and perpetuals (Bybit, Hyperliquid), US equities (Alpaca), and prediction markets (Polymarket).
+- **Self-hosted Rust core and append-only record:** Built in Rust with documented binary formats so every decision, fill, and limit check can be replayed and verified offline.
+- **MCP integration for research agents:** `bijective-mcp` connects AI agent clients to the research programs in read-only mode, with no path to submit or modify live orders.
+
 <table align="center">
   <tr><th>Branch</th><th>Version</th><th>Build</th></tr>
   <tr>
@@ -221,3 +230,11 @@ What is released here stays open:
 - Formats are open: the event store, the wire formats and the market archive are documented, so
   everything a node holds can be read without anything else from us.
 - Nothing here depends on a Bijective Pro component.
+
+Copyright (c) 2026 Bijective Labs.
+
+<br>
+
+<p align="center">
+  <a href="https://www.bijectivelabs.dev"><img src="assets/bijectivelabs.svg" alt="Bijective Labs" width="100%"></a>
+</p>

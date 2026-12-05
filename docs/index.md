@@ -1,5 +1,7 @@
 # Bijective Documentation
 
+Trading systems often separate research scripts from live execution, letting strategies drift between backtest and production or reach a venue without an enforced risk check and audit trail. Bijective is a self-hosted Rust trading platform built so every run mode shares one order path, every order passes a mandatory risk gate, and every decision can be replayed from an append-only record.
+
 | Section | Contents |
 |---|---|
 | [Getting started](getting_started/index.md) | Requirements, building, and a first strategy run |
