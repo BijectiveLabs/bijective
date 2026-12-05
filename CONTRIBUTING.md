@@ -36,23 +36,23 @@ toolchains and [Quality gates](docs/developer_guide/ci_gates.md) for what the ga
 
 A pull request:
 
-- includes a test that fails without the change and passes with it;
+- includes a test that fails without the change and passes with it.
 - updates, in the same pull request, every document that describes the changed behaviour, flag,
-  format, stream, default or command;
+  format, stream, default or command.
 - states, for a change to the order path, risk limits or stored state, what happens to an open
-  order, to reserved budget and to the trading state if the changed component fails;
+  order, to reserved budget and to the trading state if the changed component fails.
 - keeps source files under 600 lines and functions under 80 lines, formatted by `cargo fmt`
-  with the repository's `rustfmt.toml`;
-- keeps formatting changes and logic changes in separate commits;
+  with the repository's `rustfmt.toml`.
+- keeps formatting changes and logic changes in separate commits.
 - starts every new `.rs`, `.py` and `.sh` file with the licence notice the other files carry
   (`SPDX-License-Identifier: Apache-2.0` and the copyright line), after a shebang where there is
-  one. A contributor may add their own copyright line below it; existing notices are not removed.
+  one. A contributor may add their own copyright line below it, and existing notices are not
+  removed.
 
 ## Names
 
-The licence covers the code, not the name (section 6 of the licence). See
-[TRADEMARKS.md](TRADEMARKS.md) for how the Bijective name may be used by a fork or a
-redistribution.
+The licence covers the code only (section 6 of the licence). See [TRADEMARKS.md](TRADEMARKS.md) for
+how the Bijective name may be used by a fork or a redistribution.
 
 ## Security
 

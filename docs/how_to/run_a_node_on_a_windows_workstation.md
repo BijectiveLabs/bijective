@@ -5,7 +5,7 @@ Drill: scripts/verify/node.sh
 Applies-To: a Windows 11 machine that runs the platform before a server is available, and after any
             change to its WSL configuration
 
-**Why:** a node is the same on every Linux host: the units generated from the manifest, the paths
+A node is the same on every Linux host: the units generated from the manifest, the paths
 the manifest names, systemd and a delegated cgroup v2 subtree. WSL 2 with systemd enabled is such a
 host. Nothing in the platform changes for it, so a node rehearsed here moves to a server with
 [Move a node to another host](move_a_node_to_another_host.md) and runs from the same units.
@@ -60,11 +60,11 @@ All four held on the host measured above (2026-11-27).
 
 ## What this host does not give
 
-- **Uptime.** The node runs while Windows runs. Sleep, hibernation, a restart for an update or a
+- Uptime. The node runs while Windows runs. Sleep, hibernation, a restart for an update or a
   `wsl --shutdown` stop it, and nothing starts the distribution again after Windows starts until a
   user opens it. A node that holds positions needs
   [Close positions when a node stops](close_positions_when_a_node_stops.md) in place before it
   trades.
-- **A server's network path.** WSL uses NAT by default. Venue latency measured here is the
+- A server's network path. WSL uses NAT by default. Venue latency measured here is the
   workstation's, so [Measure what an exchange costs on this node](measure_what_an_exchange_costs.md)
   is run again after a move.

@@ -1,7 +1,7 @@
 # Evaluation and Promotion
 
 A strategy moves towards capital one stage at a time, and each step is decided from the record the
-platform already holds. The crates here decide; they never start a strategy or place an order.
+platform already holds. The crates here decide, and they never start a strategy or place an order.
 
 | Crate | Role |
 |---|---|
@@ -24,13 +24,13 @@ history. Figures a run produced that the registration never named are reported a
 
 A walk-forward split is validated at construction. It refuses:
 
-- no folds, so nothing was held out;
-- a segment that reads nothing;
-- a test segment that begins before the learn segment it follows ends;
-- two test segments covering the same stretch of history;
+- no folds, so nothing was held out,
+- a segment that reads nothing,
+- a test segment that begins before the learn segment it follows ends,
+- two test segments covering the same stretch of history,
 - a fold reaching past the position the run was allowed to read.
 
-Learn segments may overlap; each fold learning from everything before it is what walk-forward means.
+Learn segments may overlap. Each fold learning from everything before it is what walk-forward means.
 
 ## Sufficiency
 
@@ -78,7 +78,7 @@ Reproduction is checked first, because a run that cannot be repeated makes every
 statement about something that happened once. A refusal names the term that stopped it.
 
 A cleared stage carries the run it was decided about, so skipping a stage cannot be expressed. The
-paper stage runs a strategy against live data with no order reaching a venue (`--stage paper`);
+paper stage runs a strategy against live data with no order reaching a venue (`--stage paper`),
 its orders are placed and filled on the [simulated venue](simulated_venue.md).
 
 ```bash

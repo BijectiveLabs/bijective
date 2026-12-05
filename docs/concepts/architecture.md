@@ -6,6 +6,17 @@ can halt trading.
 
 ## Dependency direction
 
+<div class="diagram-light">
+
+![Bijective System Architecture and Process Isolation](/diagrams/01-system-architecture-light.svg)
+
+</div>
+<div class="diagram-dark">
+
+![Bijective System Architecture and Process Isolation](/diagrams/01-system-architecture-dark.svg)
+
+</div>
+
 ```
 Market data       (venue adapters -> data engine)
   |
@@ -22,7 +33,7 @@ Venue
 
 The direction is enforced, not documented:
 
-- Execution depends on risk; risk never depends on execution. Submitting an order requires a
+- Execution depends on risk. Risk never depends on execution. Submitting an order requires a
   `Clearance`, and a clearance is minted only by a risk evaluation that passed. No code path from a
   strategy to a venue skips it. The `Order path closed` gate checks this on every change.
 - An engine (data, control, strategy) depends only on the core, on the adapters and on its own
@@ -30,7 +41,7 @@ The direction is enforced, not documented:
   `Dependency direction` gate enforces it.
 - Nothing above the adapter contract names a venue. Adding a venue means adding one adapter crate
   and registering it.
-- Operational components depend on the core; the core never depends on them. With every
+- Operational components depend on the core. The core never depends on them. With every
   operational program stopped, the core starts, ingests and runs. The `Boundary` gate drills this.
 
 ## Programs
@@ -39,10 +50,10 @@ The direction is enforced, not documented:
 |---|---|---|---|
 | Data engine | `bijective-data-engine` | Connects to venues, normalises market data and records it | Core |
 | Control engine | `bijective-control-engine` | Holds the risk evaluation, the pre-trade check, the single trading state and the order path | Core |
-| Strategy engine | `bijective-strategy-engine` | Supervises sandboxed strategy runs; holds no credential and opens no venue connection | Core |
+| Strategy engine | `bijective-strategy-engine` | Supervises sandboxed strategy runs, holding no credential and opening no venue connection | Core |
 | Operational host | `bijective-operational-host` | Sweeps the event store and reports each segment's verification verdict | Operational |
 | Venue assurance | `bijective-verify-venue` | A scheduled check, daily by default, that a venue still behaves as its profile declares | Operational |
-| Console | `bijective-console` | The operator view; the only network-facing surface, bound to loopback, or HTTPS with client certificates | Surface |
+| Console | `bijective-console` | The operator view, the only network-facing surface, bound to loopback or HTTPS with client certificates | Surface |
 
 Supporting tools: `bijective-backtest`, `bijective-paper`, `bijective-promote` and
 `bijective-report` for strategy work. `bijective-profile` drafts a venue profile from the venue's
@@ -55,17 +66,17 @@ journal, and `bijective-check-ordering` checks ordering across streams.
 
 Every program links the same core crates, and none of them belongs to an engine:
 
-- **Clock.** One abstraction with a wall-clock and a sequence-driven implementation. Every component
+- Clock. One abstraction with a wall-clock and a sequence-driven implementation. Every component
   reads time through it, which is what makes deterministic replay possible. See
   [Event sourcing](event_sourcing.md).
-- **Event store.** Append-only, hash-chained segments, single writer per stream. Programs
+- Event store. Append-only, hash-chained segments, single writer per stream. Programs
   communicate through it.
-- **Bus.** In-process messaging inside one program. Messages that cross a process boundary go
+- Bus. In-process messaging inside one program. Messages that cross a process boundary go
   through the event store, because a lost cross-process message cannot be told from one never sent.
-- **Codec and signal layouts.** The fixed binary encoding of events and the message layouts
+- Codec and signal layouts. The fixed binary encoding of events and the message layouts
   programs exchange.
-- **Secrets broker.** The only path from a component to a credential. See [Secrets](secrets.md).
-- **Model.** Platform identities and domain types shared by every program.
+- Secrets broker. The only path from a component to a credential. See [Secrets](secrets.md).
+- Model. Platform identities and domain types shared by every program.
 
 ## Ordering across programs
 
@@ -82,8 +93,8 @@ mode names the same three.
 
 | Mode | What it is for | Market data | Clock | Orders |
 |---|---|---|---|---|
-| Backtest | A strategy and the order path over recorded history | Recorded | Driven by the recorded sequence | Matched on a simulated venue per configured venue ([decision 0015](../decisions/0015-backtest-through-the-order-path.md)); no venue is opened |
-| Paper | A strategy against live data with no capital at risk | Real time | Wall clock | Matched on a simulated venue per configured venue, from its profile; no order leaves the node and no credential is read |
+| Backtest | A strategy and the order path over recorded history | Recorded | Driven by the recorded sequence | Matched on a simulated venue per configured venue ([decision 0015](../decisions/0015-backtest-through-the-order-path.md)), with no venue opened |
+| Paper | A strategy against live data with no capital at risk | Real time | Wall clock | Matched on a simulated venue per configured venue, from its profile. No order leaves the node and no credential is read |
 | Live | Trading | Real time | Wall clock | Sent to the venue. Capital at risk |
 
 A run reaches a venue in exactly one case: live mode on live inputs. A test over every combination
@@ -94,7 +105,7 @@ The same three modes in each program:
 | Mode | Control engine | Strategy engine | Promotion stage |
 |---|---|---|---|
 | Backtest | `--mode backtest --replay-from <ns> --market-store <dir> --market <stream>` (reads `proposals-backtest`) | A bounded run: `--to-position` (class `research`, proposals to `proposals-research`) | `backtest` |
-| Paper | `--mode paper` (reads `proposals-paper`; orders matched on the simulated venue) | A session: `--stage paper` (proposals to `proposals-paper`) | `paper` |
+| Paper | `--mode paper` (reads `proposals-paper`, orders matched on the simulated venue) | A session: `--stage paper` (proposals to `proposals-paper`) | `paper` |
 | Live | `--mode live` | A session: `--stage live` (proposals to `proposals`) | `live` |
 
 A paper node keeps its own record: `proposals-paper`, `control-paper`, `limits-paper` and
@@ -118,8 +129,8 @@ run, because every decision is journaled with the positions of the events it con
 
 - At start, each program rebuilds its state by replaying its own journal. The readiness state
   `Replaying` is this.
-- A backtest is fed from a recording. `--replay-from <ns>` gives the instant its clock starts at;
-  the clock then moves only with the recorded sequence, so the same recording yields the same
+- A backtest is fed from a recording. `--replay-from <ns>` sets the instant its clock starts at,
+  and the clock then moves only with the recorded sequence, so the same recording yields the same
   bytes. The `Replay parity` gate runs a backtest twice and compares the control streams.
 - Replaying a paper or live run on its own journal is not built yet. `--replay-from` is refused
   for those modes, so a paper or live run is never started on a clock it was not given.
@@ -134,7 +145,7 @@ trading state `Halted`. Trading resumes only by an authorised operator command a
 rebuilt and verified. An install, a restart and a crash therefore begin from the same safe
 position. See [Order path](order_path.md). A paper run or a backtest given no operator registry
 resumes itself by a recorded command, since nobody could sign one and neither places capital
-([decision 0015](../decisions/0015-backtest-through-the-order-path.md)); a live node refuses to
+([decision 0015](../decisions/0015-backtest-through-the-order-path.md)). A live node refuses to
 start without a registry.
 
 ## One code path for every mode
@@ -146,6 +157,6 @@ supervisor. They differ only in the clock implementation and in where market eve
 ## Deployment shape
 
 All programs are built, released and installed together and carry one version. The default is a
-single host; programs communicate only through the store, so distribution is a deployment choice.
+single host. Programs communicate only through the store, so distribution is a deployment choice.
 No outbound telemetry, no external assets, and the console binds loopback unless given HTTPS with client certificates. See
 [Deployment](deployment.md).

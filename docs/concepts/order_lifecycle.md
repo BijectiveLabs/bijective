@@ -6,6 +6,17 @@ replay fold the same events to the same state.
 
 ## States
 
+<div class="diagram-light">
+
+![Order Lifecycle State Machine](/diagrams/03-order-state-machine-light.svg)
+
+</div>
+<div class="diagram-dark">
+
+![Order Lifecycle State Machine](/diagrams/03-order-state-machine-dark.svg)
+
+</div>
+
 ```
 Created -> Submitted -> Accepted -> PartiallyFilled -> Filled
                |            |              |
@@ -19,14 +30,14 @@ Created -> Submitted -> Accepted -> PartiallyFilled -> Filled
 | State | Meaning | May still execute |
 |---|---|---|
 | `Created` | Cleared and recorded, not yet sent | No |
-| `Submitted` | Sent; no answer yet | Yes |
+| `Submitted` | Sent, with no answer yet | Yes |
 | `Accepted` | Acknowledged by the venue | Yes |
 | `PartiallyFilled` | Some quantity executed, the rest working | Yes |
 | `CancelPending` | A cancel was sent and not yet confirmed by the venue | Yes |
-| `Filled` | All quantity executed; at least one fill recorded | No (terminal) |
-| `Rejected` | The venue refused it; nothing executed | No (terminal) |
-| `Canceled`, `Expired` | Stopped working; late fills are still counted | No (terminal) |
-| `NotSent` | The call was held back before it left (the venue's request budget or circuit breaker); no venue held it | No (terminal) |
+| `Filled` | All quantity executed, at least one fill recorded | No (terminal) |
+| `Rejected` | The venue refused it, nothing executed | No (terminal) |
+| `Canceled`, `Expired` | Stopped working, late fills are still counted | No (terminal) |
+| `NotSent` | The call was held back before it left (the venue's request budget or circuit breaker), so no venue held it | No (terminal) |
 | `Unknown` | The answer could not settle whether it reached the venue | Yes |
 | `Reconciling` | Reconciliation is establishing its state from the venue | Yes |
 
@@ -70,7 +81,7 @@ A position is netted per instrument and changes only by a fill or by an audited 
   consumes the oldest lots first.
 - Realized profit is the exact sum of (exit - entry) times the quantity closed, for longs, and
   (entry - exit) times the quantity closed, for shorts. No average price is rounded into the
-  record; `open_cost_scaled` gives the exact cost of what is open, and a reader that wants an
+  record. `open_cost_scaled` gives the exact cost of what is open, and a reader that wants an
   average divides it itself.
 - A fill larger than the position closes it and opens the remainder on the other side at the
   fill's price.
@@ -92,9 +103,9 @@ date and a late fill counts before a cancel closes its order.
 | Evidence | Outcome |
 |---|---|
 | An unknown order the venue reports | Enters `Reconciling`, then the reported state through the state machine |
-| An unknown order the venue does not mention | Stays unknown; finding `Unresolved`. Absence is not failure |
-| Filled quantity above the fills that explain it, the venue having changed the order within 180 s | Finding `FillsPending`, and `PositionAwaitingFills` for a differing position on that instrument; verdict `Unverified`. A venue publishes an order status before the executions that explain it |
-| Filled quantity above the fills that explain it, older or without a venue stamp | Finding `MissingFills`; no fill is invented |
+| An unknown order the venue does not mention | Stays unknown, finding `Unresolved`. Absence is not failure |
+| Filled quantity above the fills that explain it, the venue having changed the order within 180 s | Finding `FillsPending`, and `PositionAwaitingFills` for a differing position on that instrument, verdict `Unverified`. A venue publishes an order status before the executions that explain it |
+| Filled quantity above the fills that explain it, older or without a venue stamp | Finding `MissingFills`, no fill is invented |
 | Filled quantity below what the ledger holds | Finding `StaleReport`: an older snapshot never undoes a fill |
 | An order or fill with no order of this platform | Finding `External`: capital moved unseen |
 | An explicit position that differs | Finding `PositionMismatch` |
@@ -180,7 +191,7 @@ that the divergence is gone.
 A fill's fee is recorded in the asset and scale the venue charged it in, signed (positive paid,
 negative rebate), and never netted across assets. A fill whose fee the venue did not state still
 moves the position, because the venue said it executed and leaving executed quantity out would
-understate exposure. The position counts such fills (`fills_without_fee`); while the count is
+understate exposure. The position counts such fills (`fills_without_fee`), and while the count is
 above zero its fee totals are a lower bound, never the cost.
 
 ## Position adjustment

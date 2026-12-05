@@ -1,7 +1,7 @@
 # Roadmap
 
-Priorities change as the platform is built and operated. This page states direction, not dates.
-It reflects the tree as of 2026-11-29.
+Priorities change as the platform is built and operated. This page states direction without target
+dates. It reflects the tree as of 2026-11-29.
 
 ## Built
 
@@ -72,21 +72,21 @@ It reflects the tree as of 2026-11-29.
 
 In this order. The venues in item 6 start once items 1 to 5 are built and in production.
 
-1. **Console.** The lifecycle and accounts views.
-2. **Hyperliquid and Polymarket against the venue.** Their execution and venue evidence exercised
-   end to end, as Bybit and Alpaca are.
-3. **Replay of a paper or live run** from its record, producing the same control stream.
-4. **Export of everything a client owns** (data, configuration and audit trail) through the open
-   core, restorable on another host.
-5. **Order feedback in a backtest**, and **more of your own data**: the strategy told of its fills
-   at the position paper and live would tell it (decision 0015, stage 2), and trades, funding, mark
-   prices, open interest, Parquet input and bars from a client's files (decision 0016, stage 2).
-6. **Venues.** Binance and Kalshi as native adapters, then OKX and Interactive Brokers.
-7. **Market state.** A point-in-time, cross-venue market state, versioned and auditable, that
+1. Console: the lifecycle and accounts views.
+2. Hyperliquid and Polymarket against the venue: their execution and venue evidence exercised end to
+   end, as Bybit and Alpaca are.
+3. Replay of a paper or live run from its record, producing the same control stream.
+4. Export of everything a client owns (data, configuration and audit trail) through the open core,
+   restorable on another host.
+5. Order feedback in a backtest, and more of your own data: the strategy told of its fills at the
+   position paper and live would tell it (decision 0015, stage 2), and trades, funding, mark prices,
+   open interest, Parquet input and bars from a client's files (decision 0016, stage 2).
+6. Venues: Binance and Kalshi as native adapters, then OKX and Interactive Brokers.
+7. Market state: a point-in-time, cross-venue market state, versioned and auditable, that
    strategies, the risk engine and models can consume in the same form in backtest and live.
-10. **Exchange calendars** for venues that trade in sessions, so simulated and backtest runs keep
-    the same hours as the venue.
-11. **Proactive rate limiting** per venue, as configuration rather than reaction.
+10. Exchange calendars for venues that trade in sessions, so simulated and backtest runs keep the
+    same hours as the venue.
+11. Proactive rate limiting per venue, set by configuration instead of reaction.
 
 ## Scope
 

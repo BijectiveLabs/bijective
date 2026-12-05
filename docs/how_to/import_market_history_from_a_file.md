@@ -4,7 +4,7 @@ Platform-Version: 0.1.3
 Drill: scripts/verify/import_path.sh
 Applies-To: backtesting on history a client already holds, as CSV or JSON Lines top-of-book rows
 
-**Why:** history bought from a vendor or exported from a venue should run through the same
+History bought from a vendor or exported from a venue should run through the same
 backtest and simulated venue as a recording, without a second data path
 ([decision 0016](../decisions/0016-market-history-from-files.md)).
 
@@ -23,7 +23,7 @@ backtest and simulated venue as a recording, without a second data path
    A file whose columns already carry the canonical names (`time`, `instrument`, `bid_price`,
    `bid_quantity`, `ask_price`, `ask_quantity`) needs no `--columns`. A file with one instrument
    and no instrument column takes `--instrument <symbol>`. A `.jsonl` file holds one object per
-   line with the same names; give prices and quantities as strings.
+   line with the same names. Give prices and quantities as strings.
 3. Backtest on it:
 
    ```bash
@@ -41,6 +41,6 @@ Every refusal names the line, and nothing is written:
 | `line N: time ... is before the row above it` | Sort the file by time |
 | `line N: quoted fields are not read` | Export without quotes |
 | `line N: ... is a JSON number` | Write prices and quantities as strings |
-| `... already holds market-<venue>` | Import into a new store; a store's market is never added to |
+| `... already holds market-<venue>` | Import into a new store. A store's market is never added to |
 
 The unit of the time column is never guessed: `--time-unit` is `ns`, `us`, `ms` or `s`.

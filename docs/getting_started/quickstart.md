@@ -15,8 +15,8 @@ export PATH="$PWD/target/release:$PATH"
 With the release artefact instead of a build, the path is the artefact's `bin` directory, or
 `~/.local/bin` after the installer.
 
-Runs are bounded by cgroup v2. Where `BIJECTIVE_CGROUP_ROOT` names a delegated subtree, it is used;
-otherwise the command asks the init system for a user scope and says which subtree it created. It
+Runs are bounded by cgroup v2. Where `BIJECTIVE_CGROUP_ROOT` names a delegated subtree, it is used.
+Otherwise the command asks the init system for a user scope and says which subtree it created. It
 never adopts a subtree delegated to another process.
 
 ## Run
@@ -35,7 +35,7 @@ bijective-promote store alpha.py 19600
 3. `bijective-promote` reads the record and reports where the strategy stands on the
    [promotion stages](../concepts/evaluation.md), and what to do next. `19600` is the critical
    value the evidence must clear, scaled by 10,000: 1.96, a two-sided 95 percent level. The
-   platform has no default; the operator chooses it.
+   platform has no default. The operator chooses it.
 
 To run many strategies over the same window, name a directory: `bijective-backtest strategies/`
 runs every `.py` file in it, each in its own sandbox and each recorded under its file name.
@@ -55,7 +55,7 @@ declared, and what was measured.
   risk limits, order path and reconciliation as live trading, and prints orders, fills,
   positions, refusals, the change in equity and the largest drawdown. The configuration names
   a venue the build registers, so the sample market is run without it. The strategy is not yet
-  told of its fills in a backtest; a strategy that acts on them is measured in a paper run.
+  told of its fills in a backtest. A strategy that acts on them is measured in a paper run.
 - A single run proves nothing on its own: `bijective-promote` asks for the run to be repeated and
   compared before the strategy can take its first step.
 
@@ -68,7 +68,7 @@ market, and backtest it over what that run recorded. No key is needed.
 ## The sample market
 
 The sample market is a generated book on a stream named `market-sample`, and the run's ledger entry
-records that name. It is not a venue recording; no claim measured on it says anything about a real
+records that name. It is not a venue recording. No claim measured on it says anything about a real
 market, and it is never added to a store that already holds one.
 
 ## Next

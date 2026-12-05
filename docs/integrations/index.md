@@ -1,7 +1,7 @@
 # Integrations
 
-The professional target portfolio is **Binance, Bybit, Hyperliquid, OKX, Polymarket, Bitget,
-Kalshi, Alpaca and Interactive Brokers**, across crypto, prediction markets and US equities
+The professional target portfolio is Binance, Bybit, Hyperliquid, OKX, Polymarket, Bitget, Kalshi,
+Alpaca and Interactive Brokers, across crypto, prediction markets and US equities
 ([decision 0004](../decisions/0004-multi-asset-equities.md)). The table, as of 2026-11-26,
 distinguishes the target from verified support. A target venue is not used for execution until its
 adapter evidence and live assurance are complete.

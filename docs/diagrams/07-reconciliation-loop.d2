@@ -1,0 +1,41 @@
+...@_styles
+
+title: |md
+  ### Read-Only Reconciliation Algorithm (bijective-reconciliation)
+|
+
+direction: right
+
+inputs: "Isolated Evidence Inputs (Type-Separated)" {
+  class: boundary
+  ours: "PlatformPosition\n(from control stream)" {class: core-box}
+  theirs: "VenuePosition\n(from VenueExecution::account)" {class: core-box}
+}
+
+reconciler: "reconcile(ours, theirs, fidelity, in_flight_window_ns, as_of)" {
+  class: boundary
+  pair: "1. Pair Records\nExact Key vs FallbackKey" {class: gate-box}
+  defect: "ProfileDefect\n(Routed to venue_assurance)" {class: warn-box}
+  classify: "2. Classify Divergence\n(As of sequence position as_of)" {class: gate-box}
+
+  pair -> defect: "Cannot pair at declared fidelity" {class: async-edge}
+  pair -> classify: "MatchKind (Exact / Fallback)"
+}
+
+classes_out: "DivergenceClass Taxonomy" {
+  class: boundary
+  inflight: "InFlight\nWithin timing window\n(Recomputed every run)" {class: core-box}
+  missing: "Missing\nPlatform holds, venue does not\n(Never auto-deleted)" {class: warn-box}
+  value: "Value\nField differs (ours vs theirs)\n(Neither side adopted)" {class: warn-box}
+  extra: "Extra\nVenue-only capital movement\n(Starts at Overdue severity)" {class: danger-box}
+}
+
+operator: "Operator Resolution\n(Signed Command + Audit Record)" {class: safe-box}
+
+inputs.ours -> reconciler.pair: "Immutable borrow"
+inputs.theirs -> reconciler.pair: "Immutable borrow"
+reconciler.classify -> classes_out.inflight
+reconciler.classify -> classes_out.missing
+reconciler.classify -> classes_out.value
+reconciler.classify -> classes_out.extra
+classes_out -> operator: "Human decision required" {class: async-edge}

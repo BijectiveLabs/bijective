@@ -5,7 +5,7 @@ Drill: scripts/verify/sandbox.sh
 Applies-To: before the Strategy Engine supervisor is enabled on a node, and after any change to
             the node's cgroup configuration
 
-**Why:** the supervisor refuses to start if it cannot bound a run, and that refusal reads as a
+The supervisor refuses to start if it cannot bound a run, and that refusal reads as a
 program that will not come up. This drill tells the two apart before an operator is debugging a
 service at the wrong layer.
 
@@ -16,7 +16,7 @@ that is `Delegate=yes` on the unit, which `bijective-deploy` emits for this prog
 
 ## Procedure
 
-The drill must run **inside** the delegated tree, not merely point at it: moving a process between
+The drill must run inside the delegated tree, not merely point at it: moving a process between
 cgroups needs write access to the source as well as the destination, and a login session's scope
 belongs to root.
 
@@ -35,11 +35,11 @@ at start. Measured 2026-11-27 on WSL 2 with systemd 255: three `PASS` lines.
 | Output | Meaning |
 |---|---|
 | Three `PASS` lines | The bound is in force, the cgroup is removed with the run, limits are per run |
-| `NOT VERIFIED` | No subtree was named. The drill will not guess one; limits are unproven until it runs |
+| `NOT VERIFIED` | No subtree was named. The drill will not guess one. Limits are unproven until it runs |
 | `FAIL ... exit 111` | The run could not enter its cgroup. The drill is not inside the delegated tree |
 | Supervisor refuses: `a process could not be moved into ...` | The same cause, found at start: the supervisor moves a probe process in as it would a run. Start it from inside the delegated tree, not from a `su` or `ssh` session, which systemd places in a scope of its own |
 | `FAIL ... the bound was not in force` | The subtree is not a cgroup, or the memory controller is not delegated |
 
-**A `NOT VERIFIED` is not a pass.** The isolation half of the sandbox is a change gate and runs
-everywhere; this is the half that needs a real node, and until it runs on one the memory bound is
+A `NOT VERIFIED` is not a pass. The isolation half of the sandbox is a change gate and runs
+everywhere, while this is the half that needs a real node, and until it runs on one the memory bound is
 implemented and unproven.

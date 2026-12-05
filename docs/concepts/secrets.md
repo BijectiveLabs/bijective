@@ -1,7 +1,7 @@
 # Secrets
 
 The secrets broker is the only path from a component to a credential. No component resolves a
-credential from configuration, the environment or source; configuration names a credential entry
+credential from configuration, the environment or source. Configuration names a credential entry
 and the broker resolves it. The `Credential resolution` gate enforces this.
 
 ## Properties
@@ -27,7 +27,7 @@ Key sources:
 A keystore is one file: a header (magic, format version, declared source, salt, nonce) and a body
 encrypted with ChaCha20-Poly1305. The passphrase source derives its key with Argon2id, with
 parameters that configuration cannot lower. The TPM source is declared but not implemented on this
-build; asking for it is refused.
+build, and asking for it is refused.
 
 - A fresh nonce is generated for every seal.
 - A wrong key and a tampered file produce the same error, so an attacker cannot tell which they hit.
@@ -36,7 +36,7 @@ build; asking for it is refused.
 - The file mode is `0600`, asserted by a test.
 
 The broker is the only crate built on third-party cryptography. Every other core crate runs on the
-standard library alone; every third-party package is attested before it enters a manifest.
+standard library alone. Every third-party package is attested before it enters a manifest.
 
 ## Operating the keystore
 

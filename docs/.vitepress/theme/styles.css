@@ -20,6 +20,8 @@
 :root {
   --vp-font-family-base: 'Inter', 'Segoe UI', sans-serif;
   --vp-font-family-mono: 'Consolas', 'Courier New', monospace;
+  --vp-layout-max-width: 1680px;
+  --vp-sidebar-width: 224px;
   --vp-c-brand-1: #1f6feb;
   --vp-c-brand-2: #1a5ecc;
   --vp-c-brand-3: #154fae;
@@ -555,16 +557,16 @@ nav#VPSidebarNav:hover::-webkit-scrollbar-thumb {
   .VPContent .VPDoc {
     max-width: 100% !important;
     margin: 0 !important;
-    padding: 0 16px 20px !important;
+    padding: 0 12px 20px !important;
   }
 
   .VPContent .VPDoc .container {
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) 300px !important;
-    gap: 16px !important;
+    grid-template-columns: minmax(0, 1fr) 210px !important;
+    gap: 14px !important;
     align-items: start !important;
     width: 100%;
-    max-width: 1400px;
+    max-width: 1680px;
     margin: 0 auto !important;
   }
 
@@ -575,7 +577,7 @@ nav#VPSidebarNav:hover::-webkit-scrollbar-thumb {
     max-width: none !important;
     min-width: 0;
     margin: 0 !important;
-    padding: 28px 32px !important;
+    padding: 28px 24px !important;
   }
 
   .VPContent .VPDocAside,
@@ -587,7 +589,7 @@ nav#VPSidebarNav:hover::-webkit-scrollbar-thumb {
     align-self: start;
     max-height: calc(100dvh - var(--vp-nav-height, 64px) - 24px);
     overflow: auto;
-    padding: 12px !important;
+    padding: 12px 4px !important;
   }
 
   .VPContent .VPDocAside .content,
@@ -988,5 +990,31 @@ nav#VPSidebarNav a[href="#"] .vp-external-link-icon,
 .outline-link.active::before {
   width: 4px;
   opacity: 1;
+}
+
+/* Dual-theme D2 diagrams */
+.diagram-dark {
+  display: none;
+}
+
+.diagram-light {
+  display: block;
+}
+
+.dark .diagram-dark {
+  display: block;
+}
+
+.dark .diagram-light {
+  display: none;
+}
+
+.diagram-dark img,
+.diagram-light img {
+  display: block;
+  margin: 1.25rem auto;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
 }
 

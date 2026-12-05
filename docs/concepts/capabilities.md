@@ -6,9 +6,9 @@ the core still runs without it where it is operational.
 | Capability | Scope | State |
 |---|---|---|
 | Operator console | The view of one run in any mode (decision 0017): node state, limits, orders, fills, alarms and strategy performance as pages, tables, an event stream and OpenMetrics, on loopback or over HTTPS with client certificates, with signed control forms | Built |
-| Missing-event detection | Declared expected events per integration and interval; undeclared reads as unmonitored | Expectation registry, the detections format and its console panels built. Evaluator planned |
+| Missing-event detection | Declared expected events per integration and interval. Undeclared reads as unmonitored | Expectation registry, the detections format and its console panels built. Evaluator planned |
 | Deployment and operations | Manifest, unit generation, release artefact verification, status, restore drill | Built |
-| Upgrade assurance | Compatibility asserted by test before a version change; one-step rollback | Planned |
+| Upgrade assurance | Compatibility asserted by test before a version change, with one-step rollback | Planned |
 | Configuration assurance | Refuse unknown keys, unset safety settings and limits no producer can evaluate | Built |
 | Operational intelligence | Incident and quirk catalogue linked to the alerts it explains | Planned |
 | Decision registry | Recorded decisions and pre-registrations, append-only and hash-linked | Pre-registration registry built |

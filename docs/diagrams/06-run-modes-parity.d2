@@ -1,0 +1,57 @@
+...@_styles
+
+title: |md
+  ### Run Modes Parity and Simulated Venue Step Loop
+|
+
+direction: down
+
+strategy_shared: "One Strategy Code Path (bijective-sandbox)" {
+  class: boundary
+  stdin: "stdin: JSON Market Events\n(Scaled figures as strings)" {class: core-box}
+  proc: "Strategy Executable\n(Same binary across all 3 modes)" {class: engine-box}
+  stdout: "stdout: JSON Proposals" {class: core-box}
+  stdin -> proc -> stdout
+}
+
+modes: "Mode Isolation (Separate Streams, No Cross-Leak)" {
+  class: boundary
+
+  backtest: "Backtest Mode (--mode backtest)" {
+    class: boundary
+    bt_src: "Recorded --market-store\n+ SequenceClock" {class: core-box}
+    bt_str: "proposals-backtest\ncontrol-backtest" {class: store-shape}
+    bt_sim: "bijective-venue-simulated" {class: gate-box}
+    bt_src -> bt_str -> bt_sim
+  }
+
+  paper: "Paper Mode (--mode paper)" {
+    class: boundary
+    pp_src: "Live Market Feed\n+ WallClock" {class: core-box}
+    pp_str: "proposals-paper\ncontrol-paper" {class: store-shape}
+    pp_sim: "bijective-venue-simulated\n(No credentials, no egress)" {class: gate-box}
+    pp_src -> pp_str -> pp_sim
+  }
+
+  live: "Live Mode (--mode live)" {
+    class: boundary
+    lv_src: "Live Market Feed\n+ WallClock" {class: core-box}
+    lv_str: "proposals\ncontrol" {class: store-shape}
+    lv_exec: "Live VenueExecution\n(Capital at risk)" {class: danger-box}
+    lv_src -> lv_str -> lv_exec
+  }
+}
+
+sim_step: "bijective-venue-simulated: One Deterministic Step" {
+  class: boundary
+  s1: "1. Market Moves\nUpdate book, match resting orders" {class: core-box}
+  s2: "2. Strategy Acts\nDeliver input, emit submit or cancel" {class: core-box}
+  s3: "3. settle(now)\nApply latency-elapsed commands\nMatch under TradeThrough / Touch" {class: gate-box}
+  s1 -> s2 -> s3
+}
+
+strategy_shared.stdout -> modes.backtest.bt_str: "research"
+strategy_shared.stdout -> modes.paper.pp_str: "paper"
+strategy_shared.stdout -> modes.live.lv_str: "live"
+modes.backtest.bt_sim -> sim_step.s1: "Sequence-driven" {class: async-edge}
+modes.paper.pp_sim -> sim_step.s1: "Wall-clock driven" {class: async-edge}

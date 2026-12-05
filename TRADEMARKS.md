@@ -10,10 +10,10 @@ Bijective Labs created and maintains this code and holds its copyright.
 Anyone may use, change and redistribute this code, commercially or not. A redistribution in source
 or binary form keeps what the licence requires (section 4):
 
-- a copy of `LICENSE`;
-- the `NOTICE` file, readable wherever the redistribution shows third-party notices;
+- a copy of `LICENSE`,
+- the `NOTICE` file, readable wherever the redistribution shows third-party notices,
 - every copyright, licence and attribution notice in the source files it carries, including the
-  `SPDX-License-Identifier` and copyright lines at the top of each file;
+  `SPDX-License-Identifier` and copyright lines at the top of each file,
 - a prominent notice in every file it changed, stating that it was changed.
 
 ## Using the name

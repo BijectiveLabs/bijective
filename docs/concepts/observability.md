@@ -2,13 +2,13 @@
 
 The platform must be able to answer, without anyone reading source during an incident, why an
 order was sent, what the venue answered and how the position changed. Every consequential action
-is an event in the store; the surfaces below read those events and never hold authoritative state.
+is an event in the store. The surfaces below read those events and never hold authoritative state.
 
 ## Readiness
 
 Every program writes a readiness document that operators and the gates read.
 
-- **Running is not ready.** The states are `Starting`, `Replaying`, `Ready` and `Failed`; there is no
+- **Running is not ready.** The states are `Starting`, `Replaying`, `Ready` and `Failed`. There is no
   `Running`. An init system reporting a process alive is not evidence of anything.
 - **Readiness is not the trading state.** A correctly halted control engine is `Ready`, and names
   the trading state in its detail line. A halted node must not look like one that failed to start.
@@ -28,7 +28,7 @@ interval, and whether its subscription must be confirmed attached.
 - **An undeclared integration is `UNMONITORED`, never healthy.** Zero events from an unmonitored
   integration cannot be distinguished from zero events from a healthy one.
 - **Every expectation states the incident it came from.** An interval with no reason is an
-  unexplained constant; an empty origin is refused.
+  unexplained constant, and an empty origin is refused.
 - The registry is plain versioned JSON read with the standard library. A reference registry for a
   crypto venue integration ships in `python/bijective-detection/reference/` and is meant to be
   edited.
@@ -51,10 +51,10 @@ The operational host sweeps the event store and reports each segment's verdict (
 (overview, market, data, venues, orders, risk, detections, audit), with a strip on every page that carries what needs
 attention now: the node's standing, the trading state last recorded, links not connected, venues
 withdrawn, reconciliation diverged or unread, orders whose fate is open, and entries no build could
-read. The strip opens with the run mode whose record is shown (`--mode`, live unless given;
+read. The strip opens with the run mode whose record is shown (`--mode`, live unless given,
 [decision 0017](../decisions/0017-one-console-for-every-run-mode.md)): a paper or backtest record
 is read through the same panels and tables as the live one, and the control page signs for that
-mode's node only. Every figure is a fold over the event streams; nothing it holds is authoritative, and losing
+mode's node only. Every figure is a fold over the event streams. Nothing it holds is authoritative, and losing
 it degrades visibility without degrading the platform.
 
 - It is the only network-facing program. It binds loopback, reached through the operator's own SSH
@@ -64,9 +64,9 @@ it degrades visibility without degrading the platform.
 - It answers reads, and one form: the control page (`/control`), present when the console is
   started with an operator, signs halt, reduce, resume, cancel-orders, flatten and venue withdrawal or
   admission with that
-  operator's key, as `bijective issue` does. Each form carries a token that changes every start;
-  a form without it, or from another origin, signs nothing. The control engine verifies signature
-  and role on arrival; the console decides nothing. `/metrics` answers the strip as OpenMetrics
+  operator's key, as `bijective issue` does. Each form carries a token that changes every start,
+  so a form without it, or from another origin, signs nothing. The control engine verifies signature
+  and role on arrival, and the console decides nothing. `/metrics` answers the strip as OpenMetrics
   text (below), and `/api/` the panels as JSON (Tables for programs). Any other route that is not a group answers not found, and any other request that
   is not a read is refused.
 - `/metrics` carries one gauge per strip label, `bijective_signal{label="..."}`, at 0 normal,
@@ -79,13 +79,12 @@ it degrades visibility without degrading the platform.
 - It loads no external assets and its pages run no script: no CDN, no remote fonts, no telemetry.
   Pages refresh themselves every ten seconds.
 - Given `--app <dir>`, it also serves a static web application from that directory under `/app/`
-  (`index.html` at `/app/`). The application reads the same tables (below) and issues commands
-  only through `/control`, so it reaches nothing a page cannot. Only plain names are served
-  (letters, digits, `.`, `-`, `_` and `@`; no hidden file, parent step or link leading outside the
   directory, at most 32 MiB, and only `html`,
-  `js`, `mjs`, `css`, `json`, `wasm`, `svg`, `png`, `woff2` and `txt`). Its policy lets it run its
+  `js`, `mjs`, `css`, `json`, `wasm`, `svg`, `png`, `woff2` and `txt` — only plain names are served:
+  letters, digits, `.`, `-`, `_` and `@`, with no hidden file, parent step or link leading outside the
+  directory). Its policy lets it run its
   own scripts, workers and WebAssembly (including `blob:` scripts its own code makes, as a table
-  engine does when it unpacks its WebAssembly) and connect to this console only; no inline script
+  engine does when it unpacks its WebAssembly) and connect to this console only. No inline script
   runs and nothing loads from a network. Any application can be served this way, from the operator's own to a vendor's.
 - What it costs the node: nothing on the order path (it shares no lock, memory or thread with the
   engines) and CPU on the host. The console keeps its fold between requests: the first request
@@ -99,7 +98,7 @@ it degrades visibility without degrading the platform.
   archive (at most 50,000 fact rows per venue, always the newest file): the last trade, mark, index,
   funding and open interest per instrument, and the newest 50 liquidations. Figures are shown at
   the scales the files declare. A file is sealed when a minute of received time closes, so these
-  trail the venue by about a minute; each row shows its newest arrival. A venue whose archive
+  trail the venue by about a minute, and each row shows its newest arrival. A venue whose archive
   cannot be read is counted with the unreadable entries.
 - The venues page shows each venue's order latency: from the intent, written just before the
   venue call, to the settlement, written once the venue answered, so signing, the network both
@@ -108,7 +107,7 @@ it degrades visibility without degrading the platform.
   raises the strip.
 - The portfolio figures on the risk page and the strip (gross exposure, daily loss, and leverage
   and margin use where a limit declares them, against their limits, and the book's equity where
-  every venue states it) are the ones the control engine recorded as `PortfolioValued`; the console
+  every venue states it) are the ones the control engine recorded as `PortfolioValued`. The console
   computes none of them. A declared limit whose figure is missing is an alarm.
 - The orders page lists the proposals the platform holds for a parent's fill or a group
   ([decision 0013](../decisions/0013-linked-orders.md)): parent, group, quantity, what has been
@@ -128,14 +127,14 @@ it degrades visibility without degrading the platform.
 ### Tables for programs
 
 The same fold that renders a page also answers as JSON, for a dashboard, a notebook or a script.
-The format is open and versioned; nothing in it is reserved to a paid component.
+The format is open and versioned. Nothing in it is reserved to a paid component.
 
 | Route | Answers |
 | ----- | ------- |
 | `/api/panels` | The index: every table by `panel` name and `title` |
 | `/api/panels/<panel>` | One table, named after its panel's title (below) |
 | `/api/events` | Server-Sent Events: every table once, then each again when it changes |
-| `/api/control` | What this console may sign: `issuing`, the run `mode`, and with an operator its `operator`, `role`, offered `actions`, known `venues` and the form `token`, for an application of this origin to post the Control page's own form to `/control`. Never on the event stream; a browser does not let another site read it, and `/control` refuses a post from another origin |
+| `/api/control` | What this console may sign: `issuing`, the run `mode`, and with an operator its `operator`, `role`, offered `actions`, known `venues` and the form `token`, for an application of this origin to post the Control page's own form to `/control`. Never on the event stream. A browser does not let another site read it, and `/control` refuses a post from another origin |
 
 Every panel answers as a table except the control forms, which issue rather than report: `strip`,
 `standing`, `top-of-book`, `trades--funding-and-open-interest`, `liquidations`, `links`,
@@ -143,7 +142,7 @@ Every panel answers as a table except the control forms, which issue rather than
 `fills`, `held`, `refused`, `decisions`, `portfolio`, `exposure-by-scope`, `account-charges`,
 `limits`, `safe-state`, `safe-state-honoured`, `operator-actions`, `open-detections`,
 `detections`, `execution-cost`, `strategy-performance` and `strategy-performance-history`. The name is the title in
-lower case with every other character a dash; `/api/panels` lists them.
+lower case with every other character a dash. `/api/panels` lists them.
 
 - A table is one line of JSON: `format` (now 1, raised by any change that breaks a reader),
   `panel`, `title`, `columns` and `rows`. Each column has a `name`, a `unit` and a `scale`. Units
@@ -156,28 +155,28 @@ lower case with every other character a dash; `/api/panels` lists them.
 - Every integer is a decimal string, never a JSON number: a nanosecond time or a scaled amount is
   past what a JavaScript number keeps exact. Divide by ten to the `scale` once, for display only.
 - In `orders` and `fills`, quantities and prices are decimals at the scales the record declared
-  for the instrument on its venue (`InstrumentScales`); a record written before scales were
+  for the instrument on its venue (`InstrumentScales`). A record written before scales were
   declared carries `null` there rather than a guessed decimal. The page shows the scaled integers.
 - An absent figure is `null`, never `0`. In `portfolio` and `exposure-by-scope`, a `null` figure
-  beside a declared limit is unmeasured; beside a `null` limit it is not tracked.
+  beside a declared limit is unmeasured, and beside a `null` limit it is not tracked.
 - `portfolio` has one row per recorded summary, oldest first, the newest 240. Each row carries the
   limits in force when it was recorded, except the newest, which carries those in force now, as
   the page and the strip judge it. The history is the record's, so a reader that opens late sees
   the same past as one that was open throughout.
 - Two folds of the same streams give the same bytes, so a table can be compared, hashed or stored.
 - An event is named after its table and carries the whole table, sent again only when its bytes
-  change; a pass with no change sends a comment line. Each event stream folds on its own thread,
-  once a second, so the pages are never kept waiting by a reader. At most four are open at once;
+  change. A pass with no change sends a comment line. Each event stream folds on its own thread,
+  once a second, so the pages are never kept waiting by a reader. At most four are open at once, and
   a fifth is answered 503 and opens nothing. A stream ends when its reader leaves, found within
   about two seconds.
 - The routes are reads like any page: the same loopback or client certificate, the same security
-  headers. They issue nothing; commands go through `/control` only.
+  headers. They issue nothing, and commands go through `/control` only.
 
 ### Detections
 
 A detection is what a detector concluded about one subject: a venue answering slower than it did,
 fills reaching the node late, rejections bunching. The platform's open core runs no calibrated
-detector; it defines the format, reads the detections stream of its run mode (below), and shows it on the
+detector. It defines the format, reads the detections stream of its run mode (below), and shows it on the
 detections page (open conclusions, and the conclusions as written) and on the strip (`detections`,
 at alarm while any conclusion at alarm stands). Any program may write the stream, an operator's
 own as well as a vendor's, and is shown the same way.
@@ -202,7 +201,7 @@ Each entry is one JSON object:
   writes the same detections, and the evidence lets an operator check each one against it.
 - The stream has one writer at a time, like every stream of the store.
 - Detections are kept per run mode like the node's streams: `detections` about the live node,
-  `detections-paper` and `detections-backtest` about the others; the console reads its mode's.
+  `detections-paper` and `detections-backtest` about the others. The console reads its mode's.
 
 ### Strategy performance
 
@@ -217,7 +216,7 @@ Each entry is one JSON object:
 | Field | Value |
 | ----- | ----- |
 | `format` | `1`, raised by any change that breaks a reader |
-| `desk`, `strategy`, `venue`, `instrument` | The subject: the owner the intents named, and the venue's symbol; `strategy` may be `null` |
+| `desk`, `strategy`, `venue`, `instrument` | The subject: the owner the intents named, and the venue's symbol. `strategy` may be `null` |
 | `identity`, `quote_currency` | The platform's identity for the instrument and the currency money is stated in, as the record declared them, or `null` |
 | `fills`, `wins`, `losses` | Counts: fills, and closing fills that realized a gain or a loss |
 | `position`, `traded_notional`, `realized`, `fees` | Exact decimals written out |
@@ -238,7 +237,7 @@ Each entry is one JSON object:
   names each row's run (`live`, `paper`, `backtest <window>`), so one strategy's runs stand side by
   side (decision 0017 stage 2). Commands stay with the console's own mode.
 - The markout horizons the console shows are 1, 5, 10, 30 and 60 seconds
-  (`bijective_console::performance::MARKOUT_HORIZONS_S`); a writer measures at those.
+  (`bijective_console::performance::MARKOUT_HORIZONS_S`), and a writer measures at those.
 - The days and the two figures drawn from them were added within format 1: a reader of format 1
   accepts an entry without them, and the `strategy-days` table lists each day of the newest
   entry per subject. They answer whether a result belongs to the record or to one day, the check

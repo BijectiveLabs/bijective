@@ -4,10 +4,10 @@ A strategy is a separate program. It reads market events on standard input and w
 standard output. It holds no credential, opens no venue connection, and reaches the order path only
 by emitting a proposal the control engine then judges. It is started as an executable file, so a
 script begins with its interpreter line (`#!/usr/bin/env python3`), as `bijective-backtest --new`
-writes one; without it the run ends at once.
+writes one, and without it the run ends at once.
 
 The same program runs in a bounded backtest, in a paper session and in a live session. They differ
-only in where the events come from and which clock drives them; the modes are described in
+only in where the events come from and which clock drives them. The modes are described in
 [Architecture](architecture.md).
 
 ## The protocol
@@ -34,18 +34,18 @@ line, tagged by `emit`. A message is a whole line.
 - **Order terms.** A proposal may add `"time_in_force"` (`gtc` when absent, `ioc`, `fok`, `day`,
   `at_the_open`, `at_the_close`) and `"post_only": true`. A post-only proposal needs a limit price
   and a time in force that lets it rest. A venue that cannot honour the terms refuses the order
-  unsent and says which term; nothing is sent under a near one (decision 0009).
+  unsent and says which term, so nothing is sent under a near one (decision 0009).
 - **Stops and exits.** `"stop_price_scaled"` makes a proposal a stop held at the venue: a buy when
   the price rises to it, a sell when it falls to it, then a limit order at `price_scaled` or a
   market order bounded by `cap_scaled`. `"reduce_only": true` makes an order that only reduces what
-  is held, such as a protective stop; a halted node leaves it working (decision 0012).
+  is held, such as a protective stop, and a halted node leaves it working (decision 0012).
 - **Linked orders.** `"parent"` names the `client_id` of an earlier proposal: the proposal is
   held until that one's orders fill, then placed for the quantity filled, and must be reduce-only.
   `"oco"` names a group under the same parent: once one member's order fills, the others are
   cancelled. A bracket is an entry and two reduce-only children, a stop and a take-profit, in one
   group (decision 0013).
 - **Expiry.** `"expire_at_ns"` (UTC nanoseconds) has the node cancel the order if it still works
-  then; it needs a time in force that rests, and a proposal read after its expiry is refused
+  then. It needs a time in force that rests, and a proposal read after its expiry is refused
   (decision 0014).
 - **Facts besides the top of book.** A run or session that names a venue's facts stream
   (`--market facts-<venue>`) is also sent `fact` events: trades, liquidations, funding rates, open
@@ -111,7 +111,7 @@ for event in events():
 ```
 
 `answered()` tells the supervisor the strategy has finished with the current event. Under the
-stepwise exchange the supervisor waits for it before sending the next one; a strategy that never
+stepwise exchange the supervisor waits for it before sending the next one. A strategy that never
 answers reaches its time bound and is cut short.
 
 ## The supervisor
@@ -135,7 +135,7 @@ in a fixed order. Two runs with the same specification are the same experiment.
 - **A research window is a position in the market stream, never a time.** A research run with no
   declared end position is refused rather than widened to the present.
 - **A run with no ledger entry did not happen.** Recording a run returns a token, and admitting a
-  bounded run's output requires it. Only a clean completion produces usable output; a run cut short
+  bounded run's output requires it. Only a clean completion produces usable output. A run cut short
   by its time or memory bound does not.
 - **Reproducibility is reported, not enforced.** A replay that produces different bytes is a run
   whose verdict cannot be stood behind, reported as such.
@@ -154,7 +154,7 @@ bytes, so the runs differ only in the program.
 - The same program given twice is refused: it is one experiment counted twice.
 - A live or paper session may also be a set: one read of the market per poll, every strategy
   fed in the order given, and the session as the one writer of the stage's proposal stream.
-  Each strategy keeps its own sandbox, session marks and record; one that fails is ended and
+  Each strategy keeps its own sandbox, session marks and record. One that fails is ended and
   recorded on its own while the others continue.
 
 Measured with 16 strategies over a window of 20,000 book updates on 12 cores (release build):
@@ -162,7 +162,7 @@ Measured with 16 strategies over a window of 20,000 book updates on 12 cores (re
 
 ## Several streams
 
-A run or session may read several streams (`--market` repeated; a bounded run gives each its own
+A run or session may read several streams (`--market` repeated, and a bounded run gives each its own
 `--to-position`): each venue's market stream, `market-<venue>`, and its facts stream,
 `facts-<venue>`. Nothing in this is specific to one kind of strategy: an arbitrage, a portfolio
 across venues, a basis or funding strategy, or a signal read on one venue and traded on another
@@ -188,7 +188,7 @@ reads at least one market stream, since decisions are placed on, and measured ag
 - Each market keeps its own session marks, so a restart reports the gap on each market
   separately. A session over several markets is a different experiment from one over any of them,
   so the markets are part of its identity.
-- One market stream and one facts stream per venue; a second of either is refused.
+- One market stream and one facts stream per venue. A second of either is refused.
 
 ## Live sessions
 

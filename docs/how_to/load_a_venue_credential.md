@@ -6,7 +6,7 @@ Applies-To: before the platform trades on a venue for the first time, and on eve
 
 ## Why there is no file to edit
 
-**No component resolves a credential from configuration or source.** There is no
+No component resolves a credential from configuration or source. There is no
 line in a config file, no environment variable, and no field in the deployment manifest where a key
 belongs. A credential goes into the broker's sealed keystore, and the platform asks the broker.
 
@@ -16,7 +16,7 @@ else, so this is the only path there is.
 ## Before step 1: where the tool is
 
 On an operator's host the release artefact installs it at `/opt/bijective/bin/bijective-secrets` and it
-is on `PATH`. **On a build host it is not installed** - it is at
+is on `PATH`. On a build host it is not installed. It is at
 `crates/secrets_broker/target/debug/bijective-secrets` under the platform tree, and
 `command not found` is what that looks like.
 
@@ -26,15 +26,15 @@ install -m 0755 target/debug/bijective-secrets ~/.local/bin/
 ```
 
 The keystore path below is the deployed one. On a build host `/var/lib` needs root, so use a
-directory you own - `mkdir -p -m 0700 ~/.bijective` - and substitute it throughout. **The keystore
-never belongs inside the repository**, whichever host it is on.
+directory you own (`mkdir -p -m 0700 ~/.bijective`) and substitute it throughout. The keystore
+never belongs inside the repository, whichever host it is on.
 
 ## Steps
 
-The tool reads secrets from **standard input, never from an argument** - arguments are visible in
+The tool reads secrets from standard input, never from an argument, because arguments are visible in
 `ps` to every user on the host and land in shell history.
 
-**1. Create the init credential and the keystore, once per host.** The node's units load the
+1. Create the init credential and the keystore, once per host. The node's units load the
 init credential `bijective-init` from `/etc/bijective/credentials/bijective-init`, and the engines
 open only a keystore sealed under it. It is 32 random bytes, readable by root alone.
 
@@ -45,7 +45,7 @@ INIT="--init-credential /etc/bijective/credentials/bijective-init"
 sudo bijective-secrets $INIT init /var/lib/bijective/keystore.bjks </dev/null
 ```
 
-**2. Load each credential.** The venue needs two: the key identifier and the secret. Under the init
+2. Load each credential. The venue needs two: the key identifier and the secret. Under the init
 credential the tool reads the secret alone.
 
 ```
@@ -61,13 +61,13 @@ unset S
 `read -rs` does not echo, and the value never becomes part of a command, so it does not reach shell
 history either.
 
-**3. Confirm what is stored.**
+3. Confirm what is stored.
 
 ```
 sudo bijective-secrets $INIT list /var/lib/bijective/keystore.bjks </dev/null
 ```
 
-It prints **names only**. A tool that echoed what it stored would put a credential in a scrollback
+It prints names only. A tool that echoed what it stored would put a credential in a scrollback
 buffer.
 
 Without `--init-credential` the tool seals under a passphrase it reads first on standard input. Such
@@ -88,6 +88,6 @@ All of them are demonstrated by the drill on every run.
 
 ## Rotation
 
-Run step 2 again with the same name. The tool reports `replaced` rather than `stored`. **Do not
-delete and re-add** - a keystore that is briefly missing a credential is a platform that briefly
-cannot start.
+Run step 2 again with the same name. The tool reports `replaced` instead of `stored`. Do not
+delete and re-add, because a keystore that is briefly missing a credential prevents the platform from
+starting.

@@ -1,0 +1,56 @@
+...@_styles
+
+title: |md
+  ### Order Lifecycle State Machine (bijective-lifecycle)
+|
+
+direction: right
+
+Created: "Created\nCleared, not yet sent" {class: core-box}
+Submitted: "Submitted\nSent, awaiting venue" {class: engine-box}
+NotSent: "NotSent\nHeld by budget or breaker\n(Terminal)" {class: core-box}
+
+Accepted: "Accepted\nWorking on venue" {class: gate-box}
+PartiallyFilled: "PartiallyFilled\nPartial qty executed" {class: gate-box}
+CancelPending: "CancelPending\nCancel sent, unconfirmed" {class: warn-box}
+
+Unknown: "Unknown\nTimeout or unreadable\n(Keeps reservation)" {class: warn-box}
+Reconciling: "Reconciling\nQuerying venue evidence" {class: warn-box}
+
+filled_state: "Filled\nAll qty executed\n(Terminal)" {class: safe-box}
+Rejected: "Rejected\nVenue refused\n(Terminal)" {class: danger-box}
+Canceled: "Canceled\nStopped working\n(Terminal)" {class: core-box}
+Expired: "Expired\nTime in force elapsed\n(Terminal)" {class: core-box}
+
+Created -> Submitted: "Submitted"
+Created -> NotSent: "NotSent"
+
+Submitted -> Accepted: "Accepted"
+Submitted -> Rejected: "Rejected" {class: danger-edge}
+Submitted -> Canceled: "Canceled"
+Submitted -> Expired: "Expired"
+Submitted -> Unknown: "OutcomeUnknown" {class: async-edge}
+
+Accepted -> PartiallyFilled: "Filled (partial)"
+Accepted -> filled_state: "Filled (full)"
+Accepted -> CancelPending: "CancelRequested"
+Accepted -> Canceled: "Canceled"
+Accepted -> Expired: "Expired"
+
+PartiallyFilled -> filled_state: "Filled (remaining)"
+PartiallyFilled -> CancelPending: "CancelRequested"
+PartiallyFilled -> Canceled: "Canceled"
+PartiallyFilled -> Expired: "Expired"
+
+CancelPending -> Canceled: "Canceled"
+CancelPending -> Accepted: "CancelRejected" {class: async-edge}
+CancelPending -> PartiallyFilled: "CancelRejected / Partial fill" {class: async-edge}
+CancelPending -> filled_state: "Filled in flight"
+
+Unknown -> Reconciling: "ReconciliationStarted"
+Reconciling -> Accepted: "Venue evidence"
+Reconciling -> PartiallyFilled: "Venue evidence"
+Reconciling -> filled_state: "Venue evidence"
+Reconciling -> Rejected: "Venue evidence"
+Reconciling -> Canceled: "Venue evidence"
+Reconciling -> Expired: "Venue evidence"

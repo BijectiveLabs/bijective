@@ -1,0 +1,50 @@
+...@_styles
+
+title: |md
+  ### Event Sourcing, Hash-Chained Store, and Dual Clock
+|
+
+direction: right
+
+clock: "bijective-common::clock (i128 UTC ns)" {
+  class: boundary
+  wall: "WallClock\nMonotonic-guarded OS time\n(Live and Paper)" {class: core-box}
+  seq: "SequenceClock\nDriven by event timestamps\n(Backtest Replay Parity)" {class: gate-box}
+}
+
+writers: "Single-Writer Streams (.writer.lock)" {
+  class: boundary
+  data_w: "bijective-data-engine" {class: engine-box}
+  strat_w: "bijective-strategy-engine" {class: engine-box}
+  ctrl_w: "bijective-control-engine" {class: engine-box}
+  op_w: "Operator / verify-venue" {class: core-box}
+}
+
+store: "bijective-event-store" {
+  class: boundary
+  seg0: "000000000000.seg\n(Sealed, Read-Only)" {class: store-shape}
+  man0: "000000000000.manifest\n(Segment Digest)" {class: core-box}
+  seg1: "000000000001.seg\n(Active Append-Only)" {class: store-shape}
+  horizon: "horizon\n(Prune Floor + Link)" {class: warn-box}
+
+  seg0 -> man0: "Seal"
+  seg0 -> seg1: "Hash chain link" {class: immutable-edge}
+  horizon -> seg0: "prune_before" {class: async-edge}
+}
+
+readers: "Cursor Readers (cursor::read_after)" {
+  class: boundary
+  ctrl_r: "Control Engine\n(reads proposals, commands)" {class: core-box}
+  eval_r: "Evaluation and Report\n(reads proposals-research, strategy-runs)" {class: core-box}
+  con_r: "Console and Operational Host\n(reads control, limits, link-*)" {class: core-box}
+}
+
+clock.wall -> writers.data_w: "at_ns"
+clock.seq -> writers.ctrl_w: "replay at_ns"
+writers.data_w -> store.seg1: "frames-*, market-*, facts-*"
+writers.strat_w -> store.seg1: "proposals*"
+writers.ctrl_w -> store.seg1: "control*, limits*"
+writers.op_w -> store.seg1: "commands*, venue-assurance"
+store.seg1 -> readers.ctrl_r: "Verified bytes" {class: immutable-edge}
+store.seg1 -> readers.eval_r: "Verified bytes" {class: immutable-edge}
+store.seg1 -> readers.con_r: "Verified bytes" {class: immutable-edge}

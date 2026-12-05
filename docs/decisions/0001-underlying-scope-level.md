@@ -27,28 +27,28 @@ Add `underlying:<asset>` as a sixth scope level, between strategy and instrument
 portfolio -> desk -> venue -> strategy -> underlying -> instrument
 ```
 
-- **Figures.** Gross and net exposure per underlying, summed over every venue's positions in
+- Figures: gross and net exposure per underlying, summed over every venue's positions in
   instruments whose `base_currency` is that asset, valued at the same marks and in the same
   settlement currency as the portfolio. The asset is compared without regard to letter case, as
   venue assurance compares it.
-- **Fail closed.** One held position whose instrument declares no base produces no underlying
-  figure at all: an unknown base may be any asset, so every underlying figure could be understated.
-  A declared underlying limit is then unjudged and the node halts. An underlying no venue lists has
-  no figure, and its limit is unjudged as well.
-- **Kinds.** `gross_exposure` and `net_exposure`, as at every other level but the portfolio-only
+- Fail closed: one held position whose instrument declares no base produces no underlying
+  figure at all, because an unknown base may be any asset and every underlying figure could be
+  understated. A declared underlying limit is then unjudged and the node halts. An underlying no
+  venue lists has no figure, and its limit is unjudged as well.
+- Kinds: `gross_exposure` and `net_exposure`, as at every other level except the portfolio-only
   `daily_loss` and `drawdown`.
-- **Pre-trade.** An admitted order also draws its spend from its underlying's budget, where the
+- Pre-trade: an admitted order also draws its spend from its underlying's budget, where the
   instrument declares a base.
-- **Safe state.** A breach at underlying spans instruments on several venues, so it halts, as a
+- Safe state: a breach at underlying spans instruments on several venues, so it halts, as a
   breach at any level wider than an instrument does.
-- **Records.** The level is a new pinned discriminant in the limit-state and control layouts, whose
+- Records: the level is a new pinned discriminant in the limit-state and control layouts, whose
   versions advance, so an older build refuses a record that names it instead of misreading it.
 
 ## Consequences
 
 - An operator can bound one asset across venues with one declaration.
 - A node whose profiles predate `base_currency` cannot judge an underlying limit until the
-  profiles declare it. It halts rather than judge against part of the book.
+  profiles declare it. It halts instead of judging against part of the book.
 - Desk and strategy figures are not split by underlying. A limit on one asset for one desk is a
   further level combination, added when something needs it.
 - A spot holding and a perpetual on the same asset add into one underlying figure. That is the
@@ -56,9 +56,9 @@ portfolio -> desk -> venue -> strategy -> underlying -> instrument
 
 ## Alternatives not taken
 
-- **Shared instrument identity across venues.** Letting two venues declare one identity would
+- Shared instrument identity across venues: letting two venues declare one identity would
   merge positions per instrument, but it ties the meaning of an identity to a naming coincidence,
   which the node refuses on purpose, and it cannot join a spot pair to a perpetual.
-- **A grouping table in configuration.** An operator could list which instruments make an asset.
+- A grouping table in configuration: an operator could list which instruments make an asset.
   That is authored where the venue already states the answer, and it goes stale silently when a
   venue lists a new instrument.

@@ -4,7 +4,7 @@ Platform-Version: 0.1.3
 Drill: scripts/verify/first_run.sh
 Applies-To: a first paper run and backtest on a real public market, before any venue key exists
 
-**Why:** a strategy should meet a real market before anyone writes a venue profile or holds a
+A strategy should meet a real market before anyone writes a venue profile or holds a
 key. Paper places no order at the venue, and the market data it records is public.
 
 ## Commands
@@ -24,7 +24,7 @@ bijective-backtest first.py --store store --market market-bybit --config setup/c
 1. `bijective-profile` reads the venue's published instrument rules (tick, lot, minimums,
    currencies, funding) and writes `setup/profile.json` and a starter `setup/config.json`: one
    desk, a sandbox of 10,000 in the settlement currency and starting limits. Nothing in either is
-   guessed; what the venue does not publish is refused or stated. The profile is unverified until
+   guessed, and what the venue does not publish is refused or stated. The profile is unverified until
    [venue assurance](verify_a_venue_still_behaves_as_declared.md) checks it.
 2. `--new` writes a strategy that buys at the ask and sells at the bid twenty updates later, so the
    order path has something to do. Replace its rule with yours.
@@ -38,9 +38,9 @@ bijective-backtest first.py --store store --market market-bybit --config setup/c
 ## Reading the two results
 
 The two runs see the same market but are not the same run. In paper an order reaches the
-simulated venue at the next pass, up to five seconds after the decision; in a backtest it meets
-the book it was decided on. Paper tells the strategy of its fills; a backtest does not yet. A
-difference between the two is a measure of that latency and that feedback, not a fault.
+simulated venue at the next pass, up to five seconds after the decision, whereas in a backtest it meets
+the book it was decided on. Paper tells the strategy of its fills, while a backtest does not yet. A
+difference between the two measures that latency and feedback.
 
 ## Before live
 
