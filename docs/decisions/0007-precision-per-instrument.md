@@ -19,16 +19,16 @@ source of a fact the profile states.
 
 ## Decision
 
-1. **The profile is the one source.** Every adapter reads an instrument's scales from the profile's
+1. The profile is the one source. Every adapter reads an instrument's scales from the profile's
    catalogue by its venue symbol (`InstrumentScales`). A venue access no longer names a scale, and
-   the data engine no longer takes one; both read the profile they are already given. A node
+   the data engine no longer takes one. Both read the profile they are already given. A node
    configuration that still names `price_scale` or `quantity_scale` is refused with this reason,
    so no operator believes a figure that no longer acts.
-2. **A record outside the catalogue is read for its presence.** A venue record of an instrument the
+2. A record outside the catalogue is read for its presence. A venue record of an instrument the
    profile does not list (a hand-placed order, a position from another tool) cannot belong to this
    platform's orders. An adapter reads it at twelve places, so it is never refused for its digits,
    and reconciliation judges it as it did before: an external order or position, a divergence.
-3. **Where one scale is still needed, mixed precision is refused, not guessed.** The market archive
+3. Where one scale is still needed, mixed precision is refused, not guessed. The market archive
    writes one scale per venue directory, and an adapter not yet reading scales per instrument takes
    one pair for all its instruments. Each opens only when every instrument of its profile shares a
    scale, and otherwise says which two differ and that one feed or node per precision is the fix.
@@ -40,4 +40,4 @@ source of a fact the profile states.
   Alpaca and Polymarket follow, each when a node needs it.
 - Configurations and drills lose two fields per venue and two flags per feed.
 - Archiving instruments of different precision through one data engine waits for a per-instrument
-  archive scale; until then such a feed runs without `--archive`, or one feed per precision.
+  archive scale. Until then, such a feed runs without `--archive`, or one feed per precision.

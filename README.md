@@ -38,12 +38,12 @@
 | Container                | Every program, client strategies bounded inside the container (cgroup v2 host) | [Containers](docs/concepts/deployment.md#containers) |
 
 Every strategy run is bounded by the Linux kernel (cgroup v2 and namespaces). On Windows and macOS
-the platform therefore runs inside a Linux, the way container and cluster tools do, and a first
-command started outside one names the fix for that computer.
+the platform therefore runs inside Linux, the way container and cluster tools do, and a first
+command started outside Linux names the fix for that computer.
 
-- **Bijective Labs**: [www.bijectivelabs.dev](https://www.bijectivelabs.dev)
-- **About us**: [www.bijectivelabs.dev/about](https://www.bijectivelabs.dev/about)
-- **Contact us**: [www.bijectivelabs.dev/contact](https://www.bijectivelabs.dev/contact)
+- Bijective Labs: [www.bijectivelabs.dev](https://www.bijectivelabs.dev)
+- About us: [www.bijectivelabs.dev/about](https://www.bijectivelabs.dev/about)
+- Contact us: [www.bijectivelabs.dev/contact](https://www.bijectivelabs.dev/contact)
 
 ## Introduction
 
@@ -84,31 +84,30 @@ Early development: version 0.1.3, and interfaces will change before 1.0. Status 
 
 ## Design commitments
 
-- **Risk is a gate, not a library.** Submitting an order requires a clearance that only a passing
-  risk evaluation can mint. There is no code path from a strategy to a venue that skips it.
-- **Fail closed.** A node starts halted. Missing inputs, inputs older than the declared staleness
+- Risk is a gate. Submitting an order requires a clearance that only a passing risk evaluation can
+  mint. There is no code path from a strategy to a venue that skips it.
+- Fail closed. A node starts halted. Missing inputs, inputs older than the declared staleness
   bound, and limits that cannot be evaluated stop orders.
-- **Events are the source of truth.** State is rebuilt by replaying an append-only, hash-chained
-  event store. The same inputs replay to byte-identical outputs.
-- **No floating point for money.** Prices, quantities and amounts are scaled integers end to end.
-- **Venues are adapters.** Nothing above the adapter contract names a venue. Adding a venue means
+- Events are the source of truth. State is rebuilt by replaying an append-only, hash-chained event
+  store. The same inputs replay to byte-identical outputs.
+- No floating point for money. Prices, quantities and amounts are scaled integers end to end.
+- Venues are adapters. Nothing above the adapter contract names a venue. Adding a venue means
   adding one crate.
-- **A timeout is unknown, not failed.** An order whose outcome is unknown is reconciled against the
-  venue, never assumed.
-- **One strategy code path.** Backtest, paper and live run the same strategy program through the
-  same supervisor and write the same record.
+- A timeout is unknown. An order whose outcome is unknown is reconciled against the venue instead
+  of being assumed failed.
+- One strategy code path. Backtest, paper and live run the same strategy program through the same
+  supervisor and write the same record.
 
 ## Versioning and releases
 
-> **Bijective is in early development.** Until 1.0, a minor version may change an interface, a
-> format or a flag. Every such change is stated in the release
-> notes with the action an operator must take.
+> Bijective is in early development. Until 1.0, a minor version may change an interface, a format or
+> a flag. Every such change is stated in the release notes with the action an operator must take.
 
-- **Version numbers** follow [Semantic Versioning](https://semver.org). The platform version is the
-  one the deployment manifest declares, and every runbook is bound to it (`Runbooks` gate).
-- **Release notes** are in [RELEASES.md](RELEASES.md): what changed, and any action an operator must
+- Version numbers follow [Semantic Versioning](https://semver.org). The platform version is the one
+  the deployment manifest declares, and every runbook is bound to it (`Runbooks` gate).
+- Release notes are in [RELEASES.md](RELEASES.md): what changed, and any action an operator must
   take before or after upgrading.
-- **Release artefacts** are published from a version tag by `.github/workflows/release.yml`: the
+- Release artefacts are published from a version tag by `.github/workflows/release.yml`: the
   binaries, the generated units, the strategy library and a recorded digest of each file, checked
   before anything is unpacked ([verify a release](docs/how_to/verify_a_release.md)), and the node
   image at `ghcr.io/bijectivelabs/bijective`.
@@ -122,22 +121,22 @@ Early development: version 0.1.3, and interfaces will change before 1.0. Status 
 
 ## Engineering practices
 
-What an operator relies on is checked by a machine on every push, not by a reviewer's memory. The
-gate runner (`scripts/ci/run_gates.sh`) runs 42 gates, and a gate that cannot run is a failure. The
-full list is in [Quality gates](docs/developer_guide/ci_gates.md). Among them:
+Every property an operator relies on is checked by a machine on every push. The gate runner
+(`scripts/ci/run_gates.sh`) runs 42 gates, and a gate that cannot run is a failure. The full list
+is in [Quality gates](docs/developer_guide/ci_gates.md). Among them:
 
-- **The order path is closed.** An order cannot be submitted without a clearance that only the risk
+- The order path is closed. An order cannot be submitted without a clearance that only the risk
   evaluation mints, and only a live session writes proposals.
-- **Replay is exact.** The same record replays to byte-identical outputs, and the market archive
-  rebuilds byte for byte from the journal and survives a killed process.
-- **Recovery is drilled.** An interrupted start leaves the platform halted, a backup restores and
+- Replay is exact. The same record replays to byte-identical outputs, and the market archive rebuilds
+  byte for byte from the journal and survives a killed process.
+- Recovery is drilled. An interrupted start leaves the platform halted, a backup restores and
   verifies, and the keystore seal holds.
-- **No floating point for money**, no `unsafe` code in any crate, and no outbound network connection
+- No floating point for money, no `unsafe` code in any crate, and no outbound network connection
   above the adapter contract.
-- **Dependencies are accounted for.** Every package in `Cargo.lock` is attested with its licence,
-  only permissive licences are accepted, and the third-party notices match the attestation.
-- **Documentation is checked against the tree.** Runbooks name drills that exist, the gate table
-  lists exactly what the runner executes, and every venue adapter cites its sources with a date.
+- Dependencies are accounted for. Every package in `Cargo.lock` is attested with its licence, only
+  permissive licences are accepted, and the third-party notices match the attestation.
+- Documentation is checked against the tree. Runbooks name drills that exist, the gate table lists
+  exactly what the runner executes, and every venue adapter cites its sources with a date.
 
 Technology choices are made by measurement, and the ones examined and not adopted are recorded
 with their evidence in [Technology](docs/concepts/technology.md#measured-and-not-adopted).

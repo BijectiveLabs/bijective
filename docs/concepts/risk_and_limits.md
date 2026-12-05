@@ -14,10 +14,10 @@ over inputs that pass freshness and completeness checks.
 
 ## Arithmetic
 
-- **No floating point.** Money, price and exposure are scaled integers. `Amount::SCALE` is 8.
-- **Overflow is refused, never wrapped.** A wrapped exposure is a breach that reads as compliant;
-  a wrapped subtraction turns a small release into an enormous budget.
-- **Notional rounds away from zero** when narrowing to the platform scale: a reservation short of
+- No floating point. Money, price and exposure are scaled integers. `Amount::SCALE` is 8.
+- Overflow is refused, never wrapped. A wrapped exposure is a breach that reads as compliant,
+  and a wrapped subtraction turns a small release into an enormous budget.
+- Notional rounds away from zero when narrowing to the platform scale: a reservation short of
   the true cost would permit more than the limit declares.
 
 ## Declaring a limit
@@ -25,9 +25,9 @@ over inputs that pass freshness and completeness checks.
 `Limit::declare` is the only constructor, and it refuses two kinds of limit that would appear on the
 register while protecting nothing:
 
-- **Unit mismatch.** The threshold is not in the unit this kind of limit measures. The check runs at
+- Unit mismatch. The threshold is not in the unit this kind of limit measures. The check runs at
   run time because limits arrive from configuration.
-- **Unreachable.** No observation could exceed the threshold.
+- Unreachable. No observation could exceed the threshold.
 
 The set of limit kinds is fixed, so a limit cannot be declared whose figure the platform does not
 know how to source. A limit is a maximum: an observation exactly at the limit is compliant.
@@ -61,7 +61,7 @@ A deployment with one desk and one venue uses the same model with levels collaps
 
 </div>
 
-A comparison across units refuses rather than returning "no breach". A limit that cannot be
+A comparison across units refuses instead of returning "no breach". A limit that cannot be
 evaluated is treated as failed, never as passed.
 
 ## Safe states
@@ -70,10 +70,10 @@ The trading state is `Active`, `Reducing` or `Halted`. The state chosen for a br
 what the breach means, never from what a state is called. A breach escalates to `Halted` when
 either holds:
 
-1. **Scope.** A breach at portfolio, desk or strategy level spans many instruments. `Reducing`
+1. Scope. A breach at portfolio, desk or strategy level spans many instruments. `Reducing`
    would leave every flat instrument open to new exposure, so it does not answer the breach. Only a
    breach scoped to an instrument already held is served by `Reducing`.
-2. **Venue semantics.** Where a venue clamps reduce-only at fill time instead of refusing it at
+2. Venue semantics. Where a venue clamps reduce-only at fill time instead of refusing it at
    placement, `Reducing` guarantees more than the venue keeps.
 
 `Reducing` means "do not extend existing exposure": it admits only a reduce-only order that
@@ -101,12 +101,12 @@ to `Active` is a separate, authorised operator action that no automatic path can
 
 The pre-trade check judges, at the same instant, only what it already holds:
 
-- **Fail closed.** Every uncertainty resolves to a halt.
-- **Bounded.** No I/O, no lock, no wall clock, no allocation on the decision path; allocation
+- Fail closed. Every uncertainty resolves to a halt.
+- Bounded. No I/O, no lock, no wall clock, no allocation on the decision path. Allocation
   happens once at construction. Work is linear in the number of declared limits. The
   `Pre-trade check bound` gate refuses the crate any dependency.
-- **Ordered by uncertainty.** It checks, in order: never primed; silent (nothing received within
-  the declared bound, measured on the receiving side); a limit it cannot judge; a breach. It returns
+- Ordered by uncertainty. It checks, in order: never primed, silent (nothing received within
+  the declared bound, measured on the receiving side), a limit it cannot judge, and a breach. It returns
   an action, not a report.
 
 ## Durable limit state
@@ -173,7 +173,7 @@ A gain is a negative loss, which no maximum is below.
   writes `USDT`, a profile `usdt`). A fee left unstated, with an empty asset, in an asset with no
   rate, or a rebate (a negative figure), is left out and counted, and the control engine logs how
   many: a paid fee left out makes the figure smaller than the loss by that fee, which is why the
-  count is reported. Rebates are left out until a venue's rebate sign is confirmed; crediting one
+  count is reported. Rebates are left out until a venue's rebate sign is confirmed, because crediting one
   wrongly would understate the loss.
 - A charge to a venue account that names no order (a daily regulatory fee, a perpetual's funding
   payment) is part of the figure
@@ -192,13 +192,13 @@ has drawn down by all of its loss, and a day that rose and fell back is judged f
   restart measures from the high already reached, not from the open.
 - Without a result (no baseline, an unvalued book, a fill that cannot be priced) no figure is
   produced, and the limit is unjudged and halts the node.
-- A drawdown against account equity is not built; the equity is read for leverage (decision 0011).
+- A drawdown against account equity is not built. The equity is read for leverage (decision 0011).
 
 ## Leverage and margin use
 
 `leverage` and `margin_use` ([decision 0011](../decisions/0011-account-margin-and-leverage.md))
 are declared at portfolio scope only, as ratios: `maximum_ratio_scaled`, where 10000 is one (30000
-is three times). Leverage is the gross exposure over the equity the venues count as margin; margin
+is three times). Leverage is the gross exposure over the equity the venues count as margin. Margin
 use is the venues' maintenance margin over that equity, where one is the point a venue may
 liquidate. Both are rounded up.
 
@@ -236,28 +236,28 @@ platform's own placement record: every intent names the desk its proposal named 
 that made it, and a desk's or strategy's exposure is built from the recorded fills of the orders it
 placed, valued at the same marks as the portfolio.
 
-- **A strategy is named by the strategy engine.** The supervisor stamps every proposal with the
+- A strategy is named by the strategy engine. The supervisor stamps every proposal with the
   name it runs the strategy under (`--name`, or the program's file name without its extension). A
-  strategy cannot name itself or another. A `strategy:<name>` limit binds that name as written;
-  a desk limit must name a declared desk, or the configuration is refused.
-- **Every figure is a bound, never an estimate.** The position of an order that may still execute
+  strategy cannot name itself or another. A `strategy:<name>` limit binds that name as written,
+  and a desk limit must name a declared desk, or the configuration is refused.
+- Every figure is a bound, never an estimate. The position of an order that may still execute
   lies between all of it filling and none of it, and the figure takes the worse. Net exposure is
   the end of that range furthest from flat.
-- **What the record does not explain counts against everyone.** Whatever a venue holds beyond the
+- What the record does not explain counts against everyone. Whatever a venue holds beyond the
   recorded fills (a fill not yet read by reconciliation, a position taken outside the platform, an
   adjustment that named no owner, a fill of an order recorded before intents named an owner) is charged in full to
   every desk and every strategy, because nothing says whose it is. So is an order no strategy is
   named on, at the strategy level. A node that holds positions it did not place therefore
   judges every desk and strategy against them until they are closed.
-- **An adjustment may name its owner.** A risk officer who accepts a position no fill explains
+- An adjustment may name its owner. A risk officer who accepts a position no fill explains
   may name the desk, and the strategy, it belongs to (`bijective issue ... adjust-position <venue> <instrument> <side> <quantity> <price> --desk <desk> --strategy <name> <reason>`). It then counts
   as that owner's, like a fill, and no longer against everyone. A desk that is not declared is read
   as no owner, so a misspelt desk cannot leave the desk that was meant understated.
-- **Measured whole or not at all.** No desk or strategy figure is produced when the book could not
+- Measured whole or not at all. No desk or strategy figure is produced when the book could not
   be valued, when the order record could not be rebuilt, or when an order or position cannot be
   priced (no mark, not catalogued, a currency with no rate into the book's). A declared desk or strategy limit
   is then unjudged, and an unjudged limit halts the node.
-- **Pre-trade, the spend binds them too.** An admitted order draws its spend from the desk's and,
+- Pre-trade, the spend binds them too. An admitted order draws its spend from the desk's and,
   where the proposal names one, the strategy's budget, as it does from the portfolio's.
 
 ## Desks and admission
@@ -267,32 +267,32 @@ A desk is a declared structure over the platform's holdings, not a second record
 - Desks may not be allocated more capital in total than the portfolio holds. An unallocated
   remainder is reported.
 - With desks in use, an order naming no desk is refused, never placed on a default desk.
-- **Admission.** A desk declares the instruments it may trade and its venue preference. The order's
+- Admission. A desk declares the instruments it may trade and its venue preference. The order's
   spend is computed as quantity times price at the instrument's own scales. An order above the
   desk's ceiling is refused, never resized.
-- **Price collar** ([decision 0010](../decisions/0010-price-collar-and-flatten.md)). A limit
+- Price collar ([decision 0010](../decisions/0010-price-collar-and-flatten.md)). A limit
   price that crosses the instrument's mark by more than the desk's `price_collar_bps` (default
   500) is refused (`OutsidePriceCollar`). A price that does not cross is not bounded. Every
   order, market orders included, is refused with no mark or a mark older than the freshness
   bound (`NoMarkForCollar`, `MarkTooOldForCollar`): on a flat book no position carries the mark's
   age into the figures, so this is where a stale market stops a new order.
-- **Stops** ([decision 0012](../decisions/0012-stop-orders.md)). A stop is checked against the
+- Stops ([decision 0012](../decisions/0012-stop-orders.md)). A stop is checked against the
   price increment like a price. A stop the mark has already passed is refused
   (`StopAlreadyCrossed`), and a stop-limit's price is collared around its stop.
-- **Venue eligibility is derived; preference is declared.** A venue is eligible when its catalogue
+- Venue eligibility is derived, and preference is declared. A venue is eligible when its catalogue
   lists the instrument, the instrument is trading and an execution side exists for the credential.
   A venue the desk did not declare is never used as a fallback.
-- **A proposal may name its venue.** A decision made for one venue (an arbitrage leg, a venue's
+- A proposal may name its venue. A decision made for one venue (an arbitrage leg, a venue's
   fee or liquidity) names it. It is admitted there or refused: a venue the desk does not route
   to is `VenueNotMandated`, and a named venue where the instrument is not eligible is
   `NoEligibleVenue`, never moved to the next venue in the preference. Unnamed, the preference
   decides.
-- **Outcome shares** ([decision 0002](../decisions/0002-prediction-market-outcomes.md)) are traded
+- Outcome shares ([decision 0002](../decisions/0002-prediction-market-outcomes.md)) are traded
   and valued like a spot holding. A limit or cap at or beyond the payout bounds (`0` and one unit
   of collateral) is refused (`OutsideOutcomeBounds`).
-- **Equities** ([decision 0004](../decisions/0004-multi-asset-equities.md)) are traded and valued
+- Equities ([decision 0004](../decisions/0004-multi-asset-equities.md)) are traded and valued
   like a spot holding, long only: a sell beyond the holding is refused before it is sent.
-- **Instrument kinds.** The platform trades spot pairs, linear perpetuals, outcome shares and
+- Instrument kinds. The platform trades spot pairs, linear perpetuals, outcome shares and
   equities. An instrument a
   preferred venue lists as a dated future or an inverse contract is refused with its kind named
   (`KindNotTradable`), and a held position of such a kind is reported unvalued, which leaves the
@@ -302,7 +302,7 @@ A desk is a declared structure over the platform's holdings, not a second record
 ## Authority
 
 Operator actions are decided by an exhaustive role-action table. Roles are not ordered, so a new
-action is not silently granted to senior roles; the compiler requires a decision for every pair.
+action is not silently granted to senior roles. The compiler requires a decision for every pair.
 
 | Action | Observer | Operator | Risk officer |
 |---|---|---|---|
@@ -317,10 +317,10 @@ action is not silently granted to senior roles; the compiler requires a decision
 - Changing a limit and adjusting a position belong only to the role that owns what may be risked,
   so the person who resumes is not the person who accepts what the record holds.
 
-`Action::ALL` is the one list of actions; every record that names an action by name is read back
+`Action::ALL` is the one list of actions, and every record that names an action by name is read back
 against it.
 
-Authority decides what a stated role may do. It is not authentication; the next section is.
+Authority decides what a stated role may do. It is not authentication. Authentication is in the next section.
 
 ## Who is asking
 
@@ -342,5 +342,5 @@ claimed role stands, as before.
 
 The `bijective` command line creates a key (`bijective keygen`, which refuses to replace an
 existing key and writes the private half owner-only) and signs and appends a command
-(`bijective issue`). The public half goes into the registry; the private half stays with the
+(`bijective issue`). The public half goes into the registry, and the private half stays with the
 operator.

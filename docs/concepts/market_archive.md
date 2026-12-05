@@ -63,7 +63,7 @@ one row with the level columns absent, because an empty snapshot clears the book
 | `quantity` | decimal(18, quantity scale), optional | Base quantity, absent on `remove` |
 
 `facts` holds one row per market record that is not a book: trades, liquidations, funding rates,
-open interest, mark and index prices. One table rather than one per kind: a reader filters by
+open interest, mark and index prices. All kinds share one table, and a reader filters by
 `kind`. A column a kind does not use is absent in its rows, never zero.
 
 | Column | Type | Content |

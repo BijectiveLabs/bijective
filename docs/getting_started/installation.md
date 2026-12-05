@@ -5,14 +5,14 @@
 | Requirement | Version | Why |
 |---|---|---|
 | Linux | cgroup v2 | Strategy runs are bounded with cgroup v2 and Linux namespaces |
-| systemd | 250 or newer | Encrypted init credentials for the core programs; a delegated subtree for the strategy engine |
+| systemd | 250 or newer | Encrypted init credentials for the core programs, and a delegated subtree for the strategy engine |
 | Rust | 1.97.1, pinned in `rust-toolchain.toml` | The workspace's minimum supported version |
 | Python | 3.12 to 3.14 | The strategy library and the read-side packages |
 | `unshare(1)` | util-linux | Entering the sandbox namespaces |
 
 No database, cache or message broker is required. The event store is the durable state.
 
-Building and running the unit tests works on other platforms; the sandbox and the drills in
+Building and running the unit tests works on other platforms. The sandbox and the drills in
 `scripts/verify/` need Linux.
 
 ## On your computer
@@ -30,7 +30,7 @@ runs inside a Linux on them, the way container and cluster tools do. On Windows 
 | macOS | a Linux virtual machine: `brew install lima`, `limactl start`, then `lima` for its shell | Guide below |
 
 On Windows, check that the Ubuntu runs systemd: `ps -p 1 -o comm=` answers `systemd`. Microsoft
-documents systemd as the default for the current Ubuntu that `wsl --install` installs; another
+documents systemd as the default for the current Ubuntu that `wsl --install` installs. Another
 distribution, or an older one, enables it as
 [Run a node on a Windows workstation](../how_to/run_a_node_on_a_windows_workstation.md) step 1
 describes.

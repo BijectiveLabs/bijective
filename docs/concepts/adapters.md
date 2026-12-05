@@ -7,7 +7,7 @@ Nothing above the adapter contract names a venue or sees a venue format.
 | Crate | Role |
 |---|---|
 | `bijective-venue::contract` | The traits every adapter implements, and the conformance suite |
-| `bijective-venue::normalise` | Venue decimal strings to scaled integers; the normalised outcome taxonomy |
+| `bijective-venue::normalise` | Venue decimal strings to scaled integers and the normalised outcome taxonomy |
 | `bijective-venue::profile` | The venue profile, the instrument catalogue and the capability declaration |
 | `bijective-venue-registry` | Which venues this build carries, and how one is opened |
 | `bijective-venue-alpaca`, `bijective-venue-bybit`, `bijective-venue-hyperliquid`, `bijective-venue-polymarket` | One crate per venue |
@@ -15,15 +15,15 @@ Nothing above the adapter contract names a venue or sees a venue format.
 
 ## Target venue portfolio
 
-The professional target portfolio is **Binance, Bybit, Hyperliquid, OKX, Polymarket, Bitget,
-Kalshi, Alpaca and Interactive Brokers** ([decision 0004](../decisions/0004-multi-asset-equities.md)).
+The professional target portfolio is Binance, Bybit, Hyperliquid, OKX, Polymarket, Bitget,
+Kalshi, Alpaca and Interactive Brokers ([decision 0004](../decisions/0004-multi-asset-equities.md)).
 The target list is intentionally broader than the currently implemented crates. A venue
 does not become supported merely because it appears in this list: it must pass the adapter contract,
 official-documentation evidence, fixture replay, conformance, and live assurance requirements below.
 
 The current implementation status is maintained in the
 [integration index](../integrations/index.md). No strategy, risk, or execution component may
-depend on the target list; venue selection remains a registry and adapter concern.
+depend on the target list. Venue selection remains a registry and adapter concern.
 
 ## The contract
 
@@ -45,15 +45,15 @@ in a wiring path.
 
 The types make four mistakes unrepresentable:
 
-- **Sending is not attaching.** `SubscriptionAck` is `Confirmed` or `Unconfirmed`. A subscription
+- Sending is not attaching. `SubscriptionAck` is `Confirmed` or `Unconfirmed`. A subscription
   the venue has not confirmed is not a subscription.
-- **A degraded connection is not usable.** `ConnectionState` has four values: `Disconnected`,
+- A degraded connection is not usable. `ConnectionState` has four values: `Disconnected`,
   `Connecting`, `Connected` and `Degraded` (backlogged, stale, or with subscriptions incomplete).
   An attached but stale connection is worse than a down one, because it looks calm.
-- **A reconnect declares its continuity.** `Reconnected` carries a `Continuity`: `Unbroken`, a
-  bounded `Gap`, or `GapOfUnknownExtent`. Reconnecting is not resuming; books are dropped across a
+- A reconnect declares its continuity. `Reconnected` carries a `Continuity`: `Unbroken`, a
+  bounded `Gap`, or `GapOfUnknownExtent`. Reconnecting is not resuming. Books are dropped across a
   gap and rebuilt from a snapshot.
-- **Submitting returns an outcome, not a `Result`.** "We could not tell" is one of the answers.
+- Submitting returns an outcome, not a `Result`. "We could not tell" is one of the answers.
 
 `VenueExecution::submit` requires a `Clearance`, which only a passing risk evaluation can mint.
 `cancel` requires none, because a cancel only reduces exposure.
@@ -62,7 +62,7 @@ The types make four mistakes unrepresentable:
 
 A frame from a venue becomes zero or more `MarketRecord` values and, where it touched a book with
 both sides, one `BookTop`. `MarketFeed::offer` takes the frame and its arrival time and returns
-both as an `Offered`; a live stream forwards each record as `MarketEvent::Record`, then the top
+both as an `Offered`. A live stream forwards each record as `MarketEvent::Record`, then the top
 as `MarketEvent::Observation`.
 
 Every record carries two instants:
@@ -70,7 +70,7 @@ Every record carries two instants:
 | Field | Unit | Source |
 |---|---|---|
 | `exchange_time` | UTC nanoseconds, or `NotPublished` | The venue's own stamp, widened exactly from milliseconds |
-| `received_at_ns` | UTC nanoseconds | The platform clock as the frame left the socket, before parsing; the recorded arrival time on replay |
+| `received_at_ns` | UTC nanoseconds | The platform clock as the frame left the socket, before parsing, and the recorded arrival time on replay |
 
 The exchange time orders events within one venue. The arrival time decides what was knowable at
 a moment, so a point-in-time state needs both.
@@ -78,11 +78,11 @@ a moment, so a point-in-time state needs both.
 | Fact | Data class | Content |
 |---|---|---|
 | `BookSnapshot` | `depth` | Both sides, best first, no zero-quantity level, with the venue sequence or `NotNumbered` |
-| `BookDelta` | `depth` | `Set` and `Remove` changes; a zero quantity on the wire is written as `Remove` |
+| `BookDelta` | `depth` | `Set` and `Remove` changes. A zero quantity on the wire is written as `Remove` |
 | `Trade` | `trades` | Venue trade identity (for deduplication), aggressor side or `NotPublished`, price, base quantity |
 | `Liquidation` | `liquidations` | Side of the forced order, price, base quantity |
 | `Funding` | `funding` | Signed rate per interval with its own scale (positive: longs pay shorts), next funding time |
-| `OpenInterest` | `open-interest` | Base quantity or quote value, as the venue publishes it; never converted |
+| `OpenInterest` | `open-interest` | Base quantity or quote value, as the venue publishes it, never converted |
 | `MarkPrice`, `IndexPrice` | `mark-price`, `index-price` | One scaled price |
 | `LongShortRatio` | `long-short-ratio` | Long and short account shares with their scale, and the venue period |
 | `Resolution` | `resolution` | Whether a prediction-market outcome won when its question resolved (decision 0002, rule 5) |
@@ -98,27 +98,27 @@ Each frame is also handed up unparsed, as `MarketEvent::Received`, before anythi
 so the data engine journals it first ([Market archive](market_archive.md)). Today both adapters
 emit book records only: Bybit snapshots and deltas from `orderbook.50`, and Hyperliquid snapshots
 from `l2Book`. The other facts are part of the contract and have no producer and no archive table
-yet; the archive refuses them by name until both exist.
+yet. The archive refuses them by name until both exist.
 
 ## Normalisation
 
 `bijective-venue::normalise` converts venue decimal strings to platform scaled integers. No path
 uses a floating-point value.
 
-- **Excess precision is refused, never rounded.** A value with more decimal places than the
+- Excess precision is refused, never rounded. A value with more decimal places than the
   profile declares is a profile defect, reported with both numbers. Trailing zeros are not excess
   precision.
 - `NaN`, infinities, malformed numbers and values wider than `i128` are refused. Exponent notation
   is accepted and applied by moving the decimal point in the digit string.
-- **The scale is data**, read from the profile, never hard-coded.
+- The scale is data, read from the profile, never hard-coded.
 
 Venue errors terminate at the adapter. Above it there are normalised outcomes:
 
-- **Unknown is never a rejection.** A timeout, a dropped connection or an unreadable response does
-  not settle whether an order reached the venue. Every unknown is routed to reconciliation; the
+- Unknown is never a rejection. A timeout, a dropped connection or an unreadable response does
+  not settle whether an order reached the venue. Every unknown is routed to reconciliation, and the
   order is not resubmitted under a new identifier.
-- **An unrecognised venue code is carried, never mapped** to the nearest known rejection.
-- **A duplicate is an answer.** The venue reporting a client order identifier it already holds
+- An unrecognised venue code is carried, never mapped to the nearest known rejection.
+- A duplicate is an answer. The venue reporting a client order identifier it already holds
   confirms the first attempt landed, which is what makes resubmitting the same identifier safe.
 
 ## Profiles and the instrument catalogue
@@ -126,20 +126,20 @@ Venue errors terminate at the adapter. Above it there are normalised outcomes:
 The venue profile is data an operator edits, and the adapter reads it. The profile crate depends
 on no adapter, so a profile cannot be a description an adapter writes about itself.
 
-- **Precision is per instrument.** Price tick, quantity step, minimum size and minimum notional are
+- Precision is per instrument. Price tick, quantity step, minimum size and minimum notional are
   declared for each instrument. There is no venue-wide precision.
-- **`VenueSymbol` and `InstrumentId` are different types.** The symbol goes on the wire; the
+- `VenueSymbol` and `InstrumentId` are different types. The symbol goes on the wire, and the
   platform identity is what risk scopes and portfolios are keyed by. One identity may carry symbols
   on several venues. The mapping is declared, never inferred from similar names.
-- **Kind and status are declared.** Perpetual, spot, dated future and inverse instruments settle
+- Kind and status are declared. Perpetual, spot, dated future and inverse instruments settle
   differently, and an instrument that is not trading is refused before the venue is asked.
-- **Funding has an explicit model.** An absent funding interval cannot be encoded without choosing
+- Funding has an explicit model. An absent funding interval cannot be encoded without choosing
   what the absence means, for example continuous funding versus an interval this transport does not
   publish.
-- **The capability declaration is derived** from the profile (`from_profile` is its only
+- The capability declaration is derived from the profile (`from_profile` is its only
   constructor). An order type a venue emulates reads as unsupported. The declaration reports the
   tightest staleness bound across transports.
-- **Wide integers travel as strings** in the JSON profile, because a JSON number is a double in most
+- Wide integers travel as strings in the JSON profile, because a JSON number is a double in most
   parsers.
 
 See `crates/deployment/profiles/example.json` for a complete profile.
@@ -179,13 +179,13 @@ randomness is a trait the caller supplies, so a session stays a function of its 
 |---|---|---|
 | `Backoff` | How long before the next attempt | The base doubled per consecutive failure up to a ceiling, then the wait is drawn from the upper half of that range. The lower half is kept so a retry always backs off, and the draw keeps clients from retrying in step. Safe for any failure count |
 | `Jitter` | Where the draw comes from | `SplitMix64` seeded from the clock and the process number in production, `Fixed` in a test. A session built without one cannot be made outside a test |
-| `CircuitBreaker` | When to stop calling a venue that keeps failing | Closed, open or half open. Consecutive failures open it; an open breaker refuses until its period has passed, then lets exactly one probe through; a probe that never reports is replaced after a period. A result that arrives late for a call made before it opened changes nothing |
+| `CircuitBreaker` | When to stop calling a venue that keeps failing | Closed, open or half open. Consecutive failures open it. An open breaker refuses until its period has passed, then lets one probe through, and a probe that never reports is replaced after a period. A result that arrives late for a call made before it opened changes nothing |
 | `RequestBudget` | How fast to ask | A quota of requests per period with a burst. A refused request spends nothing. The venue's own `Retry-After` outranks the local quota, and a shorter statement never shortens a longer one |
-| `CallGate` | What a REST client applies to its own calls | A circuit breaker per path (submit, read), a request quota for reads, and the venue's `Retry-After`. A call that is held back never reaches the venue; a held submit is answered `NotSent`, a platform answer that closes the order without venue evidence. **A cancel is never held**: an exit must always be attempted. Submits are not charged to the read quota because the control engine bounds them by the venue's order rate. A throttled answer (429) holds reads but never opens a breaker, because the venue is alive and asking for patience |
+| `CallGate` | What a REST client applies to its own calls | A circuit breaker per path (submit, read), a request quota for reads, and the venue's `Retry-After`. A call that is held back never reaches the venue. A held submit is answered `NotSent`, a platform answer that closes the order without venue evidence. **A cancel is never held**: an exit must always be attempted. Submits are not charged to the read quota because the control engine bounds them by the venue's order rate. A throttled answer (429) holds reads but never opens a breaker, because the venue is alive and asking for patience |
 
 Every venue adapter's reconnect sessions use `Backoff`, and every adapter's REST client routes each
 call through one `CallGate`. A venue refusal such as insufficient margin is an answer and counts as
-healthy; no answer or a server error counts against the breaker. The numbers (five consecutive
+healthy. No answer or a server error counts against the breaker. The numbers (five consecutive
 failures, thirty seconds open) are the platform's choice and each adapter declares its own read
 quota from its venue's published limits.
 

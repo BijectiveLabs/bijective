@@ -22,14 +22,14 @@ Pruning removes those journal segments and keeps the unarchived tail.
        --price-scale <n> --quantity-scale <n>
    ```
 
-3. Safe while the data engine runs. Schedule it as often as disk use requires; a prune that finds
+3. Safe while the data engine runs. Schedule it as often as disk use requires. A prune that finds
    nothing to remove exits 0 and says `pruned 0 segment(s)`.
 
 ## Reading the outcome
 
 | Exit | Output | Meaning |
 |---|---|---|
-| 0 | `pruned <n> segment(s) ... the journal begins at entry <h>` | Segments removed; reads below `<h>` are refused |
+| 0 | `pruned <n> segment(s) ... the journal begins at entry <h>` | Segments removed. Reads below `<h>` are refused |
 | 1 | `nothing removed: the archive did not verify` | Run `bijective-archive verify` and resolve its findings |
 | 1 | `nothing removed: an earlier archive session never closed` | Rebuild the archive from the journal with `bijective-data-engine --replay-store`, then prune |
 | 1 | `nothing removed: ... it was written from another` | The `--archive` given was not written from this `--store` |

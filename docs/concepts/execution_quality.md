@@ -36,7 +36,7 @@ calculator, the store and roll-up, and the capability gate.
 - Where an input is unavailable the result is "insufficient evidence", with the reason. Never a
   default, a zero or a nearest value.
 - Fills are correlated to decisions by client order identifier.
-- The store is optional; a PostgreSQL store is available through the `postgres` extra.
+- The store is optional. A PostgreSQL store is available through the `postgres` extra.
 
 ## Execution cost in the console
 
@@ -52,7 +52,7 @@ from the record alone: one row per order, against the mid of the book captured a
 | `crossing cost` | Mid to touch on the filled quantity: what immediacy costs |
 | `residual cost` | Touch to fill: the arrival cost less the crossing |
 | `decision to first fill` | From the decision instant to the first fill's receipt |
-| `no benchmark because` | Why no book was captured; every cost is then absent, never zero |
+| `no benchmark because` | Why no book was captured. Every cost is then absent, never zero |
 
 Fees are not in the arrival cost: the Fills table holds them in the asset they were charged in.
 In a paper run a resting or taking order meets the market at the next pass, so its decision to

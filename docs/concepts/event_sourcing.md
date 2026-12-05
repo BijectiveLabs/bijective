@@ -7,13 +7,13 @@ replaying them at start, and the same input sequence replays to byte-identical o
 
 Every component reads time through `bijective-common::clock`. It has two implementations:
 
-- **Wall clock.** Each reading is the later of the operating system clock and the last reading. A
+- Wall clock. Each reading is the later of the operating system clock and the last reading. A
   time correction that steps the host back holds time still until the host passes it again, so time
   never moves backwards under a running program. A suspended host is caught up on the first reading
   after it resumes: a monotonic clock does not count a suspension, and a clock built on one fell
   behind the venue by the length of every sleep (measured 2026-11-27 on a WSL host: 3923 s, and every
   signed venue request was refused as outside the venue's receive window).
-- **Sequence clock.** Driven by the timestamps of the events being replayed. Equal timestamps are
+- Sequence clock. Driven by the timestamps of the events being replayed. Equal timestamps are
   permitted. A timestamp earlier than the last one is refused, because a replay that silently
   declined to move backwards would produce a different history while reporting success.
 
@@ -41,26 +41,26 @@ system-clock read anywhere outside the clock crate.
 <root>/<stream>/000000000000.manifest written when the segment is sealed
 ```
 
-- **Append-only.** A byte that has been written is never rewritten: not on recovery, not on
+- Append-only. A byte that has been written is never rewritten: not on recovery, not on
   rotation, not on repair. There is no repair.
-- **Hash-chained.** Each entry's link is computed over the previous link, the sequence position,
+- Hash-chained. Each entry's link is computed over the previous link, the sequence position,
   the payload length and the payload. Editing any entry breaks the chain at the next one.
-- **Durable before acknowledged.** `append` returns only once the write is durable. A writer that
+- Durable before acknowledged. `append` returns only once the write is durable. A writer that
   makes a batch durable at once uses `append_unsynced` and then `sync`, and acts on nothing in the
   batch until `sync` returns. Only the market journal does this
   ([decision 0019](../decisions/0019-market-journal-durable-per-batch.md)). Control, order and
   limit events keep one sync per decision.
-- **Single writer.** A stream has one writer, enforced by a lock file. A stale lock left by a crash
+- Single writer. A stream has one writer, enforced by a lock file. A stale lock left by a crash
   is cleared by an operator, never broken automatically: two writers on one stream would put two
   entries at one position, which no later process can repair.
-- **Sealed segments are read-only.** Sealing writes a manifest and removes write permission.
-- **Retention removes a prefix, never a middle.** `retention::prune_before` deletes the oldest
+- Sealed segments are read-only. Sealing writes a manifest and removes write permission.
+- Retention removes a prefix, never a middle. `retention::prune_before` deletes the oldest
   sealed segments, never the newest. It first writes `<root>/<stream>/horizon`: the first position
   the stream still holds and the link that position extends, with a digest over both. `read_range`
   refuses a range starting below the horizon (`Pruned`), so a shortened stream is never read as a
   whole one, and an edited horizon is refused (`HorizonUnreadable`). Only the frame journal is
   pruned. The control and proposal streams are kept whole.
-- **A polling reader reads on from a cursor.** `cursor::read_after` returns what a stream gained
+- A polling reader reads on from a cursor. `cursor::read_after` returns what a stream gained
   since a `Cursor` (segment, byte offset, position and chain link where the last read ended),
   reading and verifying only those bytes, chained from that link. It relies on the two rules
   above: bytes before the cursor are never rewritten. A segment found shorter than the cursor
@@ -127,14 +127,14 @@ There are no snapshots or checkpoints yet. Each program holds its own projection
 
 `bijective-common::bus` carries messages between components inside one program.
 
-- **Single writer per topic, by type.** `claim` returns a `TopicWriter` and a topic can be claimed
+- Single writer per topic, by type. `claim` returns a `TopicWriter` and a topic can be claimed
   once, so a second writer cannot exist.
-- **Acknowledged subscriptions.** `subscribe` returns a `Subscription` carrying when it attached.
+- Acknowledged subscriptions. `subscribe` returns a `Subscription` carrying when it attached.
   There is no way to hold a subscription the bus did not register.
-- **Refusals are returned, not logged.** When a subscriber's bounded queue is full, publication
+- Refusals are returned, not logged. When a subscriber's bounded queue is full, publication
   reports which subscription refused and how far behind it was. Each subscriber states its own
   capacity. There are no unbounded queues.
-- **Deterministic delivery.** Subscribers are visited in subscription order.
+- Deterministic delivery. Subscribers are visited in subscription order.
 
 ## Determinism
 
@@ -143,6 +143,6 @@ and returns the bytes the store holds. Its tests require that:
 
 - two runs of the same sequence are byte-identical, and the output is not empty,
 - changing one payload, or one timestamp, changes the output,
-- a refusal stops the run rather than producing a shorter history.
+- a refusal stops the run instead of producing a shorter history.
 
 The `Determinism` and `Replay parity` gates run these checks on every change.

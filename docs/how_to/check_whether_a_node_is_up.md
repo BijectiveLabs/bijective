@@ -18,10 +18,10 @@ otherwise, so a script can ask without parsing prose.
 | `Ready` | Every core program has finished starting. **Trading is a separate state** |
 | `Failed` | A core program failed, **or one stopped reporting**. The line says which |
 
-**`Failed` covers two different situations and distinguishes them in the text.** *Stopped reporting*
-means a program that was running has gone - look for a crash. *Failed* with a program's own words
-means it refused to start - read the words.
+`Failed` covers two different situations and distinguishes them in the text. *Stopped reporting*
+means a program that was running has gone: look for a crash. *Failed* with a program's own words
+means it refused to start: read the words.
 
-**A `DEGRADED` line beside a `Ready` node is not a contradiction.** An operational program is not
-working and the core does not need it. What has stopped is the ability to know the record is right,
-not the ability to run.
+A `DEGRADED` line beside a `Ready` node means an operational program is not
+working and the core does not need it. The core can still run, but you can no longer verify that the
+record is right.

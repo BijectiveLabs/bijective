@@ -33,11 +33,11 @@ it, and an order cannot fill against the market move that prompted it.
 
 | Rule | Behaviour |
 |---|---|
-| Arriving order | Takes the opposite side best first, at each level's own price, up to its limit; a market order takes any level |
-| Remainder | A limit order rests; a market order's remainder is canceled, not left resting |
+| Arriving order | Takes the opposite side best first, at each level's own price, up to its limit. A market order takes any level |
+| Remainder | A limit order rests, and a market order's remainder is canceled rather than left resting |
 | Resting order | Fills at its own price when the opposite side crosses it under the fill model, up to the quantity on the crossing levels |
-| Consumed liquidity | What a simulated fill took is unavailable until the recorded book restates that level; one displayed quantity is never filled twice |
-| Cancel | Takes effect after the cancel latency; a fill before then counts |
+| Consumed liquidity | What a simulated fill took is unavailable until the recorded book restates that level. One displayed quantity is never filled twice |
+| Cancel | Takes effect after the cancel latency. A fill before then counts |
 | Validation | Unknown or not-trading instrument, quantity below the minimum or off the lot, price off the tick, or a repeated client identifier is refused, and nothing is placed |
 
 ## Declared models
@@ -45,18 +45,18 @@ it, and an order cannot fill against the market move that prompted it.
 | Model | Values | Meaning |
 |---|---|---|
 | Fill | `TradeThrough` (default) | A resting order fills only when the opposite side trades through its limit. Its place in the queue is unknown, so reaching its price is not evidence of a fill |
-| | `Touch` | Fills when the opposite side reaches the limit; optimistic |
+| | `Touch` | Fills when the opposite side reaches the limit (optimistic) |
 | Latency | submit and cancel, in nanoseconds | How long a command takes to reach the matching engine |
 
 `SimulationModel::describe` states the matching version and the models in one sentence, so every
-result names its execution assumptions. Fees are not charged yet; the description says so.
+result names its execution assumptions. Fees are not charged yet, and the description says so.
 
 ## Evidence and parity
 
 The simulated venue keeps its own orders through the platform's lifecycle, so a simulated order
 obeys the same state machine as a live one. `evidence()` reports what it holds as venue evidence:
 every order, every fill and an explicit position for every instrument it traded. A platform ledger
-built from the fills it reported reconciles `Aligned` with that evidence; a missed fill is found as
+built from the fills it reported reconciles `Aligned` with that evidence. A missed fill is found as
 a divergence. The recorded Bybit run drives it in
 `crates/adapters/bybit/tests/simulated_execution_on_recorded_traffic.rs`: orders placed into the
 recorded book fill, the run is identical when repeated, and it reconciles.
@@ -76,14 +76,14 @@ from its profile alone: no credential is read and no order leaves the node.
   evidence and records each fill once. A paper node reconciles on every pass, because the simulated
   venue is local and costs no venue a request.
 - **The sandbox account** ([decision 0003](../decisions/0003-sandbox.md)). Each venue starts
-  with the balances its configuration declares (`"sandbox": { "<venue>": { "<currency>": "<money at eight decimals>" } }`); a venue without them is withdrawn, never given a default. A
+  with the balances its configuration declares (`"sandbox": { "<venue>": { "<currency>": "<money at eight decimals>" } }`). A venue without them is withdrawn and never given a default. A
   buy the account cannot pay for, fee included, is rejected (`InsufficientMargin`), an open buy
   reserves what it may cost, and every fill moves cash and carries the fee charged at the venue's
   declared maker or taker rate. A venue with no declared fee charges none.
 - **A restart continues the run** ([decision 0018](../decisions/0018-paper-venue-rebuilt-from-its-record.md)).
   Before the first evidence read, each simulated venue takes back what the paper record says it
   held: every order it accepted under the same identifiers, its fills, the positions and cash
-  they made, and its working orders resting again; a cancel the record asked for is carried out.
+  they made, and its working orders resting again. A cancel the record asked for is carried out.
   The book is rebuilt from the market read next. A venue the record never traded on starts with
   its declared balances.
 - The model is stated at start: trade-through fills, no latency modelled, and each venue's

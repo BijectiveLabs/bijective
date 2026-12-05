@@ -13,7 +13,7 @@ authority issued.
 
 ## Through an SSH tunnel (no certificates)
 
-On the node, start the console as usual; it binds `127.0.0.1`:
+On the node, start the console as usual. It binds `127.0.0.1`:
 
 ```
 bijective-console --store /var/lib/bijective/store --archive /var/lib/bijective/archive
@@ -59,7 +59,7 @@ bijective-console --store ... --operator ana --role operator --key /home/ana/ana
 ```
 
 The page offers the actions the role may take (halt, reduce, resume, cancel orders, flatten, withdraw or
-admit a venue); position adjustments stay on the command line. Every form carries a token that
+admit a venue). Position adjustments stay on the command line. Every form carries a token that
 changes each time the console starts, so a page on another site cannot submit one. The control engine verifies the
 signature against `operators.json` and the role on arrival, and what came of each command appears
 under Audit.

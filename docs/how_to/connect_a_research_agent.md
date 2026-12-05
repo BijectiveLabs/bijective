@@ -4,7 +4,7 @@ Platform-Version: 0.1.3
 Drill: scripts/verify/mcp.sh
 Applies-To: a researcher who wants an AI agent to write, run and judge strategies on a node
 
-**Why:** an agent that researches through the platform runs its strategies the way production
+An agent that researches through the platform runs its strategies the way production
 does: in the sandbox, over a recorded market, through the same order path and the same evaluation.
 `bijective-mcp` is a Model Context Protocol server, so any agent that speaks MCP can use it
 ([decision 0020](../decisions/0020-mcp-server-for-research-agents.md)).

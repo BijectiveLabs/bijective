@@ -4,16 +4,16 @@
 
 | Capability | State |
 |---|---|
-| Book stream (`l2Book`) | Verified live 2026-11-04: parser, feed and conformance replay on a recording; socket driver tested against a local server |
-| Signing | Built; the assembled signature is confirmed only by an accepted live call |
-| Account read | Built; not yet verified against the live venue |
-| Order submission and cancel | Built; not yet verified against the live venue, and the capability declaration may not claim execution until it is |
-| Account stream (`orderUpdates`, `userFills`) | Built: prompts an evidence read when the venue reports a change; tested against a local server, not yet against the venue |
-| Venue evidence (orders, fills, funding, positions) | Built; row shapes, signs and ordering read from live answers; the read tested against a local server in those shapes; not yet run against an account this platform trades |
+| Book stream (`l2Book`) | Verified live 2026-11-04: parser, feed and conformance replay on a recording, plus socket driver tested against a local server |
+| Signing | Built. The assembled signature is confirmed only by an accepted live call |
+| Account read | Built, not yet verified against the live venue |
+| Order submission and cancel | Built, not yet verified against the live venue, and the capability declaration may not claim execution until it is |
+| Account stream (`orderUpdates`, `userFills`) | Built: prompts an evidence read when the venue reports a change, tested against a local server and not yet against the venue |
+| Venue evidence (orders, fills, funding, positions) | Built: row shapes, signs and ordering read from live answers, tested against a local server in those shapes, not yet run against an account this platform trades |
 
 ## Sources
 
-Read 2026-08-26 unless stated. A claim here is evidence about the date it was read; the scheduled
+Read 2026-08-26 unless stated. A claim here is evidence about the date it was read. The scheduled
 venue check is what confirms it today.
 
 | Source | Document | URL |
@@ -81,14 +81,14 @@ The rule is not a significant-figure cap: `123456` is valid while `12345.6` is n
 `ATOM` 2. Because the venue rounds, the platform's lot is `10^(quantity_scale - szDecimals)`, so a
 size that fits the platform's lot already fits the venue's and nothing is altered in flight.
 
-### The tick is derived (Tick and lot, Errors; Observed)
+### The tick is derived (Tick and lot, Errors, Observed)
 
 The error table carries `Tick`, "Price must be divisible by tick size", but no metadata response
 carries a tick. Price decimals are `max(0, 6 - szDecimals)` for perps and `max(0, 8 - szDecimals)`
-for spot; the tick is `10^(-price_decimals)` and the lot `10^(-szDecimals)`. Round to five
+for spot, and the tick is `10^(-price_decimals)` and the lot `10^(-szDecimals)`. Round to five
 significant figures first, then truncate to the decimal cap, then floor to the tick.
 
-### Minimum notional (Errors; Observed)
+### Minimum notional (Errors, Observed)
 
 `MinTradeNtl` is 10: dollars for perpetuals, quote token for spot. It is carried per instrument in
 the profile as `minimum_notional`.
@@ -100,7 +100,7 @@ the profile as `minimum_notional`.
 *"A common pitfall is to use the agent wallet which leads to an empty result."* An empty answer is
 a success, so it would read as a flat account and pass every exposure limit. The adapter queries the
 account address, never the agent address, and the profile carries both. The account address must
-also be used for stream subscriptions; if the two disagree, fills are dropped silently (Observed).
+also be used for stream subscriptions. If the two disagree, fills are dropped silently (Observed).
 
 ### Nonces are a window, not a counter (Nonces)
 
@@ -112,11 +112,11 @@ order refused, and at most a hundred actions may be in flight per signer.
 ### An agent address is single-use (Nonces)
 
 *"Previously signed actions can be replayed once the nonce set is pruned."* A retired agent wallet
-is never reused; rotating one is a credential operation.
+is never reused, and rotating one is a credential operation.
 
 ### Two signing schemes, and a wrong signature reports a missing account (Signing)
 
-L1 actions and user-signed actions are signed differently; msgpack field order matters, trailing
+L1 actions and user-signed actions are signed differently. Msgpack field order matters, trailing
 zeroes fail and addresses must be lowercase. A wrong signature recovers a different signer, so the
 venue answers "User or API Wallet ... does not exist" or "Must deposit before performing actions".
 Authentication is checked before matching, so such an answer means the order did not happen.
@@ -126,7 +126,7 @@ Authentication is checked before matching, so such an answer means the order did
 The venue recommends using its SDK and warns: *"Believing that the signature must be correct because
 calling recover signer locally results in the correct address."* Sign-then-recover can pass while
 the signature is wrong. The primitives (Keccak-256, address derivation, msgpack) are tested against
-published vectors; the assembled signature is confirmed only by an accepted live call, and the
+published vectors. The assembled signature is confirmed only by an accepted live call, and the
 capability declaration does not claim execution before that.
 
 ## Fees (Fees)
@@ -138,33 +138,33 @@ belongs to the operator's account, not to the venue, so no tier is a platform co
 
 ### The asset id is a position in a list (Asset ids)
 
-Perpetuals use the coin's index in the `meta` response; spot uses `10000 + index`; builder-deployed
-perps use `100000 + perp_dex_index * 10000 + index_in_meta`. Mainnet and testnet ids differ. A wrong
-integer does not fail: it places the order on a different instrument. The mapping comes from the
-venue's own `meta`, and the adapter verifies the name at the index before signing. Delisted assets
-are retained in place, which suggests the list is append-only; the documentation does not say so,
-so the adapter checks rather than relies on it.
+Perpetuals use the coin's index in the `meta` response. Spot uses `10000 + index`, and
+builder-deployed perps use `100000 + perp_dex_index * 10000 + index_in_meta`. Mainnet and testnet
+ids differ. A wrong integer does not fail: it places the order on a different instrument. The mapping
+comes from the venue's own `meta`, and the adapter verifies the name at the index before signing.
+Delisted assets are retained in place, which suggests the list is append-only. The documentation
+does not say so, so the adapter checks instead of relying on it.
 
 ### The client order id is 128 bits of hex (Exchange endpoint, read 2026-11-18)
 
 The `c` field of an order and the `cloid` of `cancelByCloid` take "an optional 128 bit hex string",
 for example `0x1234567890abcdef1234567890abcdef`. The platform's identifier is not hex, so the
-adapter sends the first 16 bytes of its keccak-256 as `0x` and 32 lower-case hex digits; the same
+adapter sends the first 16 bytes of its keccak-256 as `0x` and 32 lower-case hex digits. The same
 identifier always gives the same cloid. `openOrders` and `frontendOpenOrders` name no cloid in the
-documented examples; `orderStatus`, `historicalOrders` and, in live answers, every fill of
+documented examples, whereas `orderStatus`, `historicalOrders` and, in live answers, every fill of
 `userFillsByTime` carry one. The adapter maps a cloid back to the platform's identifier from the
 orders it placed and the record's orders it adopts at start (Venue evidence, below).
 
 ### Reduce-only is refused at placement (Errors)
 
-`ReduceOnly`: "Reduce only order would increase position." The venue refuses rather than clamps, so
+`ReduceOnly`: "Reduce only order would increase position." The venue refuses instead of clamping, so
 the `Reducing` safe state is meaningful on this venue.
 
 ### A cancel error does not say whether the order filled (Errors)
 
 `MissingOrder`: "Order was never placed, already canceled, or filled." A recognised cancel error is
 therefore `Unknown` and goes to reconciliation. Asking for the order's status by id settles it: an
-unknown id was never placed; otherwise the order returns with a specific terminal status
+unknown id was never placed. Otherwise the order returns with a specific terminal status
 (Observed). An order that is no longer open loses its trigger metadata, so anything the platform
 needs to know about a protective order is recorded before it terminates (Observed).
 
@@ -175,7 +175,7 @@ needs to know about a protective order is recorded before it terminates (Observe
 `MarketOrderNoLiquidity` and `InsufficientSpotBalance` are carried as unclassified rejections with
 the venue's own code. `Oracle` maps to price out of band and `PerpMargin` to insufficient margin.
 The venue also publishes machine-readable terminal statuses that are more specific than its error
-text; the adapter keys on the status, not the sentence (Observed).
+text. The adapter keys on the status instead of the sentence (Observed).
 
 ### A price change is a cancel and a replace (Observed)
 
@@ -195,7 +195,7 @@ order id is an accepted order tracked by client id.
 
 A market order is an immediate-or-cancel limit priced away from the book by a slippage allowance,
 and it can be rejected outright for absent liquidity. Fill-or-kill, good-till-date, day and
-at-the-open are not supported; post-only is a time-in-force value. The slippage allowance is a
+at-the-open are not supported. Post-only is a time-in-force value. The slippage allowance is a
 platform decision, stated in the platform's cost convention.
 
 ### Fills have no identifier and are re-delivered (Observed)
@@ -203,24 +203,24 @@ platform decision, stated in the platform's cost convention.
 On the account stream, a fill's identity is synthesised from the transaction hash, order id, price,
 size, time and position within the transaction. Fills are re-delivered after a reconnect and are
 deduplicated. Sizes are always in base units. The fill history read for evidence carries a trade
-id, `tid`, which was unique in every fill read on 2026-11-23 (2,000 of 2,000); evidence keys fills
-on it.
+id, `tid`, which was unique in every fill read on 2026-11-23 (2,000 of 2,000), so evidence keys
+fills on it.
 
 ### Timestamps are not uniformly milliseconds (Observed)
 
-Most times are milliseconds; scheduled-execution history reports seconds.
+Most times are milliseconds, while scheduled-execution history reports seconds.
 
-## Venue evidence (Info endpoint, read 2026-11-23; observed the same day)
+## Venue evidence (Info endpoint, read 2026-11-23, observed the same day)
 
 Reconciliation reads what the account holds through five `info` requests, all unsigned and keyed
 by the account address (never the signer's, which reads empty). Observed rows were read from the
-public answers of an active account on the main environment; no order was placed to read them.
+public answers of an active account on the main environment. No order was placed to read them.
 
 | Request | Venue statement | Adapter |
 |---|---|---|
 | `historicalOrders` | "Returns at most 2000 most recent historical orders" | Read once per pass. Observed: one row per change of an order, newest first (`open`, then `canceled` or `filled`), so the latest change is kept and at one stamp a finished state outranks `open`. A finished order whose latest change is before the window is left out |
-| `orderStatus` | `oid` is an order id or a 16-byte hex cloid; an unknown one answers `{"status":"unknownOid"}` | Asked by cloid for each order of the platform's that may still be live and that the history no longer lists, at most 20 a pass; more leaves the evidence incomplete until the next pass |
-| `userFillsByTime` | "Returns at most 2000 fills per response and only the 10000 most recent fills are available"; a time range answers "only 500 elements" | Paged from the window's start. Observed: oldest first from `startTime`. Each next page starts at the newest stamp read, the bound being inclusive, and rows repeat once by `tid`. A page under 500 rows ends the read; 25 pages, or 10,000 fills, leave it incomplete |
+| `orderStatus` | `oid` is an order id or a 16-byte hex cloid. An unknown one answers `{"status":"unknownOid"}` | Asked by cloid for each order of the platform's that may still be live and that the history no longer lists, at most 20 a pass. More leaves the evidence incomplete until the next pass |
+| `userFillsByTime` | "Returns at most 2000 fills per response and only the 10000 most recent fills are available", and a time range answers "only 500 elements" | Paged from the window's start. Observed: oldest first from `startTime`. Each next page starts at the newest stamp read, the bound being inclusive, and rows repeat once by `tid`. A page under 500 rows ends the read, and 25 pages, or 10,000 fills, leave it incomplete |
 | `userFunding` | Same time-range rule | Paged the same way |
 | `clearinghouseState` | `assetPositions` with a signed `szi` | Only held positions are listed, so an instrument the node trades that is absent is an explicit flat |
 
@@ -239,7 +239,7 @@ How fields are read:
 - Funding: the page does not state the sign of `usdc`. Observed on 85 rows: a long at a positive
   rate and a short at a negative rate always had a negative `usdc`, the opposite pairs a positive
   one. `usdc` is therefore the account's cash change, and the charge, positive when paid, is its
-  negation. Funding rows carry an all-zero hash; coin and stamp were unique in every row read and
+  negation. Funding rows carry an all-zero hash. Coin and stamp were unique in every row read and
   identify the charge.
 
 ## Limits
@@ -276,12 +276,12 @@ reconnect and drops its books in every state except connected.
 
 ### A subscription can die while the connection stays healthy (Observed)
 
-A reconnect retains no subscription; every subscription is re-sent. An unsubscribe must repeat the
+A reconnect retains no subscription, so every subscription is re-sent. An unsubscribe must repeat the
 original subscription exactly, including precision options. One stream can go silent while the
-socket and sibling streams keep advancing; the remedy is a targeted resubscribe of that stream, not
-a reconnect. Subscription errors arrive on a shared channel with no reference to the request, so a
-subscription is confirmed by data arriving. A stream that has produced nothing is measured from when
-it was requested, not from the link's last message.
+socket and sibling streams keep advancing. The remedy is a targeted resubscribe of that stream
+instead of a reconnect. Subscription errors arrive on a shared channel with no reference to the
+request, so a subscription is confirmed by data arriving. A stream that has produced nothing is
+measured from when it was requested, not from the link's last message.
 
 A frame on the error channel is reported as a refused frame on the live path and on replay alike:
 the feed reads it the same way in both, so a replayed journal marks the same gaps a live run did.
@@ -295,13 +295,13 @@ A 75-second recording of `l2Book` for BTC and ETH from `wss://api.hyperliquid.xy
 - Each subscription is acknowledged once, with the subscription echoed back including
   `nSigFigs`, `mantissa` and `fast` as `null`/`false`.
 - In the default mode a coin's book arrives about every 5 to 6 seconds, 13 books per coin in
-  75 seconds. A stream quiet for less than that is not silent; `STREAM_SILENT_NS` (20 s) leaves room
-  for three missed updates.
+  75 seconds. A stream quiet for less than that is not silent, so `STREAM_SILENT_NS` (20 s) leaves
+  room for three missed updates.
 - Sending a subscribe for a subscription that is already active is answered on the `error` channel
   with `Already subscribed: {...}`. The error carries the subscription text and no request reference.
 - A frame whose size has more decimals than the feed's quantity scale is refused by the parser, the
   stream is then never marked seen, and the session re-subscribes every 20 seconds. The venue
-  gives each coin its own size decimals (BTC 5, ETH 4 in `meta` on 2026-11-04); the recording uses
+  gives each coin its own size decimals (BTC 5, ETH 4 in `meta` on 2026-11-04). The recording uses
   scale 6 for both price and quantity.
 
 The socket driver is also exercised end to end against a local WebSocket server
@@ -315,12 +315,12 @@ on every reconnect. They are not tracked for silence: a quiet market has no trad
 book alone decides whether a link is alive. A resubscribe of a quiet book does not repeat them,
 because a repeated subscription is answered with an error.
 
-- **Trades.** One record per execution, with the venue's `tid` as the trade identity and `time` in
+- Trades. One record per execution, with the venue's `tid` as the trade identity and `time` in
   milliseconds. The page does not define `side`. A minute of live BTC trades set against the book
   before them put `A` at the bid and `B` at the ask far more often than the reverse, so the adapter
   reads `B` as a buyer aggressor and `A` as a seller aggressor. This is a measurement, not a
   statement by the venue, and a letter that is neither is refused.
-- **Asset context.** Restated about once a second in full, with every figure a string although the
+- Asset context. Restated about once a second in full, with every figure a string although the
   page types them as numbers. It carries no time and no next funding time, so the records say
   `NotPublished` for both. A fact is made only for a figure that changed: the funding rate (the
   venue's hourly fraction, kept as written, `0.0000125` is 125 at scale 7), open interest in base
@@ -337,11 +337,11 @@ gap make the node read the venue evidence on its next pass. Fills keep coming fr
 | Venue statement | Adapter |
 |---|---|
 | Hosts `wss://api.hyperliquid.xyz/ws`, testnet `wss://api.hyperliquid-testnet.xyz/ws` | Paired with the matching REST host only |
-| `{"method":"subscribe","subscription":{"type":"orderUpdates","user":...}}`, the same for `userFills`; no signature | Both sent on every connect for the configured account address. The page warns an agent wallet's address reads empty, so the signer's address is never used |
-| Each subscription is answered on channel `subscriptionResponse`, which echoes it | Live after two acknowledgements; an `error` frame or no answer within ten seconds lapses the link |
-| Disconnects happen without announcement; missed data is in the snapshot on reconnect | Every attach asks for an evidence read; reconnects back off from 1 second to 5 minutes and never stop |
+| `{"method":"subscribe","subscription":{"type":"orderUpdates","user":...}}`, the same for `userFills`, with no signature | Both sent on every connect for the configured account address. The page warns an agent wallet's address reads empty, so the signer's address is never used |
+| Each subscription is answered on channel `subscriptionResponse`, which echoes it | Live after two acknowledgements. An `error` frame or no answer within ten seconds lapses the link |
+| Disconnects happen without announcement, and missed data is in the snapshot on reconnect | Every attach asks for an evidence read. Reconnects back off from 1 second to 5 minutes and never stop |
 
-The page states no heartbeat for these subscriptions; the market stream's ping every 30 seconds and
+The page states no heartbeat for these subscriptions. The market stream's ping every 30 seconds and
 60-second silence limit are reused.
 
 ## Open questions
@@ -351,5 +351,5 @@ The page states no heartbeat for these subscriptions; the market stream's ping e
 3. Whether an asset's integer position can move.
 4. Whether the integer-price exemption holds in practice.
 5. The venue's text for a repeated client order identifier. The adapter reads an answer containing
-   both "already" and "cloid" as `Duplicate`; the error-responses page lists no such text, and the
-   conformance test uses an answer written to match, so it proves the reading and not the venue.
+   both "already" and "cloid" as `Duplicate`. The error-responses page lists no such text, and the
+   conformance test uses an answer written to match, so it proves only the reading, not the venue.

@@ -1,7 +1,7 @@
 # Reconciliation
 
 Reconciliation compares what the platform holds with what the venue reports, as of a stated
-position in the event sequence. The venue is the source of truth for what happened there; the
+position in the event sequence. The venue is the source of truth for what happened there, and the
 platform's record is the source of truth for what it intended. Neither is overwritten by the other.
 
 ## Read-only on both sides
@@ -16,7 +16,7 @@ A divergence is reported to an operator, who decides. A resolution records the p
 ## As of a sequence position
 
 A comparison is made as of a position in the platform's event sequence, never "as of a time". A
-wall-clock moment is ambiguous across streams; a sequence position is not.
+wall-clock moment is ambiguous across streams. A sequence position is not.
 
 ## Classes of divergence
 
@@ -34,9 +34,9 @@ wall-clock moment is ambiguous across streams; a sequence position is not.
 | Class | Response |
 |---|---|
 | In-flight | A window, recomputed every run. A divergence that outlives the window is reclassified rather than staying quiet |
-| Missing | The platform holds a record the venue does not. Raised; the platform's record is never deleted |
+| Missing | The platform holds a record the venue does not. Raised. The platform's record is never deleted |
 | Extra | The venue holds something the platform did not see. Raised at the highest severity: capital moved and the order path did not know |
-| Value | Both hold the record and a field differs. Raised with the field and both values shown; neither value is adopted |
+| Value | Both hold the record and a field differs. Raised with the field and both values shown. Neither value is adopted |
 
 A venue record that cannot be paired at the fidelity the profile declares is a profile defect, kept
 in its own list so it is not reported as a position divergence.

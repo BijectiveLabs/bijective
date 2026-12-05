@@ -27,7 +27,7 @@ systemd-run --user --scope \
   -- ./scripts/verify/sandbox.sh
 ```
 
-A drill refuses rather than guesses a cgroup root, and it cannot pass against a directory that is
+A drill refuses instead of guessing a cgroup root, and it cannot pass against a directory that is
 not one. See [Verify an agent run can be bounded](../how_to/verify_an_agent_run_can_be_bounded.md).
 
 ## Offline builds

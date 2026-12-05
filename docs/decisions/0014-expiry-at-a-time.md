@@ -14,15 +14,15 @@ takes `GTC`, `IOC`, `FOK` and `PostOnly` (read 2026-11-19), and Alpaca takes `da
 
 ## Decision
 
-1. **An expiry is an order term.** `expire_at_ns`, UTC nanoseconds. The venue holds the order as
-   it would without one; the node cancels it.
-2. **Admission.** An expiry needs a time in force that lets the order rest, or the proposal is
+1. An expiry is an order term, `expire_at_ns`, in UTC nanoseconds. The venue holds the order as
+   it would without one, and the node cancels it.
+2. Admission: an expiry needs a time in force that lets the order rest, or the proposal is
    refused (`ExpiryCannotRest`). A proposal whose expiry is at or before the node's clock when it
    is read is refused before admission.
-3. **The sweep cancels it.** Each pass withdraws every working order whose expiry is at or before
+3. The sweep cancels it: each pass withdraws every working order whose expiry is at or before
    the pass's instant, whatever the trading state, as it withdraws an order an operator ordered
    cancelled. The order stays pending until the venue's evidence says it stopped working.
-4. **Judged on the node's clock**, the same clock that admitted the order.
+4. Judged on the node's clock, the same clock that admitted the order.
 
 ## Consequences
 

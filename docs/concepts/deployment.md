@@ -35,7 +35,7 @@ manifest produces the same bytes.
 | `BIJECTIVE_CGROUP_ROOT` | The delegated cgroup v2 subtree runs are bounded in |
 | `BIJECTIVE_STRATEGY` | The strategy program |
 | `BIJECTIVE_MARKET` | The market stream it reads |
-| `BIJECTIVE_STAGE` | `paper` or `live`; never left unset |
+| `BIJECTIVE_STAGE` | `paper` or `live`, never left unset |
 
 ## Containers
 
@@ -154,7 +154,7 @@ venue that does not exist. Four format rules a first attempt usually gets wrong:
 - Wide integers travel as strings: `"price_tick": "10"`, not `10`.
 - Enumerations are tagged and hyphenated: `{"rule": "increment-only"}`,
   `{"model": "published", "interval_ns": "28800000000000"}`.
-- The instrument catalogue is a plain list; the symbol is a field of each entry.
+- The instrument catalogue is a plain list, with the symbol as a field of each entry.
 - The support entry names the same venue as the profile.
 
 A profile carries no verification date. Whether it has been verified is recorded beside it, on the

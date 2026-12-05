@@ -19,21 +19,21 @@ days. A paper run that cannot survive a restart measures nothing past the first 
 
 ## Decision
 
-1. **At start, each simulated venue takes back what its record says it held.** The node replays
-   its paper record first, as every node does; the simulated venue is then given that venue's
+1. At start, each simulated venue takes back what its record says it held. The node replays
+   its paper record first, as every node does. The simulated venue is then given that venue's
    ledger and takes back every order the record saw accepted, with the venue's own identifiers,
    every fill in the record, and the cash and positions the fills made.
-2. **Working orders work again.** An order the record holds as working rests again (a stop with no
-   fill is held until its price is reached, since the record does not say whether it triggered)
+2. Working orders work again: an order the record holds as working rests again (a stop with no
+   fill is held until its price is reached, since the record does not say whether it triggered),
    and a working buy reserves what its remainder may cost. An order whose cancel the record asked
    for is cancelled on the next settle.
-3. **What the record does not know is not invented.** An order never seen accepted, or whose fate
+3. What the record does not know is not invented. An order never seen accepted, or whose fate
    is unknown, is not taken back: reconciliation reads it as absent, as at a venue that never held
-   it. The book is not restored; it is rebuilt from the market the node reads next.
-4. **New identifiers follow the restored ones**, so an order or a fill placed after a restart is
+   it. The book is not restored, and it is rebuilt from the market the node reads next.
+4. New identifiers follow the restored ones, so an order or a fill placed after a restart is
    never confused with one before it.
-5. **Paper only.** A backtest writes a record directory of its own and replays its window from the
-   start (decision 0015); live venues hold their own state.
+5. Paper only: a backtest writes a record directory of its own and replays its window from the
+   start (decision 0015). Live venues hold their own state.
 
 ## Consequences
 

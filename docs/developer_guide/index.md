@@ -12,7 +12,7 @@ Test code and source code are in separate folders.
 | Kind | Location | Sees |
 |---|---|---|
 | Rust unit tests | `crates/<crate>/tests/unit/`, mirroring the `src/` path of the module they test | The module's private items: each file is declared from its module as `#[cfg(test)] #[path = "../tests/unit/<file>.rs"] mod tests;` |
-| Rust integration tests | `crates/<crate>/tests/*.rs` | The crate's public interface only; each file is its own test target |
+| Rust integration tests | `crates/<crate>/tests/*.rs` | The crate's public interface only. Each file is its own test target |
 | Python tests | `python/<package>/tests/` | The package as installed |
 | Fixtures | `crates/<crate>/fixtures/` | Read by tests through relative paths |
 
