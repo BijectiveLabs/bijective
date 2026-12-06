@@ -76,7 +76,7 @@ In this order. The venues in item 6 start once items 1 to 5 are built and in pro
 2. Hyperliquid and Polymarket against the venue: their execution and venue evidence exercised end to
    end, as Bybit and Alpaca are.
 3. Replay of a paper or live run from its record, producing the same control stream.
-4. Export of everything a client owns (data, configuration and audit trail) through the open core,
+4. Export of everything a client owns (data, configuration and audit trail) directly from the platform,
    restorable on another host.
 5. Order feedback in a backtest, and more of your own data: the strategy told of its fills at the
    position paper and live would tell it (decision 0015, stage 2), and trades, funding, mark prices,
