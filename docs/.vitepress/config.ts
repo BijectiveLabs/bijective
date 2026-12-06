@@ -71,7 +71,7 @@ export default defineConfig({
   title: 'Bijective',
   titleTemplate: ':title | Bijective platform',
   description:
-    'Documentation for Bijective, a self-hosted multi-asset trading platform: every order passes a ' +
+    'Documentation for Bijective, an open-source (Apache-2.0) self-hosted multi-asset trading platform in Rust where every order passes a ' +
     'mandatory risk gate and every decision is replayable from an append-only record.',
   base: '/bijective/',
   appearance: 'dark',
@@ -81,6 +81,37 @@ export default defineConfig({
   sitemap: { hostname: 'https://docs.bijectivelabs.dev/bijective/' },
   head: [
     ['link', { rel: 'icon', href: '/bijective/icon.svg' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:site_name', content: 'Bijective' }],
+    ['meta', { property: 'og:title', content: 'Bijective Documentation | Open-Source Self-Hosted Trading Platform' }],
+    ['meta', { property: 'og:description', content: 'Open-source (Apache-2.0) self-hosted multi-asset algorithmic trading platform in Rust for stocks, crypto, and prediction markets.' }],
+    ['meta', { property: 'og:url', content: 'https://docs.bijectivelabs.dev/bijective/' }],
+    ['meta', { name: 'twitter:card', content: 'summary' }],
+    ['meta', { name: 'twitter:title', content: 'Bijective Documentation | Open-Source Self-Hosted Trading Platform' }],
+    ['meta', { name: 'twitter:description', content: 'Open-source (Apache-2.0) self-hosted multi-asset algorithmic trading platform in Rust for stocks, crypto, and prediction markets.' }],
+    [
+      'script',
+      { type: 'application/ld+json' },
+      JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareSourceCode',
+        name: 'Bijective',
+        alternateName: ['Bijective Platform', 'bijective-strategy'],
+        description:
+          'Open-source (Apache-2.0) self-hosted multi-asset algorithmic trading platform built in Rust with sandboxed strategy processes, mandatory six-level risk clearance, and deterministic replay.',
+        url: 'https://docs.bijectivelabs.dev/bijective/',
+        codeRepository: 'https://github.com/BijectiveLabs/bijective',
+        programmingLanguage: ['Rust', 'Python'],
+        version: '0.1.3',
+        license: 'https://opensource.org/licenses/Apache-2.0',
+        sameAs: [
+          'https://github.com/BijectiveLabs/bijective',
+          'https://www.bijectivelabs.dev/bijective',
+          'https://pypi.org/project/bijective-strategy/'
+        ],
+        publisher: { '@type': 'Organization', name: 'Bijective Labs', url: 'https://www.bijectivelabs.dev' }
+      })
+    ],
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
     ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@100;300;400&display=swap' }]
   ],
