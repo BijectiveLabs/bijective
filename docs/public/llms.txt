@@ -1,0 +1,21 @@
+# Bijective
+
+> Bijective is an open-source (Apache-2.0), self-hosted multi-asset algorithmic trading platform built in Rust with sandboxed strategy processes across crypto spot and perpetuals, US equities, and prediction markets. Backtest, paper, and live runs share one order path, every order passes a mandatory six-level risk gate, and every decision can be replayed from an append-only event record.
+
+- Repository: https://github.com/BijectiveLabs/bijective
+- Product page: https://www.bijectivelabs.dev/bijective
+- Documentation: https://docs.bijectivelabs.dev/bijective/
+- Python strategy SDK: https://pypi.org/project/bijective-strategy/
+- License: Apache-2.0 (latest release: v0.1.3)
+
+## Documentation
+
+- [Overview](https://docs.bijectivelabs.dev/bijective/): platform problem statement, core capabilities, and documentation map
+- [Getting started](https://docs.bijectivelabs.dev/bijective/getting_started/): requirements, installation, building from source, and quickstart
+- [Installation](https://docs.bijectivelabs.dev/bijective/getting_started/installation): Linux cgroup v2 requirements, WSL 2, Lima, and one-line release installer
+- [Quickstart](https://docs.bijectivelabs.dev/bijective/getting_started/quickstart): write and backtest a sandboxed strategy
+- [Concepts](https://docs.bijectivelabs.dev/bijective/concepts/): architecture, event sourcing, order path, risk limits, reconciliation, observability, and deployment
+- [How-to guides](https://docs.bijectivelabs.dev/bijective/how_to/): node operations, backups, credentials, venue checks, and agent MCP setup
+- [Integrations](https://docs.bijectivelabs.dev/bijective/integrations/): Bybit, Alpaca (US equities), Hyperliquid, and Polymarket adapters
+- [Developer guide](https://docs.bijectivelabs.dev/bijective/developer_guide/): environment setup, test layout, and quality gates
+- [Decision records](https://docs.bijectivelabs.dev/bijective/decisions/): architectural decisions 0001 through 0022
