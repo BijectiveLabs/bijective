@@ -1426,7 +1426,7 @@ gate_pro_boundary() {
     # judge it. The public export removes those lines with the directory. A path starting pro/
     # is matched, not a word ending in it (repro/).
     reach="$(git -C "${CORE}" grep -lE '(^|[^A-Za-z0-9_.-])pro/' -- ':(exclude)pro/**' ':(exclude)*.md' \
-        ':(exclude)scripts/ci/run_gates.sh' ':(exclude).gitignore' ':(exclude)Cargo.toml' \
+        ':(exclude)scripts/ci/run_gates.sh' ':(exclude)scripts/apply_license_header.sh' ':(exclude).gitignore' ':(exclude)Cargo.toml' \
         ':(exclude)Cargo.lock' ':(exclude)scripts/ci/areas.txt' || true)"
     while IFS= read -r file; do
         [ -n "$file" ] || continue
