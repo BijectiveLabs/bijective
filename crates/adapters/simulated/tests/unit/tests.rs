@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The matching rules, each shown by the market that triggers it, and the parity that the venue's
 //! evidence reconciles with a platform ledger built from the fills it reported.
 

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The Trading API client: orders placed and cancelled under the account's key headers, and the
 //! reads that gather venue evidence. Sources and the questions still open:
 //! `docs/integrations/alpaca.md`.

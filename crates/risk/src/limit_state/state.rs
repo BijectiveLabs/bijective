@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Consumed budget, as a replay. Rebuilt from the store on every start, never persisted
 //! alongside it. See `docs/concepts/risk_and_limits.md`.
 

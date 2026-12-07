@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 use super::*;
 use crate::evidence::{
     DecisionRule, Direction, Fold, Horizon, Measured, Positions, PreRegistration, assess as size,

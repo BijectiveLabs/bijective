@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The container composition is derived from the shipped manifest, never written beside it.
 
 use bijective_deployment::{Deployment, compose};

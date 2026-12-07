@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The file-backed store: append, seal, recover, read.
 //! Nothing here rewrites a byte already written. `append` is on the order path and does the least that is durable (`docs/concepts/event_sourcing.md`).
 

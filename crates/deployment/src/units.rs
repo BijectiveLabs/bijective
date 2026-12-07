@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Manifest to unit text, deterministically.
 //! No timestamp, no host name, no map iteration: two runs over one manifest give the same bytes.
 

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What a run's proposals cost before they earn anything: spread, fees and gross return at the declared horizon.
 //! Prices recorded proposals against the recorded book. `docs/concepts/evaluation.md` lists what it does not measure.
 

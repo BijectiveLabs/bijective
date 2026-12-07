@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The Model Context Protocol as this server speaks it: JSON-RPC 2.0, one message per line on
 //! standard input and output, and the methods a tool server needs (`initialize`, `ping`,
 //! `tools/list`, `tools/call`). Written over `serde_json` (decision 0020, item 5).

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Connection session as a state machine that touches nothing, so failure paths run in tests.
 //! Differs from the first venue's: unnamed acknowledgement, no numbering, no subscription
 //! across a reconnect.

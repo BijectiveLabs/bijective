@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The records the feed emits: both instants, best-first books and removals stated as removals.
 
 use bijective_venue::contract::market::{

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Acceptance gates for the risk limits limit evaluation core. Time is supplied as data.
 
 use super::*;

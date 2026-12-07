@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Bounded randomness, supplied by the caller.
 //!
 //! Retries that all wait the same time arrive together, so a venue that recovers is knocked over

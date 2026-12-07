@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The open format of the `detections` stream: what a detector, any program's, concluded about
 //! one subject, one JSON object per entry. See `docs/concepts/observability.md`, "Detections".
 //!

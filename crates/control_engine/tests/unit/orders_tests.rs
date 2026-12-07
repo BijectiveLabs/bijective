@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The control stream folded into the order lifecycle.
 
 use bijective_event_store::projection::Projection;

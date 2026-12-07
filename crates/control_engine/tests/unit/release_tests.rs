@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Linked proposals through the order path (decision 0013): held, released on the parent's
 //! fills, once across a restart, and a filled leg's peer withdrawn by the sweep.
 

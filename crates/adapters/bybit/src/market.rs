@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Market-data side of the adapter contract over the streaming path. Design notes: `docs/integrations/bybit.md`.
 
 use std::time::Duration;

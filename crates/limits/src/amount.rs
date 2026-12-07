@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Fixed-point amounts, units, ratios and thresholds. Overflow is refused, never wrapped.
 
 impl core::fmt::Display for Threshold {

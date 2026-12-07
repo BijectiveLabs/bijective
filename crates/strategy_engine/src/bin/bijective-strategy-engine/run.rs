@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What bounded runs and live sessions share: the program clock, the sandbox set-up and session marks.
 
 use std::collections::BTreeMap;

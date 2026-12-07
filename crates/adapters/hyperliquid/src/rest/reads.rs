@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The account's records read as venue evidence: the order history, the platform's own orders
 //! the history no longer lists asked for by cloid, fills and funding since a bound, and
 //! positions. A read the venue refuses fails the pass. A row that cannot be judged is returned

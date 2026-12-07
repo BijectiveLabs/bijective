@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The shipped manifest must validate and generate reproducibly.
 //! `include_str!` binds the test to the file, not to a copy.
 

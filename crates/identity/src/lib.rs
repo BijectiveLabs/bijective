@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Who an operator command came from.
 //!
 //! An operator holds an Ed25519 signing key. The platform holds the public keys in a registry that

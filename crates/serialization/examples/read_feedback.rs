@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Prints what the order feedback mirroring control stream `<control>` holds, one record per line,
 //! for a drill to assert on.
 

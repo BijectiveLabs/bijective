@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Hyperliquid venue adapter.
 //! Venue sources and behaviour: `docs/integrations/hyperliquid.md`.
 

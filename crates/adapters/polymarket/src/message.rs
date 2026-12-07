@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The market stream's frames, read into typed events at the platform's scales.
 //! Sources and what was measured on the live stream: `docs/integrations/polymarket.md`.
 

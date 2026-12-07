@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Every panel answers as a table from the same fold that renders it.
 
 use bijective_control_engine::wire::{ControlEvent, Valued};

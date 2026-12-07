@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The control offer names what the operator's role may take, and nothing without an operator.
 
 use bijective_authority::Role;

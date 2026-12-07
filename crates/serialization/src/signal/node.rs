@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The streams a control engine reads and writes, named once for every program that meets them.
 //!
 //! A paper node keeps a record apart from a live one: its own proposals, control, limit and command

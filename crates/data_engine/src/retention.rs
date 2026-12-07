@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Journal retention: the frames whose records a verified archive holds are removed from the
 //! frame journal, so the journal grows with the unarchived tail instead of with all history.
 //!

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Drive one input sequence through the core, twice, and compare the bytes.
 //! What it proves and does not prove: `docs/concepts/event_sourcing.md`.
 

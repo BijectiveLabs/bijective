@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The signed list queries that gather venue evidence, each paged to its end.
 
 use bijective_venue::contract::{ConnectError, VenueEvidence, VenueSymbol};

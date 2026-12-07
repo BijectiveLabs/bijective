@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! How long to wait before the next attempt: exponential, bounded, and spread.
 
 use super::jitter::Jitter;

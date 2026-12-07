@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Manifest to a container composition, deterministically.
 //!
 //! The same manifest that produces the init-system units produces this file, so the two cannot

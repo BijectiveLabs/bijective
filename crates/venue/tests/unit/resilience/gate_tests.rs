@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 use super::{
     BreakerConfig, CallClass, CallGate, CallResult, GateConfig, Held, Quota, call_result_for_http,
     retry_after_from_header,

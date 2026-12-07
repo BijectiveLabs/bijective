@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The operator's command line: key generation and signed commands.
 //!
 //! `issue` appends one signed command to the `commands` stream. The platform believes it only if

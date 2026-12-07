@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Declare a claim for a run, before the run. Writes one registration to the stream `standing` reads.
 //! Exit codes: 0 declared, 1 refused or not recorded, 2 usage.
 

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Operator commands on the order path: who may be believed, and a signed command used once.
 
 use std::path::PathBuf;

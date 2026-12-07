@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What a program says about itself, and the one question it answers.
 
 use serde::{Deserialize, Serialize};

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Fault injection against the verifier.
 //! Each test is one specific way the file can be wrong. Damage is applied to bytes, as a real crash yields only a subset.
 

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What two runs decided, and where they differ.
 //! The paper-to-live comparison of the promotion stages, over decisions rather than instants.
 

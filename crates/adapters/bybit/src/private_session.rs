@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The private stream's connection as a state machine that touches nothing: connect, authenticate,
 //! subscribe, keep the link alive, and say when the venue reported a change. Design notes:
 //! `docs/integrations/bybit.md`.

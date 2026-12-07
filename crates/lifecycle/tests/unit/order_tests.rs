@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The transition table, checked cell by cell against a table written here independently, and the
 //! invariants of the directive's state machine held over every reachable order.
 

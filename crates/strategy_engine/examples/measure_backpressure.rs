@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Measures what a live session holds for a strategy that stopped reading, and how fast a reading one drains.
 //! The arrival rate is an argument: no venue recording lives on this node to derive it from.
 

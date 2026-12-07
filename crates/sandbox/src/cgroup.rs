@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Per-run limits written to a cgroup created for the run and removed when it ends.
 //! Per run, not shared: a budget the noisiest run spends for the others would let one run exhaust it for the next.
 

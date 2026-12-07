@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! One test per acceptance criterion, and each divergence class constructed deliberately.
 
 use super::*;

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What the console must not do, and how its routes answer.
 
 use std::path::{Path, PathBuf};

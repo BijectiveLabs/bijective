@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The scales an order's figures are recorded at, declared in the record before the order is.
 //!
 //! An intent carries scaled integers. Without the instrument's scales a reader of the record

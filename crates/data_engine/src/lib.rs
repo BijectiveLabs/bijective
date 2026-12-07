@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The Data Engine logic, separated from the process that runs it.
 //! It does not decode a venue. The market layout lives in `crates/serialization`.
 

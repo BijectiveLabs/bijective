@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Fills on the control stream: recorded once, only for this platform's orders, only when the
 //! lifecycle accepts them, and rebuilt into the order and its position on restart.
 

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! One test per rule in and the determinism check section 11 makes a gate obligation.
 
 use crate::clock::SequenceClock;

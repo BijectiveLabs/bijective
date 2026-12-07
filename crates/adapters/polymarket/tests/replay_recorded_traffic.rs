@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Replays recorded live traffic through the parser and the feed.
 //! A mock encodes an assumption about the venue. A recording is what the venue sent.
 //!

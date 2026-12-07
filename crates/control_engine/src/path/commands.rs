@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Operator commands on the order path.
 //!
 //! With an operator registry, a command is carried out only when it is signed by the operator it

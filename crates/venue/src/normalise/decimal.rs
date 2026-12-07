@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Exact decimal parsing. There is no `f64` on any path here, and that is the point.
 
 /// Digits after the point, read from the venue profile and never hardcoded.

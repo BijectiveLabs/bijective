@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Print what the Control Engine recorded. Read-only: takes no lock, safe against a running node.
 
 use bijective_control_engine::wire::decode;

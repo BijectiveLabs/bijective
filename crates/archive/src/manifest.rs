@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The archive's index: one JSON line per event, appended and synced, never rewritten.
 //!
 //! A file is part of the archive only once its line is written, and only until a compaction line

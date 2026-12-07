@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! These types carry no behaviour, so what is worth testing is what they refuse to lose.
 
 use super::*;

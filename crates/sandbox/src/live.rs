@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A run that is still going: stdin stays open and output is read as it arrives.
 //! `docs/concepts/strategies.md` carries why the two halves cannot share a reader.
 

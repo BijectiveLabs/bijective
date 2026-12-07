@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Retention against a real journal and a real archive, written directly so each precondition
 //! can be broken on its own.
 

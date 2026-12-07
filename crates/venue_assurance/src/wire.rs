@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What a check concluded, recorded so a later decision can rest on it (venue assurance).
 
 use std::path::Path;

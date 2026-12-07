@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The recorded run, through the live feed, drives the simulated venue: orders placed into real
 //! book dynamics fill under the declared models, deterministically, and the venue's evidence
 //! reconciles with a platform ledger built from the fills it reported.

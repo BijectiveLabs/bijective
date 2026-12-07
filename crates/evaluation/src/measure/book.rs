@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Book lookups at a market position: mid, spread, crossing and the venue's declared fees.
 
 use super::*;

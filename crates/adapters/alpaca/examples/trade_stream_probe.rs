@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Starts the trade updates link against the venue and prints what it says each half second for
 //! a bounded time. The key id and the secret key are read from standard input, one per line.
 //! Nothing secret is printed.

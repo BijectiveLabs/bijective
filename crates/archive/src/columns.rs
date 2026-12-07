@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Rows to columns and back. The inverse is exact: a row read back equals the row written,
 //! and a column set that cannot be read back into rows is refused with the column named.
 

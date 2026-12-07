@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Gates for the file-backed store.
 //! Crashes are produced as a crash does, by truncating or extending a real file. A mock would agree with our beliefs.
 

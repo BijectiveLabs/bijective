@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! C1 decision-capture core.
 //! Records the market as it looked when a strategy decided, so execution is measured against what was achievable.
 

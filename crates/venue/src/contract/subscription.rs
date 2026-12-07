@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Subscription acknowledgement - the confirmed-subscription rule made structural.
 
 /// The confirmed-subscription rule: a subscription not confirmed attached is not subscribed. Separate variants force callers to handle both.

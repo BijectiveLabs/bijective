@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! How long each venue takes to answer an order, as this node measured it.
 //!
 //! The span is from the intent, written just before the venue call, to the settlement, written

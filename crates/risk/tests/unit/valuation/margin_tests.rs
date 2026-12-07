@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 use std::collections::BTreeMap;
 
 use bijective_limits::{Amount, LimitKind, Ratio, Scope, Threshold};

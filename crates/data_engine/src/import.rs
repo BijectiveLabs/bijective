@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Market history from a client's file, read into the top-of-book records a recording writes
 //! (`docs/decisions/0016-market-history-from-files.md`). Pure over lines, so every refusal is
 //! tested without a store, and the whole file is read before anything is written.

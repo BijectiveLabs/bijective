@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Put proposals on the stream the Control Engine reads, for a drill that has no strategy running.
 //! With `--with-unreadable`, one entry carries an unregistered class: it must be refused and recorded, never skipped.
 //! With `--backtest`, a buy and a sell that cross the seeded book go on the backtest's stream,

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Each of these is a way an install can be wrong that an init system would accept quietly.
 
 use std::path::{Path, PathBuf};

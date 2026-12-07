@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The console's tables as Server-Sent Events: every table first, then each again when it changes.
 //!
 //! Each event stream holds its own fold on its own thread, so the request loop never waits on a

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Recording the portfolio's figures on the control stream, for the readers that show them.
 
 use super::{ControlEvent, OrderPath, PathError};

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The order state machine. Every change is an event applied to an order, producing a new order
 //! and one audit transition, or a refusal that leaves the order as it was.
 //!

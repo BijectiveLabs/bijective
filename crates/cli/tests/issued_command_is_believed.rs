@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A command issued by the command line is believed by the control engine only for its operator.
 
 use std::path::PathBuf;

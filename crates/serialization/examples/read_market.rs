@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Prints each top of book on a market stream with its venue stamp and its receipt, one per line,
 //! and the largest gap between venue stamps per instrument, for a drill or a measurement.
 //! Arguments: store root, venue.

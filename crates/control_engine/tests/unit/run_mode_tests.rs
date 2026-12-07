@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 use super::{Inputs, PlanError, RunMode, RunPlan};
 
 const START_NS: i128 = 1_788_000_000_000_000_000;

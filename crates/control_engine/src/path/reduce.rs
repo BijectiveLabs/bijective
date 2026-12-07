@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Whether a reduce-only order reduces: judged on the venue's ledger, the platform's record of
 //! what it holds there, before any budget is drawn or the venue is called.
 

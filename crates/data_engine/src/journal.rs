@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The frame journal: every input the data engine acts on, written before it acts.
 //!
 //! An entry is a frame exactly as the venue sent it with its arrival time, or one of the events

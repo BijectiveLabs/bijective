@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The console: one operator surface whose panels are grouped behind routes.
 //!
 //! Every figure is a fold over the core's streams and nothing here is authoritative: losing the

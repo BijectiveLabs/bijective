@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Reconciliation against one venue, recorded on the control stream: every state change the
 //! evidence settled, every fill it proved, and the verdict with its findings.
 //!

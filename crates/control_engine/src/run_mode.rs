@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What a run is for and where its inputs come from. Fixed before the clock is first read.
 //!
 //! Two questions with separate answers. The mode is the run's purpose, in the order a strategy is

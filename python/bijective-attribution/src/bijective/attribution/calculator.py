@@ -14,8 +14,6 @@
 #  limitations under the License.
 # -------------------------------------------------------------------------------------------------
 
-# Copyright 2026 Bijective Labs
-
 """C3 - the attribution calculator: execution cost against the decision-time benchmark, by cause.
 Pure and clock-free; declare or refuse, never coerce; no binary floats, so results are reproducible.
 """

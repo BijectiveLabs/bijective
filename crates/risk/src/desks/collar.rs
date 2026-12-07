@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The price collar: a limit price that would cross the mark by more than the desk allows is
 //! refused before the order leaves, so a mis-scaled price cannot sweep the book.
 

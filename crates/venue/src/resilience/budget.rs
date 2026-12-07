@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! How fast to ask: a quota of requests per period with a burst, and the venue's own `Retry-After`.
 //!
 //! The generic cell rate algorithm: each request advances a theoretical arrival time by one

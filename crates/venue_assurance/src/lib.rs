@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Checks that a venue still behaves as its profile says, and never corrects it.
 
 pub use bijective_venue::profile::ObservedBehaviour;

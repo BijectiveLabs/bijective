@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What detectors concluded, from the `detections` stream: each subject's standing conclusion,
 //! and the conclusions as they were written.
 //!

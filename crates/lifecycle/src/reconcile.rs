@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Reconciliation of the ledger against venue evidence, in three phases: orders, then fills, then
 //! positions, so each position is judged on orders and fills already brought up to date.
 //!

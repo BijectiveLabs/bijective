@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Prints what a venue's facts stream holds, one fact per line, for a drill to assert on.
 //! Arguments: store root, venue.
 

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! One order cycle through the adapter the node uses, trade updates attached. `fill` buys at a
 //! marketable limit, follows push and evidence until settled, cancels any remainder, and closes
 //! with a reduce-only market sell. `rest` leaves a resting order and exits. `resume` adopts it in a

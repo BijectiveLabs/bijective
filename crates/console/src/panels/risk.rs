@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Limits in force, the safe states driven, and whether each was honoured.
 
 use std::collections::BTreeMap;

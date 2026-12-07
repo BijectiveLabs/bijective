@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The portfolio's figures as the control engine last recorded them, against their limits.
 
 use bijective_control_engine::wire::{ControlEvent, Valued};

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The order rate on the order path: a submit the venue's window has no room for is refused
 //! before any budget is drawn, and every submit sent is counted against it.
 

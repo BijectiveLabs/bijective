@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The order path: the only route from a decision to a venue.
 //! See `docs/concepts/order_path.md`, the platform architecture and risk limits.
 

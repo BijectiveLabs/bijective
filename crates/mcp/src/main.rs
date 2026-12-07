@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! `bijective-mcp --workspace <dir> [--allow-backtest] [--bound-seconds <n>]`
 //!
 //! Reads MCP messages from standard input, one per line, and writes each reply as one line on

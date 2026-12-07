@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Acceptance gates for the C1 decision-capture core.
 //! Gates (bounded buffer) and (latency budget) from execution quality attribution, plus capture-correctness rules.
 

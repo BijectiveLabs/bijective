@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The Parquet encoding of the two tables. The only module that names the format library, so
 //! the library can be replaced without touching a caller.
 //!

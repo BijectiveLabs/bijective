@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Connection session as a state machine that touches nothing, so failure paths run in tests.
 //! One subscription frame names every outcome. Each outcome's book is asked for again when none
 //! has arrived for twenty seconds, which also repairs a book the feed dropped for disagreeing

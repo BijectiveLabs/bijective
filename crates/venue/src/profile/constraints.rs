@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Identifier and transformation constraints, which bind different things.
 
 use serde::{Deserialize, Serialize};

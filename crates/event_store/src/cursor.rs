@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Reading on from where a reader stopped, so a reader that polls verifies each byte once.
 //!
 //! `read_range` reads and verifies every segment whole on every call, so asking for the newest

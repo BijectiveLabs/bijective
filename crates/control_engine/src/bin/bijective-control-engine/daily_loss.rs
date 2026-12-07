@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Adds the portfolio's loss so far today, and how far today's result has fallen from its high,
 //! to a valuation, when a daily-loss or drawdown limit is declared.
 

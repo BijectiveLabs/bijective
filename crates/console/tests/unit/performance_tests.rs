@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The performance format reads back exactly what it writes, and refuses what it did not write.
 
 use super::*;

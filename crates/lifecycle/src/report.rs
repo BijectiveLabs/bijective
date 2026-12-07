@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What a venue states about orders, fills and positions, normalised by its adapter. Evidence, not
 //! commands: reconciliation reads it against the ledger and never takes it on trust.
 

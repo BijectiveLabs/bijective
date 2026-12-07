@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Time, read through one interface.
 //! The platform architecture. `docs/concepts/event_sourcing.md` says why the wall clock follows the host but never goes back.
 

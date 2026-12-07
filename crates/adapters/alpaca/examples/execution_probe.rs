@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Runs the execution side against the venue: account, evidence, a resting limit order far from
 //! the market, the venue's answer to a reused client identifier and to an unknown one, a cancel,
 //! and the evidence after it. The key id and the secret key are read from standard input, one per

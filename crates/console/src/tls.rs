@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! HTTPS for the console, with a client certificate required of every connection.
 //!
 //! A console reachable beyond loopback answers only browsers holding a certificate the operator's

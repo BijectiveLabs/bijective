@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The surface is only useful if it cannot say yes by accident.
 
 use std::path::PathBuf;

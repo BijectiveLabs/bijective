@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Position adjustments: only a risk officer's, only with a reason, once per command, and what
 //! lets a venue that held a position the platform did not place reconcile and resume.
 

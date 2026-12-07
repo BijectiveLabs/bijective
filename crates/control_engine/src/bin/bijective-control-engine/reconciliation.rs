@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Reconciliation at start: each live venue's evidence read against the orders routed to it, and
 //! the outcome recorded before the first decision pass.
 //!

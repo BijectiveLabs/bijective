@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What a pass withdraws and closes once the proposals are answered: resting orders the trading
 //! state no longer admits, then the positions a flatten command asked closed (decision 0010).
 

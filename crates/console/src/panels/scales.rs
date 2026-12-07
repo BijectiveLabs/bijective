@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The scales the record declares per venue and instrument (`InstrumentScales`), for the panels
 //! that turn an order's scaled integers into the decimals they stand for.
 

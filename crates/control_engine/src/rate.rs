@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A venue's order rate: at most `orders` submits in any window of `per_ns`, judged on the
 //! instants the order path's clock gives, so the same sequence is admitted the same way.
 //!

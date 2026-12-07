@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A platform order request turned into the body `POST /v2/orders` takes, and the venue's answers
 //! to a submit and a cancel read into outcomes (Orders at Alpaca, Place an order, Cancel an order,
 //! read 2026-11-17, `docs/integrations/alpaca.md`).

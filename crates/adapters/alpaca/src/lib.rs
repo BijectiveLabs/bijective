@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Alpaca venue adapter for US equities: the market data stream, and the execution side over
 //! its Trading API.
 //! Venue sources and behaviour: `docs/integrations/alpaca.md`. The asset class:

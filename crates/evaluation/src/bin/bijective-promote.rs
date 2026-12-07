@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! How far a strategy has come towards capital, and what stops it going further.
 //! Usage: bijective-promote <store> <strategy-program> <confidence-in-the-fixed-scale>
 

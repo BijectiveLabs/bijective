@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The recorder: one path from what arrived to what is stored, shared by live ingest and replay.
 //!
 //! Order is the contract. A frame is journaled, and synced, before anything parsed from it is

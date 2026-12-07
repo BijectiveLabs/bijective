@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The portfolio's loss so far today: what was realised, what fees were paid, what is open.
 //! The result of a day is what its fills realised, less the fees they paid, plus how far the
 //! unrealised profit moved since the day opened. A fee paid in an asset the book can be valued in

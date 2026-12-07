@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The execution side against a local HTTP server that answers by route and keeps every request
 //! it saw. The clock is fixed, so the order hash the server must name is computed here the same
 //! way the client computes it. Answers are the documented shapes, not captured venue traffic: no

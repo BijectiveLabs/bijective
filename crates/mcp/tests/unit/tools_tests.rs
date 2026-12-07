@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What an agent is offered, and what it is refused before any program runs.
 
 use std::time::Duration;

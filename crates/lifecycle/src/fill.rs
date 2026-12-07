@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A fill: one execution of part of an order, as the venue reported it.
 
 use bijective_model::Side;

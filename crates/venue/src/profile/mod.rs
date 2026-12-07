@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Venue profiles: the data an adapter reads and the declaration derived from it.
 
 pub mod constraints;

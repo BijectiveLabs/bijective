@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What every venue adapter needs to survive an unreliable venue, written once: how long to wait
 //! before trying again, when to stop trying, and how fast to ask.
 //!

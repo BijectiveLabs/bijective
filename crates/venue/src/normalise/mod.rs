@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Venue decimal strings to platform scaled integers, without a float anywhere.
 
 pub mod decimal;

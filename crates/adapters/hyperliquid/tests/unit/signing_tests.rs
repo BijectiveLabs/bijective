@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Pinned against published vectors (EIP-1052, the EIP-712 worked example). The venue's own page
 //! says a local check is not enough.
 

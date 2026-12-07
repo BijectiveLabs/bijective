@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Exposure at every level below the portfolio, as the control engine last recorded it, against
 //! the limits declared at each scope.
 

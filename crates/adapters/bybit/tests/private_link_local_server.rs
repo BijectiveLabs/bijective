@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The private stream's driver against a local server that answers as the venue documents
 //! (WebSocket connect guide, Order stream): it authenticates, subscribes, reports a change, and
 //! lapses when the server goes away.

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The stock stream's frames read into messages (Real-time stock data, Streaming market data,
 //! read 2026-11-17, `docs/integrations/alpaca.md`). Every frame is a JSON list of objects, each
 //! typed by `T`. Prices are JSON numbers: each is read from its shortest decimal text, which is

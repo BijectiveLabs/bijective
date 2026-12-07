@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The pre-trade check: same-instant judgement over held state, linear in declared limits.
 
 use super::*;

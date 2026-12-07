@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! EIP-712 signing for this venue's order scheme.
 //! Recovering the signer locally does not prove the scheme right. Only a venue accepting it does.
 

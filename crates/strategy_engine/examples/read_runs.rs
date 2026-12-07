@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Prints the run ledger, for an operator asking what this node has run.
 //! Read-only and lock-free, so it is safe against a running node.
 

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The operator's path to the keystore, not one of the process model's six long-lived programs.
 //! No secret comes from an argument (visible in `ps`, kept in history). Stdin only. Runbook 07.
 //! A keystore is sealed under a passphrase, or with `--init-credential <file>` under the 32-byte

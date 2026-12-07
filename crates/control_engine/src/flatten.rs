@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A flatten command carried out: every position the record holds, closed by one reduce-only
 //! market order on its venue (decision 0010).
 //!

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Matching, then classification. Every divergence lands in exactly one named class.
 
 use crate::record::{FallbackKey, Fidelity, PlatformPosition, VenuePosition};

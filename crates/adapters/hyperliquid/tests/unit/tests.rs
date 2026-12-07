@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Venue facts this adapter must not smooth over. See `docs/integrations/hyperliquid.md`.
 
 use bijective_venue::contract::{MarketFeed, Sequence};

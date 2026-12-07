@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The pre-trade check's latency bound as a gate: asserts the shape of the curve, not nanoseconds.
 //! In `tests/` because the PreTradeCheck bound gate refuses `Instant::now` in `src/`.
 

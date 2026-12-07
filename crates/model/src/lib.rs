@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The platform's own objects: what it intends, what it records as held, and as of when.
 //! No dependencies, by design: a type every program links must not drag anything in.
 

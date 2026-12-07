@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The release artefact is verified before it is unpacked.
 //! A checksum checked after unpacking has already written the contents.
 

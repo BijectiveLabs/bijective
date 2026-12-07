@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! How far the engine has acted through the proposal stream.
 //! Rebuilt at start so a restart resumes instead of placing every order twice.
 

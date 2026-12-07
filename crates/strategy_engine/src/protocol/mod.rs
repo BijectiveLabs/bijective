@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Wire contract between supervisor and strategy: one JSON object per line on stdin and stdout.
 //! The strategy lifetime model,. The numbers travel as text. See `docs/concepts/strategies.md`.
 

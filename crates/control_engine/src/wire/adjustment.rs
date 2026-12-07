@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The layout of `PositionAdjusted`: who accepted which position change, on which venue, and why.
 
 use bijective_model::{Owner, Side, VenueSymbol};

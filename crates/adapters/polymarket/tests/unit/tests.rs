@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The parser, the feed and the session on the venue's documented and measured shapes.
 
 use bijective_venue::contract::{FeedError, MarketFeed};

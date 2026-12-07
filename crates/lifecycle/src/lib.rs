@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Order lifecycle, fills and positions: the execution domain as pure state machines.
 //!
 //! An order moves only by an applied event. A position moves only by a fill or an audited

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Records raw venue frames to a file for conformance fixtures.
 //! Usage: record_frames <out.jsonl> <seconds> <asset id>...
 //! Each frame is also run through the feed, and the run ends with what the feed made of them.

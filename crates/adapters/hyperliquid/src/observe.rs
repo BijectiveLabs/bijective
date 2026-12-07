@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Reads the venue's published perpetual metadata into an observation for venue assurance.
 //! Design notes and sources: `docs/integrations/hyperliquid.md` (Tick and lot, Perpetuals
 //! metadata, read 2026-11-15).

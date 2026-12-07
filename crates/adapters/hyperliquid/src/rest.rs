@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Signed REST client. Asset index and nonce state live here because both are venue facts
 //! and the adapter contract terminates those at the adapter.
 

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The sandbox's gates: a run that tries and is refused, not a run that does not try.
 
 use std::net::{TcpListener, TcpStream};

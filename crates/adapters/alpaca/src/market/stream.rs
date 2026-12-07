@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The socket and the run loop. Every decision belongs to `session`. Thinnest part of the
 //! adapter, because it cannot be tested without a peer.
 

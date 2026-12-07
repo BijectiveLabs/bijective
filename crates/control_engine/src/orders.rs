@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The order lifecycle as the control stream records it, rebuilt at start.
 //!
 //! The order path writes an intent before the venue call and the venue's answer after it. This

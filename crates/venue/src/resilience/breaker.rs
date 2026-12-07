@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! When to stop calling a venue that keeps failing, and when to try it again.
 //!
 //! Closed: calls go through and consecutive failures are counted. Open: calls are refused without

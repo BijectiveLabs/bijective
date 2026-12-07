@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The live source: a venue stream through the registry, every event applied through the
 //! recorder in the order the adapter sent it.
 

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The run ledger, made durable.
 //! A run with no entry did not happen. Held in memory that rule would not survive a supervisor restart.
 

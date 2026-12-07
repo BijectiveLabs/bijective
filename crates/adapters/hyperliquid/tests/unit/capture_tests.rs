@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Trades and the asset context, read from frames the venue sent on 2026-11-06 (public
 //! `trades` and `activeAssetCtx` subscriptions for BTC, trimmed to the fields below).
 

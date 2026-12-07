@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A program runs, is bounded in time, and what it printed comes back, cut when it is too long.
 
 use std::path::Path;

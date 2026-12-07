@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Emits a venue profile for the drills. Names no venue, both arrive as arguments.
 //! Generated and unverified on purpose: a verified profile comes from venue assurance's verifier.
 

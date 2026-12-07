@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The account's order and fill stream (`orderUpdates`, `userFills`) as a state machine that
 //! touches nothing. Sources: WebSocket and Subscriptions pages, read 2026-11-16, in
 //! `docs/integrations/hyperliquid.md`.

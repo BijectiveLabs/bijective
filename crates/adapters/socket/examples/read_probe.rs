@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! `read_probe <url> <subscribe frame> <seconds>`: connects, sends the frame, and prints every
 //! ten seconds how many messages and bytes arrived, how far behind the venue the newest message
 //! carrying a `"ts"` field (milliseconds) was read, and whether the venue compresses, so a link can

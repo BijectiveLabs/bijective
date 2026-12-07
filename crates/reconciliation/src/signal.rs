@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Open-divergence signal for the console.
 
 use crate::classify::{Divergence, DivergenceClass};

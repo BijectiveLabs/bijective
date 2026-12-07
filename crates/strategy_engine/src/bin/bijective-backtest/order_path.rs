@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The order path after a research run (`docs/decisions/0015-backtest-through-the-order-path.md`):
 //! the run's proposals are copied into a record of their own, and the control engine judges,
 //! places and fills them on simulated venues over the same recording.

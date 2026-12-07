@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The market facts a strategy may read besides the top of book: trades, liquidations, funding,
 //! open interest, mark and index prices, long/short ratios and resolutions, one stream per venue.
 //!

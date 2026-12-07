@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The account's trade updates stream as a state machine that touches nothing (WebSocket
 //! streaming, read 2026-11-17, `docs/integrations/alpaca.md`).
 //!

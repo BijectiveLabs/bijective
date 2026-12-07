@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Declare what a venue charges. Refused unless the standing check confirms the venue.
 //! Figures are in basis points in the platform's fixed scale: 5.5 basis points is 55000.
 

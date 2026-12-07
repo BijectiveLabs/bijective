@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The client order identifier this node sends a venue, assigned before the network call.
 //!
 //! A strategy names a proposal with its own identifier, which is told back to it. A venue refuses

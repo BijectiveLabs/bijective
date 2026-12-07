@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The operator's command line: keys, and signed commands appended to the stream.
 
 use std::path::PathBuf;

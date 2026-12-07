@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The ledger moves an order and its position together, or neither.
 
 use bijective_model::{Side, VenueSymbol};

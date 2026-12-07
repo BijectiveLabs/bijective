@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Writing and reading the document, without a reader ever seeing half of one.
 
 use std::io::Write;

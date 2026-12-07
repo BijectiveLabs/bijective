@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A projection that cannot be read before it has been rebuilt.
 //! `docs/concepts/event_sourcing.md` carries why the guard is the type rather than the caller.
 

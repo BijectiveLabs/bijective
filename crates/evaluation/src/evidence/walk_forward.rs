@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Walk-forward structure a promotion requires.
 //! Windows are store positions, so every rule is an integer comparison.
 

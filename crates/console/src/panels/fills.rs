@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Fills of the platform's orders as the venues reported them, and the account charges that name
 //! no order (funding, and fees a venue books apart from its fills).
 //!

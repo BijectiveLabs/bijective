@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The rules a venue sets for each instrument it lists, recorded where the engines that may not
 //! read a venue profile can read them.
 //!

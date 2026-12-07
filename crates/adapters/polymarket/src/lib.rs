@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Polymarket venue adapter: the market stream of its central limit order book, and the signed
 //! execution side over its REST interface.
 //! Venue sources and behaviour: `docs/integrations/polymarket.md`. The instrument kind:

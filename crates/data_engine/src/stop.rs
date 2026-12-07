@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The stop request: one listener per program, installed before the first readiness report and
 //! latched once a signal arrives.
 //!

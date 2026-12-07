@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Venue evidence from the account's own records: orders, fills, funding and positions, judged
 //! row by row. A row that cannot be judged is refused with the field that failed and marks the
 //! evidence incomplete. It is never dropped. The venue knows an order by a 128-bit `cloid` this

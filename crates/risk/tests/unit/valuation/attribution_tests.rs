@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What desk and strategy figures must never do: understate, or be produced from a part of the book.
 
 use std::collections::BTreeMap;

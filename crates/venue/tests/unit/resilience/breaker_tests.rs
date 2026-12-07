@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 use super::{BreakerConfig, CircuitBreaker, CircuitState, Permit};
 
 const OPEN_FOR: i128 = 10_000;

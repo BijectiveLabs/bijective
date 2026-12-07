@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A console table, read the way any program reads one: the console serves a single request on
 //! loopback (`--serve-one`) and this asks it for the route. The tables keep the console's open
 //! format (`docs/concepts/observability.md`), and no console code is linked here.

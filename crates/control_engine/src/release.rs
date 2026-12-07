@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Releasing held proposals (decision 0013): each pass, every held proposal its parent's fills
 //! made due goes through the same admission, collar and risk gates as a new proposal.
 //!

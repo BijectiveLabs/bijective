@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The research archive: normalised market records as Parquet with zstd, written per venue.
 //!
 //! Layout under `<root>/<venue>/`: `book/date=YYYY-MM-DD/` (one row per book level), `facts/`

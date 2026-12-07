@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What a venue charges to cross its spread.
 //! A declaration, not a call: carries its source and read time. venue assurance. In the core per the platform architecture.
 

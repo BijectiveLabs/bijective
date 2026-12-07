@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Gates for venue assurance's acceptance criteria 1 to 5. Criteria 6 to 8 belong to V5 and V6.
 
 use std::collections::BTreeMap;

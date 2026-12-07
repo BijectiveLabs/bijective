@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The reads reconciliation and exposure rest on: the venue's order and trade lists, single orders
 //! this client placed, and the data service's positions, each paged to its end.
 

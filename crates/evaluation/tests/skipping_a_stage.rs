@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A promotion that skips a stage does not compile. The expression is handed to
 //! the compiler as text. The positive case runs too, so "does not compile" is not true of everything.
 

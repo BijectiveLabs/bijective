@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Request signing: HMAC_SHA256(secret, timestamp_ms || api_key || recv_window || payload), hex.
 
 use hmac::{Hmac, KeyInit, Mac};

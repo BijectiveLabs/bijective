@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What a person asks the platform to do, at version 1.
 //! The console: a command is an event before it acts, carries who asked, and its outcome is read back.
 

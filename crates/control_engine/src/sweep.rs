@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Withdrawing resting orders when the node is not active. The policy is in
 //! `docs/concepts/order_path.md`.
 //!

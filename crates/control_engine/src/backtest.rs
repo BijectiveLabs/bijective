@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Where a backtest's passes fall in a recording (`docs/decisions/0015-backtest-through-the-order-path.md`).
 //!
 //! A pass runs at a position where a proposal was decided, once a heartbeat of recorded time has

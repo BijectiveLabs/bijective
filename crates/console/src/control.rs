@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What the Control page offers, as a document an application of this origin reads to offer the
 //! same commands through the same `/control` form.
 //!

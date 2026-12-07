@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The control page: forms that ask the console to sign a command as its operator.
 //!
 //! Every form posts to `/control` with the console's token. Which actions appear is the

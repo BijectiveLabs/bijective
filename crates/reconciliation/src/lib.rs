@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Reconciliation: what we hold against what the venue says, as of a stated position.
 //!
 //! No dependencies by design: a component that could reach a venue or a store could also write one.

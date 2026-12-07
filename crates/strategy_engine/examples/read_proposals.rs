@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Prints what a strategy proposed, for an operator reading a node after the fact.
 //! Proposals cross into the Control Engine, whose own reader would report each as an unknown class.
 

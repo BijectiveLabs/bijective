@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 use super::*;
 use bijective_serialization::signal::fees::{Fees, standing as fees_standing};
 

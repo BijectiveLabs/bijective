@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Turns venue frames into normalised observations. The adapter contract ends here.
 //! Opens nothing, so a socket and a recording share the same code.
 

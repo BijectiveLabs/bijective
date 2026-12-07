@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Positions from fills: exact first-in first-out accounting, reversal, and refusal.
 
 use bijective_model::{Side, VenueSymbol};

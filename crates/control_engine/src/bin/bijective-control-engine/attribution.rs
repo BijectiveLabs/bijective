@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Adds each desk's and each strategy's exposure to a valuation, when a limit at either level is
 //! declared.
 

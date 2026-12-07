@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The day's baseline as the control stream records it.
 
 use bijective_event_store::projection::Projection;

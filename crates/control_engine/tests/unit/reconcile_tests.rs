@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Reconciliation on the order path: what evidence settles is recorded, survives a restart, and
 //! decides whether an operator may resume.
 

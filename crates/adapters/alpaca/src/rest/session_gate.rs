@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The session gate (decision 0004, rule 6): a new entry is sent only while the venue's clock
 //! states the core session. Read from `GET /v3/clock?markets=NYSE` (Market clock, read
 //! 2026-11-17), whose `phase` is `closed`, `pre`, `core`, `lunch` or `post`, held until its

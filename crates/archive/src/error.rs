@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Every way the archive refuses, named so an operator can act without reading source.
 
 use std::path::PathBuf;

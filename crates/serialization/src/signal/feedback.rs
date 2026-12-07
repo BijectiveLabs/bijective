@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What became of a proposal, told back to the strategy that made it.
 //!
 //! The control engine writes one record for each control event about a proposal's order: refused

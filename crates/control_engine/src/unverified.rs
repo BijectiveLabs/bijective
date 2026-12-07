@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Safe states driven whose exposure postcondition is still unanswered.
 //! Rebuilt from the control stream at start so a restart cannot forget it had halted.
 

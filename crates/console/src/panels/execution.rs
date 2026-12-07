@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What each order's fills cost against the mid of the book its strategy decided on (`Captured`),
 //! from the record alone (`docs/concepts/execution_quality.md`). Positive is a cost: crossing is
 //! mid to touch, what immediacy costs, and residual is touch to fill. Fees are left to the fills

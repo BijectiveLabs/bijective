@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What a flatten closes, and how long the command stays to be acted on.
 
 use bijective_authority::{Action, Role};

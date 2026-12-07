@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The on-disk format, and the reader that judges it.
 //! Pure functions over bytes. Nothing here opens a file. The verdicts are explained in `docs/concepts/event_sourcing.md`.
 

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The control stream's events about proposals, mirrored for the strategies that made them.
 //!
 //! Precondition: every event this engine records passes through `Mirror::observe` with its control

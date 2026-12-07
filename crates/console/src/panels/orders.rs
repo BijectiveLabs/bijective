@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Orders as the control stream records them, the decisions refused, and the benchmarks captured.
 
 use std::collections::BTreeMap;

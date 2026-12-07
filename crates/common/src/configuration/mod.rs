@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Refusing a configured value, with the reason.
 //! Configuration assurance: a rule returns a reason, never a boolean or `Option`, so a refusal says what is wrong and why.
 

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The strategy engine supervisor. Holds no credential and opens no venue connection. Ready only
 //! when the host can bound a run. There is no degraded mode.
 

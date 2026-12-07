@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! `--new`: a strategy that already runs, a sample market when none is recorded, and a project
 //! file, so the next command needs no arguments.
 

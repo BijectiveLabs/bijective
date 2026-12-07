@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Wire discriminants and the field encoders shared by every control event. Values are fixed: a renumbered code reinterprets stored history.
 
 use super::*;

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Leverage and margin use for the whole book, from what each venue states backs its account.
 //!
 //! Leverage is the book's gross exposure over the venues' equity. Margin use is the venues'

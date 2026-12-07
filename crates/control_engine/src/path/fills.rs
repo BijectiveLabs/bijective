@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Recording fills on the control stream: once per execution identity, only for orders this
 //! platform placed, and only when the order lifecycle accepts them.
 

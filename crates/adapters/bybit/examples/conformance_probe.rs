@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Runs the venue conformance suite and the profile verifier against the real adapter.
 //! Usage: conformance_probe <stream-endpoint> <instrument> [request-endpoint]
 

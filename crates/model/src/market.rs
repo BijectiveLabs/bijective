@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Normalised market facts: what a venue published about an instrument, and when.
 //!
 //! Every record carries two instants. The exchange time is the venue's own stamp, used to order

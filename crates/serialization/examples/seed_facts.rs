@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Put mark-price facts on a venue's facts stream, for a drill that has no venue attached.
 //! Arguments: store root, instrument, count, venue. Each fact arrives at the instant
 //! `seed_market` gives the top of the same index, as a frame's fact and top would.

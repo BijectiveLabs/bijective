@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The backtest loop (`docs/decisions/0015-backtest-through-the-order-path.md`): the recording
 //! moves the clock and places the passes, the simulated venues fill, and the result is printed
 //! when the window ends.

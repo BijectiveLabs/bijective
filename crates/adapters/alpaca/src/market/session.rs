@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The stock stream's link as a state machine that touches nothing: connect, authenticate within
 //! the venue's ten seconds, subscribe, and keep the link alive with WebSocket pings, since the
 //! venue states no heartbeat and a quiet market sends nothing for hours.

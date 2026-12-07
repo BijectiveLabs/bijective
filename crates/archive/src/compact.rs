@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Compaction: one partition's sealed segments merged into one file, proven equal before the
 //! segments are removed.
 //!

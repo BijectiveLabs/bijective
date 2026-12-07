@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What a launcher beside the supervisor needs: the cgroup subtree a run is bounded under, its
 //! sibling programs, and the Python library a strategy imports. A subtree is never guessed: a run
 //! that is not bounded is not the run an operator gets.

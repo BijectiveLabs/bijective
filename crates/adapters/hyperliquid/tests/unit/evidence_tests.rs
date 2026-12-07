@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Rows shaped as the venue's live answers (read 2026-11-23), judged into evidence.
 
 use bijective_lifecycle::{Liquidity, ReportedStatus};

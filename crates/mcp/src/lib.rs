@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! An MCP server over stdio for research agents (decision 0020).
 //!
 //! Every tool is a platform program run as a child process inside one workspace directory, so the

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Turns venue frames into normalised book tops.
 //! Opens nothing. Frames come from a socket or a recording.
 

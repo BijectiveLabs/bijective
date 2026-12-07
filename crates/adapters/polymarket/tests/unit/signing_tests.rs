@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The order and request signatures against vectors computed independently with `eth-account`
 //! 0.14 (EIP-712) and Python's `hmac` (request signature) on 2026-11-15, for the documented
 //! typed data. The key is the public development key `0xac09...ff80`. It signs nothing real.

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 use super::*;
 use bijective_venue::profile::{
     Instrument, InstrumentId, InstrumentKind, InstrumentStatus, PrecisionRules, PriceValidity,

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What a conversion into the reporting currency must refuse, and what it must never understate.
 
 use bijective_limits::{ExposureSnapshot, LimitKind, Scope, Threshold};

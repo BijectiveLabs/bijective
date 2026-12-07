@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Supervises one agent run: may it happen at all, and is what it produced usable (research integrity to A5).
 
 use std::time::Duration;

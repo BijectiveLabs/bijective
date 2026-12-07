@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The simulated venue: a deterministic matching engine behind the venue execution contract.
 //!
 //! It matches against the recorded book under declared fill and latency models, keeps its own

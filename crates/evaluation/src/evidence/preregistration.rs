@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What was claimed, declared before the answer existed.
 //! Research integrity. A registration names the run digest, so it binds before the answer exists.
 

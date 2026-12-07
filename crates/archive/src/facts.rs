@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The facts table: every market record that is not a book, one row each.
 //!
 //! One table rather than one per kind: the kinds share their identity columns, a reader filters by

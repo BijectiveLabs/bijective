@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Integer statistics in basis points. Every rounding goes against the strategy.
 
 /// Mean rounded down: for a signed figure that is the less favourable one.

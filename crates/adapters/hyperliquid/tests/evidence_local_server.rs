@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The evidence read against a local server answering in the venue's live shapes: what is asked,
 //! in what order, and what the answers become.
 

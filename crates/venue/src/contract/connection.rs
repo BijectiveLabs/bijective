@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Connection state, and the gap a reconnect must never hide.
 
 /// Reported accurately including degraded states. Two states would let an attached-but-useless link read healthy.

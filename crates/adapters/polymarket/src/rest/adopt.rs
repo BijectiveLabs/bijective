@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Orders a previous process placed, taken back from the record at start. The venue knows an
 //! order only by the hash of its signed content. The record fixes every signed field but the
 //! exchange, which the outcome's book chose, so each order is held under the hash it signs to on

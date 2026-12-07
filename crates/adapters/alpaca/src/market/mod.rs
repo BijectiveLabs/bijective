@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The stock market data stream: quotes and trades for the subscribed symbols, behind a key id
 //! and secret key (Streaming market data). Sources: `docs/integrations/alpaca.md`.
 

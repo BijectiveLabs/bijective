@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! One command for a paper run on a live public market: records the market, runs the strategy
 //! in a paper session, and judges, places and fills its proposals on simulated venues.
 //! Usage: bijective-paper <strategy> <setup-dir> <stream-endpoint> [--store <dir>] [--minutes <n>]

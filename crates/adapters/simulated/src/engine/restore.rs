@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A simulated venue rebuilt from the record of the run it stands for, so a paper node that
 //! restarts finds the venue as it left it: the same orders under the same identifiers, the same
 //! fills, positions and cash, and its working orders resting again.

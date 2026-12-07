@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Carrying out a position adjustment: checked against the venue's ledger first, then recorded,
 //! so the stream never holds an adjustment its own replay would refuse.
 

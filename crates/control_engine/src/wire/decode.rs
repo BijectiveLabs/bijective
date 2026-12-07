@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Bytes to control event. An unknown discriminant refuses rather than skips.
 
 use super::*;

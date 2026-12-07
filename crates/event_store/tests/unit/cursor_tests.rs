@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Reading on from a cursor: only what was appended, verified, and never a quiet hole.
 
 use std::fs::{self, OpenOptions};

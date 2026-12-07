@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Signed REST path. Design notes: `docs/integrations/bybit.md`.
 
 use std::sync::{Arc, Mutex, PoisonError};

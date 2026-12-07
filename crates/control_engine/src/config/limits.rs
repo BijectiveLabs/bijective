@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Declared limits: scope, kind and maximum, in the unit the kind is judged in.
 
 use std::collections::BTreeMap;

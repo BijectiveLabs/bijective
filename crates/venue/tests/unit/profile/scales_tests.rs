@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Scales per instrument: each symbol keeps its own pair, and a single pair is given only when
 //! every instrument shares it.
 

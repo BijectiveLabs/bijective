@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The encrypted keystore: format, sealing, and the atomic rewrite rotation depends on.
 
 use std::collections::BTreeMap;

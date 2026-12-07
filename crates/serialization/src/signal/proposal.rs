@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The proposal's class layout.
 //! Wire discriminants are pinned constants, never derived from declaration order.
 

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Adds the portfolio's leverage and margin use to a valuation, when a leverage or margin-use limit
 //! is declared, from the margin each venue read this pass states for its account, and makes the
 //! book's equity from the same statements.

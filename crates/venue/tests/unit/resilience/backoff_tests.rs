@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 use crate::resilience::{Backoff, Fixed, SplitMix64};
 
 const BASE: i128 = 250_000_000;

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Which venue base names denote one platform asset (`docs/decisions/0006-asset-names.md`).
 
 use std::collections::BTreeMap;

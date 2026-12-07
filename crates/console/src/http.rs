@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The little HTTP the console speaks: one request per connection, read with bounds, answered
 //! and closed. Anything outside those bounds is refused before it is interpreted.
 

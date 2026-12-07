@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What happened to a run, recorded before its output is usable.
 //! A run with no entry did not happen, and its output is refused.
 

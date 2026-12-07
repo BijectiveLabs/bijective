@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The reads reconciliation and exposure rest on: the open orders, every order this client placed
 //! that the open list no longer holds, the account's fill activities and its positions.
 

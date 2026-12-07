@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The order path's four class layouts, at version 1.
 //! Wire discriminants are pinned constants, never derived from declaration order (as risk limits).
 

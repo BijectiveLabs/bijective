@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Draft a venue profile from the venue's own published instrument rules. Needs no credential.
 //! Usage: bijective-profile <venue> <instrument,...> <url|answer-file> [--settles-in <asset>]
 //!        [--out <dir>]

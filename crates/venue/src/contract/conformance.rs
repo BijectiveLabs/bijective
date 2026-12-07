@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The suite the adapter contract requires: written once against the contract, run against every adapter.
 
 use crate::normalise::VenueOutcome;

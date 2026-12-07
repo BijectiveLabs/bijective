@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The recorder's order and its replay, against a scripted feed so no venue format appears here.
 //!
 //! A frame `book:<price>` yields one snapshot record and a top. `bad` is refused by the feed.

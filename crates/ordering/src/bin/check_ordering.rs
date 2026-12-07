@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What the record says about the order things happened in, for an operator reading a node.
 //! Usage: bijective-check-ordering <store> [control-stream] [proposal-stream]
 

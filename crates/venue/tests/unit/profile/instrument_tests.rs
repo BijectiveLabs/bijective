@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 use super::*;
 
 fn perp(symbol: &str, id: &str, tick: i128, status: InstrumentStatus) -> Instrument {

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The valuation block: the reporting currency, its rate markets, and the streams read only for
 //! rates (`docs/decisions/0005-reporting-currency.md`).
 

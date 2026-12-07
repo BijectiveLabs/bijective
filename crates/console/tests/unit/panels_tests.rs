@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Each panel folds only what it is for, and from the whole history, not the latest row.
 
 use bijective_control_engine::wire::{ControlEvent, Participation};

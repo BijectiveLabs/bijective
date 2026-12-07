@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Backtest, then paper, then live, with no way to write the sequence out of order.
 //! Skipping is unsayable rather than refused: a stage takes the prior stage's output, and no
 //! constructor takes nothing.

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The private stream's socket, run on a thread of its own so the node's pass cadence never starves
 //! its heartbeat. It raises a flag when the venue reports a change and keeps the fills it pushed,
 //! which the next evidence read adds where the venue's history does not list them yet. Order

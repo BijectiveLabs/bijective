@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Wide integers as JSON strings: a JSON number is a double in most parsers and would be silently
 //! rounded by an operator's tooling.
 

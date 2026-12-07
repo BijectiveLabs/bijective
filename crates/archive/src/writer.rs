@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The archive writer: buffers rows for one segment, seals it to complete files, and indexes them.
 //!
 //! A segment covers one window of received time, bounded by a row count, so where it ends is a

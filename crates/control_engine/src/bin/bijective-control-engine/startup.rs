@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What a node sets up before its first pass: the catalogue, the rates, the limits in force and
 //! the venues that did not open.
 

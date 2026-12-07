@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Prices each admitted proposal against the recorded book where its author decided, and at the claim's horizon.
 
 use super::*;

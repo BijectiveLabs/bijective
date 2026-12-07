@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Market records flattened to table rows. Pure, so the flattening is tested without a file.
 //!
 //! A book record becomes one row per level or change. A record with none becomes one row with

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The facts table: trades, liquidations, funding, open interest, mark and index prices.
 
 use std::path::{Path, PathBuf};

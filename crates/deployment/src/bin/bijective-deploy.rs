@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The deployment kit's operator commands.
 //! `verify-units` regenerates and diffs, so a hand-edited unit is detectable.
 

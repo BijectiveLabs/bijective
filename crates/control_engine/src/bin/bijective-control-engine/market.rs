@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Marks and the decision-capture book, read incrementally from the market streams, and the
 //! positions each venue reports.
 

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The execution assumptions a simulated run makes, declared as data so every result states them.
 
 /// When a resting limit order fills against the recorded book.

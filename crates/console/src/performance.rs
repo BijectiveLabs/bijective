@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The open format of the `performance` stream: what one strategy's orders on one instrument
 //! came to, as a program that read the record concluded, one JSON object per entry. See
 //! `docs/concepts/observability.md`, "Strategy performance".

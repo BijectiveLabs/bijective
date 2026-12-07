@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Parsing what the venue sends, refusing what it cannot read.
 
 use bijective_model::VenueSymbol;

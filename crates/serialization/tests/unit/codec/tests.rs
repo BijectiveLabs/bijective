@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Gates for the envelope and the primitives.
 //! Covers what every class inherits: envelope refusals, bounds, and the trailing-byte rule.
 

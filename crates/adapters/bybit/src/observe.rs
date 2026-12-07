@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Reads the venue's published instrument rules into an observation for venue assurance.
 //! Design notes: `docs/integrations/bybit.md`.
 

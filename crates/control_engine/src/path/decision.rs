@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What the order path is given and what it can answer: the decision, its spend, the placement outcome and the path's errors.
 
 use super::*;

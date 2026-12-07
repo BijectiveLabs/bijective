@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The console. Loopback by default, reached through the operator's own SSH tunnel. Any other
 //! address only over HTTPS with a client certificate required of every connection.
 

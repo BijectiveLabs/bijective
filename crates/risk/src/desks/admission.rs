@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Turns a desk proposal into an admitted order or a named refusal.
 
 use std::collections::{BTreeMap, BTreeSet};

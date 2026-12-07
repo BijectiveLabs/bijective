@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Stream messages turned into market records and tops. Messages come from a socket or a
 //! recording. A quote states the whole top of book, so each one is a snapshot of one level a
 //! side and nothing is carried between quotes: there is no book to go wrong. The venue numbers

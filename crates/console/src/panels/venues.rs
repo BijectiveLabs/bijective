@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Which venues the node routes to, and what each reconciliation pass concluded.
 
 use std::collections::BTreeMap;

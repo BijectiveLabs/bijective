@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Desk register: which desks exist and what each is allocated. Design: desk admission.
 //! Without it `Scope::Desk(String)` accepts any string, so a typo creates a desk with no capital.
 

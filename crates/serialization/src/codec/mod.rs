@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Event payload encoding - envelope, class ids, and the primitives a layout is written with.
 //! Design and rationale: `docs/concepts/event_sourcing.md`.
 

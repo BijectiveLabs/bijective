@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The funding model, and why an absent interval cannot be encoded without choosing one.
 
 use serde::{Deserialize, Serialize};

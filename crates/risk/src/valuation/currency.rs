@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Brings every amount into the book's one currency, at a rate read from a declared market, or
 //! refuses it (`docs/decisions/0005-reporting-currency.md`).
 

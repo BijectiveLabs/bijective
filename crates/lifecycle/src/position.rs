@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A netted position per instrument, changed only by a fill or an audited adjustment.
 //!
 //! Open quantity is held as lots in the order they opened, each at its own price. A reduction

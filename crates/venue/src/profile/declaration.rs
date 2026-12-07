@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The profile, and the capability declaration that is derived from it.
 
 use std::collections::BTreeMap;

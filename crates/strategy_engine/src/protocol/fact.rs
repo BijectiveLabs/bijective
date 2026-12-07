@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The `fact` event: a trade, liquidation, funding rate, open interest, mark or index price,
 //! long/short ratio or resolution, as a strategy reads it.
 //!

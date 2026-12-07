@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A strategy that answers every event, for measuring what an exchange costs.
 //! Compiled, not a shell loop: a shell reads one byte at a time and would measure itself.
 

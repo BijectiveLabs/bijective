@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The strip as an exposition: one series per label, at its highest level, and a closing marker.
 
 use super::*;

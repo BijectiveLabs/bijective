@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 use super::{Feed, merged_order, sent, stretches};
 use bijective_model::market::{ExchangeTime, MarketFact};
 use bijective_serialization::signal::facts::FactUpdate;

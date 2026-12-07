@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Orders built from platform requests, and the venue's documented answers read into outcomes.
 
 use bijective_model::{OrderRequest, Side, VenueSymbol};

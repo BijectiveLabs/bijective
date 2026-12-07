@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Connection session as a state machine that touches nothing, so every failure path can be driven.
 //! Design notes: `docs/integrations/bybit.md`.
 

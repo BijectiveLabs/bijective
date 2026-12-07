@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! One path from the platform's own record to a promotion decision. the promotion stages section 3.1.
 //! Nothing here acts. The decision is a value.
 

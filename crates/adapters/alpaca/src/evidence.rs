@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Venue evidence read from the venue's own records: its orders, its fill activities and its
 //! positions. Pure over the answers, so documented bodies are checked offline.
 //!

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Opening the execution side of every configured venue through the secrets broker.
 
 use std::time::Duration;

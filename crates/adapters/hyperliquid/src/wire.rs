@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Venue actions as one tree rendered twice: msgpack (signed) and JSON (sent). A disagreement
 //! between the two reads as a missing account. Msgpack order is load-bearing.
 

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The three limit-state class layouts. Discriminants are pinned constants, never
 //! declaration order: a reordered enum would read a desk limit back as a venue limit.
 

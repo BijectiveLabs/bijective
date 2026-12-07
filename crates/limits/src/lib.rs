@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Risk limit evaluation core: decides whether declared limits are breached.
 //! Pure computation (no clock, no I/O) so a decision can be reproduced when asked why it fired.
 

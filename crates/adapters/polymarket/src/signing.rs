@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The venue's order signature (EIP-712) and request signature (HMAC), from `docs/integrations/polymarket.md`
 //! (Place orders, API authentication, read 2026-11-15). A signature that recovers locally proves
 //! the encoding is self-consistent, not that the venue accepts it: only an accepted order does.

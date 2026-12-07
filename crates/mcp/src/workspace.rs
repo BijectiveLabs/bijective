@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The one directory an agent works in. Every path a tool receives is resolved here.
 
 use std::path::{Component, Path, PathBuf};

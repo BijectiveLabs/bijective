@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! `bijective-archive`: verify an archive against its manifest, or compact one partition.
 //!
 //! Usage:

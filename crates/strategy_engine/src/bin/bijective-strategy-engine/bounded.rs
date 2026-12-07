@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A bounded run: a recorded window sent to the strategy, its output recorded and admitted.
 
 use std::collections::BTreeMap;

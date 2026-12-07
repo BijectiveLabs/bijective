@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Gates for the book, the session, signing, execution and observation.
 
 use bijective_venue::contract::Continuity;

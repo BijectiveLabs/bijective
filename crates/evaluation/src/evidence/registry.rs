@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Where a pre-registration lives, and how one is read back.
 //! Research integrity: the registration registry. Append-only and hash-linked, so nothing is deleted.
 

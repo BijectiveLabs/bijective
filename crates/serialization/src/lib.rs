@@ -14,7 +14,5 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 pub mod codec;
 pub mod signal;

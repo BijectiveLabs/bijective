@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Each strategy's latest performance per instrument, and the entries as they were written,
 //! from the `performance` stream.
 //!

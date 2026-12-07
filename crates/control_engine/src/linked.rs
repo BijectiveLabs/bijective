@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Linked proposals as the control stream records them (decision 0013): a child held until its
 //! parent fills, and one-cancels-other groups.
 //!

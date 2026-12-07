@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The socket driver against a local WebSocket server, which stands in for the venue so the
 //! driver is exercised end to end: connect, subscribe, receive, report.
 //!

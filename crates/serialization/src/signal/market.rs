@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The market book-update layout, at version 4.
 //! Top of book rather than the full stage sequence: execution quality attribution needs it aligned with decisions, not reproduced.
 

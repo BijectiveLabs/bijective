@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Read-only reconciliation drill: signed REST account read, reconciled. Passphrase comes from stdin only.
 //! Usage: venue_probe <keystore> <endpoint> [settle-coin] [instrument:qty:price ...]
 

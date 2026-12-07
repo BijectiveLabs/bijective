@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The stop request. A terminate or interrupt signal ends a paper or live run between passes,
 //! never inside one, so a pass that recorded an intent also records what the venue answered.
 

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Replay gates for limit state: a restart must never restore spent budget.
 
 use std::fs;

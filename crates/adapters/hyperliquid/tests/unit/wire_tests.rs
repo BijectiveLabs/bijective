@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Bytes checked against the msgpack encoding table, not a second implementation.
 
 use super::*;

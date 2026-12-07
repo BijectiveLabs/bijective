@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The JSON-RPC exchange a client depends on: initialize, list, call, and an error for anything else.
 
 use std::time::Duration;

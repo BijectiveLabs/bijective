@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The decimal places each instrument's prices and quantities are written in, read from a venue
 //! profile's catalogue by venue symbol (decision 0007). One venue lists instruments of different
 //! precision, so no figure here is per venue.

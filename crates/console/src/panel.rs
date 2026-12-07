@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The one contract every panel of the console implements.
 //!
 //! A panel owns its fold and its view. The console reads each stream once, decodes each entry

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Retention: removing a stream's oldest sealed segments, and recording where the stream now
 //! begins so no read can mistake the shortened stream for a whole one.
 //!

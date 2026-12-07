@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The book the simulated venue matches against: the recorded book, less what simulated orders
 //! have already taken from it.
 //!

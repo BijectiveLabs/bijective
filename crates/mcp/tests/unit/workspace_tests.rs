@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! An agent's paths stay inside its workspace, however they are written.
 
 use std::path::PathBuf;

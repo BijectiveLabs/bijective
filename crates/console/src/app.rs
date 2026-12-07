@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A static web application served beside the console's pages, under `/app/`, from a directory the
 //! operator names. Any application can be served this way: it reads the same `/api` tables and
 //! sends commands through the same `/control` form, so it gains no access a page does not have.

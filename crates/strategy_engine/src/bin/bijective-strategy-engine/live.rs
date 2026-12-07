@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A live session: resumes at the present of each market stream it reads, sends events as they
 //! are recorded and admits proposals as the strategy writes them.
 

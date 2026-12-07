@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The identifier sent to a venue: stable for one admission, distinct across admissions.
 
 use crate::order_id::client_order_id;

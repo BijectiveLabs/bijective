@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! One answer for the whole node (the deployment kit: six units must feel like one install).
 //! It refuses to compute a comforting answer.
 

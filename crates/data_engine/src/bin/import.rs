@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Import market history from a CSV or JSON Lines file into a store, on the market stream a
 //! recording of the profile's venue writes (decision 0016), so backtest and paper read it as
 //! they read a recording. The whole file is read and checked before anything is written.

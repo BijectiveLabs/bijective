@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! One command to run a strategy over a market this node has recorded.
 //! Finds what can be found, takes the conservative option where there is one, and prints every choice.
 //! It will not guess a cgroup root: a run that is not bounded is not the run an operator gets.

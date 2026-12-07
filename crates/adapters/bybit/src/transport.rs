@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The socket only. Every decision lives in `session` so this stays thin and mechanical.
 
 use std::sync::Arc;

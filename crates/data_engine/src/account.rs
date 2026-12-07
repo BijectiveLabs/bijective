@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The account credential a venue's market stream needs, read from the broker's keystore. A venue
 //! that publishes market data to anyone is never given one, and one that needs it is refused
 //! without it: there is no other place a credential could come from.

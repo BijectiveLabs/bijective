@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Reads a venue's arrival rate from the venue timestamps of a recorded stream.
 
 use std::collections::BTreeMap;

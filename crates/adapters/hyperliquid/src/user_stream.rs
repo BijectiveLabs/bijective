@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The account stream's socket, run on a thread of its own so the node's pass cadence never starves
 //! its heartbeat. It holds no order state: it raises a flag when the venue reports a change, and
 //! the venue evidence read stays the one source of order states and fills.

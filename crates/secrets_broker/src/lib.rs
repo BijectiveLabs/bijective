@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Secrets broker - the only path from a component to a credential.
 //! Design and rationale: `docs/concepts/secrets.md`.
 

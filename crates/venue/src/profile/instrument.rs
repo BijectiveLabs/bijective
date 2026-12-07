@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The instrument catalogue, read from a venue and verified against it, never authored.
 
 use std::collections::BTreeMap;

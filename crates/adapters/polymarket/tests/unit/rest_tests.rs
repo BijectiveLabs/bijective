@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The client's pure pieces: hosts, query encoding, the hash an answer names, and scales.
 
 use bijective_venue::normalise::Scale;

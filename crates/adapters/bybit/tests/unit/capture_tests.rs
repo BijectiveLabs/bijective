@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Trades, liquidations and the derivatives ticker, read from the frames the venue documents.
 //! The frames are the documentation's own examples (Bybit V5 public WebSocket: Trade, Ticker,
 //! All Liquidation), read 2026-11-06.

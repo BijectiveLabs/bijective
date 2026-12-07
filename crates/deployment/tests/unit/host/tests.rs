@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A sweep must tell an empty store from a damaged one, and must not miss a nested segment.
 
 use std::path::PathBuf;

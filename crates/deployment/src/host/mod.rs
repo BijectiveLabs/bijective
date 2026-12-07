@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The operational host's work, separated from the process that runs it.
 //! The deployment kit: reports the verifier's verdict and never interprets it.
 

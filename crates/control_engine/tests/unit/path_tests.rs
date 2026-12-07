@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The order path's gates: a deliberate breach drives the safe state and the reason is recorded.
 
 use bijective_venue::profile::{SupportDepth, SupportEntry};

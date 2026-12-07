@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Reading proposals and acting on each, in order.
 //! Separate from the process so it can be driven without a node.
 

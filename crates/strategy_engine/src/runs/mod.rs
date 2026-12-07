@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What an agent run is, who may make it, and what it may emit.
 //! `docs/concepts/strategies.md` carries why the classes are types rather than a field.
 

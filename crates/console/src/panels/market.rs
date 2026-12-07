@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The newest top of book per instrument and venue, from the market streams' tails.
 
 use std::collections::BTreeMap;

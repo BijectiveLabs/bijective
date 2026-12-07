@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The one place markup is made: escaping, the page frame, the strip and the navigation.
 //!
 //! Venue text reaches the console and none of it is ours, so every panel escapes through `text`.

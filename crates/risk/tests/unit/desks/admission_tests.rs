@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Admission gates for desk proposals.
 
 use bijective_venue::profile::IdentifierRejection;

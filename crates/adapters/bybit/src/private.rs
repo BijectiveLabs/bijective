@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The private stream's frames: authentication, subscription, and the order and execution topics,
 //! read through the same row parsers as the REST evidence. Opens nothing.
 

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The record contract, each rule shown to refuse the record that breaks it, and the feed
 //! conformance checks proven against feeds built to fail them.
 

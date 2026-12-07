@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! V6 - which venues are supported, and the hard rule made structural.
 
 use serde::{Deserialize, Serialize};

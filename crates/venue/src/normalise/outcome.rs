@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Normalised venue outcomes. The adapter contract ends venue error taxonomies at the adapter.
 
 #[derive(Debug, Clone, PartialEq, Eq)]

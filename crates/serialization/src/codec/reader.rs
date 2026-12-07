@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Reading a payload back. Every length is treated as a claim and bounds-checked first.
 
 use crate::codec::{ClassId, ENVELOPE_LEN, Envelope, MAX_FIELD_LEN};

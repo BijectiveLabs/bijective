@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A panel as a table a program can read: the open format the console serves under `/api`.
 //!
 //! Integers travel as decimal strings, because a nanosecond time or a scaled amount is past the

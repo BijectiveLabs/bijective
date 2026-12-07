@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Turns market-stream events into book records and tops. Events come from a socket or a recording.
 //!
 //! The venue numbers nothing, and a level a trade consumed can vanish without a change of its own

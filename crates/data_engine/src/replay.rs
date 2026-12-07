@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Replayed sources: a recording of frames, or another store's frame journal. Both run through
 //! the recorder exactly as live frames do, so a drill and a production run are the same run.
 

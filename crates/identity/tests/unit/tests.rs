@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Signing and verification of operator commands, and the registry that names who may sign.
 
 use super::*;

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The operator registry file: who may sign commands, with which role and which public key.
 //!
 //! Version 1 is a list of `{ name, role, public_key }`, the key as 64 hexadecimal characters.

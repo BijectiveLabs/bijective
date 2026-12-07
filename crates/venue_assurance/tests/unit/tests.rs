@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Venue assurance acceptance criterion 6, and the divergence classes.
 
 use bijective_venue::profile::{SupportDepth, SupportEntry};

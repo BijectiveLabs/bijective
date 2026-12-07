@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The deflate path end to end against a local venue that accepts the offer: the client reads the
 //! venue compressed, writes to it compressed, and sees the end of the connection.
 

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Which resting orders a non-active node withdraws, and which it leaves as exits.
 
 use std::collections::{BTreeMap, BTreeSet};

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The matching engine. Each input runs in a fixed order: the market first updates the book and
 //! fills orders already resting, then commands whose latency has elapsed are applied and matched,
 //! so a resting order always sees new market state before an order submitted in reaction to it.

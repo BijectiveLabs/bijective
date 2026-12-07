@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What an operator declares to the Control Engine, and what is refused before it takes effect.
 //! Configuration assurance: unset safety settings are refused, not defaulted.
 

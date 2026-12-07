@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Why a run may not be promoted, answered from the platform's own record.
 //! Without a declared critical value the question is asked with nothing measured.
 

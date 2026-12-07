@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Durable limit state: declarations, consumption and releases as events, budget as a replay.
 
 pub mod state;

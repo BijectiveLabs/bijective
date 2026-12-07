@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The daily loss figure: what it is made of, and when it refuses to exist.
 
 use std::collections::BTreeMap;

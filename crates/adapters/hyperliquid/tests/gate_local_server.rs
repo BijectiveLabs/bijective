@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The REST client's own limits against a local HTTP server that counts what reaches it.
 //! A held call is one the server never sees, so the count is the evidence. The read path is used
 //! because it needs no signature.

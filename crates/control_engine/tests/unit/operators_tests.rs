@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The operator registry file: who may sign commands, and with which role.
 
 use bijective_authority::Role;

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A platform order request turned into the venue's signed order and request body, and the
 //! venue's answer turned into an outcome (Place orders, CLOB API, read 2026-11-15).
 //!

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Where the keystore key comes from, and why there is no fallback path.
 
 use crate::credential::KeyMaterial;

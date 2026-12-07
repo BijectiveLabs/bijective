@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Third-party notices, generated from the attestation (`Release_Gate.md` L1).
 //! `NOTICES.md` explains why election is a decision.
 

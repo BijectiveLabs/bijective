@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The layouts of `OrderReconciled` and `ReconciliationCompleted`: what venue evidence settled, and
 //! the verdict one pass reached. Fills the evidence settled are written as `OrderFilled`.
 

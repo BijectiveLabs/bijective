@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The journal codec: every entry round-trips, and the same entry always encodes alike.
 
 use super::*;

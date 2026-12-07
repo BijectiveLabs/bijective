@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! One page about one strategy, from what the record already holds. Computes nothing itself.
 //! Usage: bijective-report <store> <strategy-program> <confidence-in-the-fixed-scale>
 

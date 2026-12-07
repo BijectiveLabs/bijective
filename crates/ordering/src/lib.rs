@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What the platform's own record says about the order things happened in.
 //! Research integrity, fill half. Every clock compared is the platform's own, never a proposal's instant.
 

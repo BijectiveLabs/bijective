@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Building a payload. The call order is the layout.
 
 use crate::codec::{ClassId, Envelope, MAX_FIELD_LEN};

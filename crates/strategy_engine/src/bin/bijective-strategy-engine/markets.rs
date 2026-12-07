@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The streams a run or session reads, merged into the one sequence its strategies are sent.
 //!
 //! A stream is a venue's market stream (tops) or its facts stream (trades, funding and the rest).

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The venue's documented order, trade and position rows read into evidence.
 
 use bijective_lifecycle::{Liquidity, ReportedStatus};

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Returning budget a finished order no longer needs: what it reserved beyond its filled share,
 //! and the rest once the position it opened is closed.
 //!

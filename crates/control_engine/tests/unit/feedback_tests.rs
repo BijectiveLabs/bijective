@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What the strategies are told of their proposals, and that the telling survives a crash.
 
 use std::collections::BTreeMap;

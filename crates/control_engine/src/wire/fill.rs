@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The layout of a fill inside `OrderFilled`. Every optional field carries a presence flag. A
 //! figure the venue did not state is absent on decode, never zero.
 

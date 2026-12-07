@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Seal a keystore under the key the init system will hand the service.
 //! The service opens its keystore with the init credential. Sealing under anything else fails only at start-up on the operator's node.
 //! Takes `name=value` pairs after the keystore path. Operator tool, never a service.

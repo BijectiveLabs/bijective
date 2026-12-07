@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! How far a live session was sent, and how the next one finds out.
 //! A run ledger entry is written at run end, which a killed supervisor never reaches.
 

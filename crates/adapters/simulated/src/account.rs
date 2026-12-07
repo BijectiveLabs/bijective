@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The sandbox account: cash per currency that every fill moves and every buy must be able to
 //! pay for, with the venue's declared fees charged on each fill
 //! (`docs/decisions/0003-sandbox.md`).

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What the venues reported besides the book, from the newest files of the market archive: the
 //! last trade, funding, open interest, mark and index per instrument, and the newest liquidations.
 //!

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! SHA-256, per FIPS 180-4.
 //! Written in-crate rather than depended on. Accepted only against the published vectors.
 

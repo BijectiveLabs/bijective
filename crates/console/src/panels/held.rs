@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Proposals the platform holds for a parent's fill or a group (decision 0013), and what each has
 //! had released as orders.
 //!

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The unrealised profit the book held when a UTC day opened, rebuilt from the control stream.
 //!
 //! A daily loss is the day's result measured from this figure. Holding it in the stream, not in

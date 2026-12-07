@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Every panel of the console, and the groups the navigation shows them in.
 //!
 //! This is the one list. A new panel is written in its own file and named once in `groups`.

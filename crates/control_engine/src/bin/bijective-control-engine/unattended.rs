@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A paper run or a backtest with no operator registry resumes itself (decision 0015): nobody
 //! could sign a resume, and neither places capital. A live node never does: it refuses to start
 //! without a registry.

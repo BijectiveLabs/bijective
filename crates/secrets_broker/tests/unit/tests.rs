@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Gates for the broker. Each is a way a credential could escape or a control could weaken.
 
 use super::*;

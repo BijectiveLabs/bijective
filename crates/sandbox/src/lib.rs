@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Bounding an agent run. `docs/concepts/strategies.md` carries why each rule is what it is.
 
 use std::collections::BTreeMap;

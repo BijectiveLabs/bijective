@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Reconciliation: each rule shown by the evidence that triggers it.
 
 use bijective_model::market::ExchangeTime;

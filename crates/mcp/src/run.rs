@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Running one platform program for a tool: located beside this server, bounded in time, and
 //! answered with what it printed.
 

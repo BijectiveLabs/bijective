@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The execution cost of an order against its decision's book, exact, positive a cost.
 
 use bijective_control_engine::wire::{CapturedBook, ControlEvent};

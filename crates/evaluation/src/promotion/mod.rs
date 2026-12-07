@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Whether a strategy may take the next step towards capital.
 //! Design: the promotion stages. The decision is a value, not an act (`docs/concepts/evaluation.md`).
 

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! When the portfolio's figures are worth recording again.
 //!
 //! The figures move with every mark, so recording each pass would grow the control stream by one

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The control engine program. Replays limit state, verifies it, and starts with trading halted.
 
 mod attribution;

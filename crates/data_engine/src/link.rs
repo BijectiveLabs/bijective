@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What the link to one venue did, and when this platform saw it.
 //! The instant is the platform's, not the venue's. Untracked venue instants stay `Moment::NotTracked`.
 

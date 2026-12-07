@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The table format: exact integers, absence kept apart from zero, and text that cannot break a
 //! document or an event frame.
 

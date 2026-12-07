@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The venue adapter contract. Design notes: `docs/concepts/adapters.md`.
 
 pub mod conformance;

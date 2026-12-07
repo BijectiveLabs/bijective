@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Paper runs and backtests on the simulated venue: an order is matched against the market this
 //! node reads, so fills, positions, reconciliation and limits run the live code, with no order
 //! leaving the node and no credential read. `docs/concepts/simulated_venue.md`, decision 0015.

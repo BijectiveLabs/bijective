@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! One order cycle on a linear USDT contract through the adapter the node uses, private stream
 //! attached. `fill`, `close`, `rest` and `resume` as in the equity probe of the Alpaca adapter.
 //! `resume` also answers a reuse of the identifier. Key and secret come on standard input. Nothing

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The Data Engine program: journals venue frames, normalises them through the registry, archives
 //! the records and appends the top of book to the store. It holds no credential, cannot halt
 //! trading and names no venue.

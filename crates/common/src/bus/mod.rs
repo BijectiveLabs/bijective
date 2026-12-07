@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Publish and subscribe, inside one program.
 //! `docs/concepts/event_sourcing.md` says why single-writer is a type rather than a rule.
 

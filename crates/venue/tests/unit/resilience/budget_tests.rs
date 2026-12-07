@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 use super::{Quota, RequestBudget};
 
 /// Ten requests in a second: one every 100 ms, a burst of ten.

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The deployment kit: one manifest in, units and an artefact check out.
 //!
 //! See `docs/concepts/deployment.md`.

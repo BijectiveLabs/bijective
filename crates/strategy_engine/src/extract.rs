@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Materialising what a run may read.
 //! The event store is not mounted: the window describes what the run can reach, not what it is asked to respect.
 

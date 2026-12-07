@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The Control Engine's startup decision, separated from the process that takes it.
 //! Drivable without a store on disk.
 

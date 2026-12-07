@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Every fold the control stream feeds, taken in a single read.
 //! The stream grows with every order, so it is read once per start.
 

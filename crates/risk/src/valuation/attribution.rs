@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Exposure per desk and per strategy, from the platform's own placement record.
 //!
 //! A venue reports what it holds by instrument, never by who placed it, so a desk's or a

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The control desk: the one operator this console signs commands as, and the form check that
 //! stands between a browser and a signed command.
 //!

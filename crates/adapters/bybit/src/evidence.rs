@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Venue evidence from the venue's own records: order, execution and position rows, read the same
 //! way whether they arrive from the signed REST queries or the private stream.
 //!

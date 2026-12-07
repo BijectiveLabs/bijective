@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Live path assembled inside the adapter: parse once, normalise, emit.
 //! The component above must not know the venue wire format.
 

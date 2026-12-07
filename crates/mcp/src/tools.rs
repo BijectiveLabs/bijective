@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The tools an agent is offered, and the program each one runs.
 //!
 //! A tool that writes (`new_strategy`, `backtest`) is listed only when the operator started the

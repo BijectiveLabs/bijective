@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The two sides, deliberately not the same type.
 //!
 //! No conversion between them in either direction.

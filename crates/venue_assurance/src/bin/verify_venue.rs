@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Verify a venue against its profile and record what the check concluded, in one step.
 //! Usage: bijective-verify-venue <store> <venue> <profile.json> <instrument> <answer|-|url>
 //! Exit codes: 0 confirmed, 1 diverged, not observed or not recorded, 2 usage.

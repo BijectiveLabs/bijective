@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Order request building and venue answer classification. Pure, no transport.
 
 use bijective_venue::contract::{OrderRequest, Side};

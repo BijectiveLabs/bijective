@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The archive's guarantees, each shown by a case that would break it.
 
 use std::path::{Path, PathBuf};

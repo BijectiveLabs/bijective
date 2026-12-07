@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The limits a venue client applies to its own calls, in one place so both adapters apply the same.
 //!
 //! A submit and a read each have a circuit breaker, so a failing order path does not stop reads and

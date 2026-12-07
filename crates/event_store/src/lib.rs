@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Event store - append-only segments, hash-chained, sealed.
 //! Design and rationale: `docs/concepts/event_sourcing.md`.
 

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A venue profile drafted from what the venue publishes, so recording or trading a market starts
 //! without a hand-written profile. The draft is unverified: it says only what the venue's
 //! instrument answer states, and what that answer leaves out is refused or stated, never guessed.

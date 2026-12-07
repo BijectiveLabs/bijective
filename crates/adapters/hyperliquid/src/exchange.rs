@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Reads venue answers into outcomes. HTTP 200 with status ok does not mean the action worked.
 //! Kept apart from the client so captured answers can be checked offline.
 

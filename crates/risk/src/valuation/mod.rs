@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Turns positions and prices into the figures risk limits judges.
 //! `docs/concepts/risk_and_limits.md` covers why an unvalued position empties the snapshot.
 

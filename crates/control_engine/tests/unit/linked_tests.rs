@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Linked proposals folded from the record (decision 0013): what is held, released and cancelled.
 
 use bijective_authority::{Action, Role};

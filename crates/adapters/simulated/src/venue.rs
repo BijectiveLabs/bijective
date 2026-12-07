@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The simulated venue behind the execution contract, so the order path cannot tell it from a
 //! live one and a research run exercises the same code that places capital.
 

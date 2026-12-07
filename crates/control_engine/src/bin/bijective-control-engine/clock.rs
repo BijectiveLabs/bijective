@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The program clock: chosen once from the run plan, before any time read, and read through here.
 
 use bijective_common::clock::{Clock, SequenceClock};

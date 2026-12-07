@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! A finished order returns what it reserved beyond its filled share: once, and after a crash.
 
 use bijective_event_store::store::StreamWriter;

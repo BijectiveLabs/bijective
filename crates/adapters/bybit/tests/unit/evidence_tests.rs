@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Row parsing against the venue's own documented examples (`fixtures/documented/`, taken from the
 //! V5 documentation pages cited in `docs/integrations/bybit.md`), and each refusal by the field
 //! that causes it.

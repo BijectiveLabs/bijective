@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Orders and positions together, so a fill changes both or neither.
 //!
 //! The ledger is a projection: built by applying events in order, it holds nothing that a replay

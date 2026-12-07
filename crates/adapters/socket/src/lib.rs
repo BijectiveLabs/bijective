@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The websocket every venue adapter connects through. TLS is verified against the host's roots,
 //! and the client offers permessage-deflate (RFC 7692): a venue that accepts it sends a fraction
 //! of the bytes, so a narrow link does not fall behind the venue (finding 2026-11-24). A venue that

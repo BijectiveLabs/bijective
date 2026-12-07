@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Reading the archive back, and verifying it against its manifest.
 //!
 //! Verification is what makes the archive evidence: every listed file exists, hashes to its

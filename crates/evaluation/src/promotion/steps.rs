@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The path from a backtest to a live session as steps. One stage sequence, one place, so a report and a
 //! command cannot drift into two answers about the same strategy.
 

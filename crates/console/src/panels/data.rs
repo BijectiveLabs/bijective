@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The health of the data: each venue link's history, and entries this build could not read.
 
 use std::collections::BTreeMap;

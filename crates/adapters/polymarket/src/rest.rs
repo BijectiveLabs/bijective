@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The signed CLOB client: orders placed and cancelled under the venue's L2 request headers, the
 //! reads that gather venue evidence, and the account read from the venue's data service.
 //! Sources and the questions still open: `docs/integrations/polymarket.md`.

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Node start-up and one decision pass: commands, market, positions, limits, proposals.
 
 use std::collections::{BTreeMap, BTreeSet};

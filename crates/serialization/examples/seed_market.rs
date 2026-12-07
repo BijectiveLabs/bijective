@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Put book updates on the stream a strategy reads, for a drill that has no venue attached.
 //! Prices climb by one so a strategy can notice what it was sent. An optional fourth argument widens each spread,
 //! an optional fifth names the venue whose market stream is written (`drill` when absent), and an

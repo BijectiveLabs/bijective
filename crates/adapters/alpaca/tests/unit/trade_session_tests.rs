@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The trade updates link on injected events, and the venue's documented frames classified.
 
 use bijective_venue::resilience::SplitMix64;

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The strip as OpenMetrics text, for a scraper that raises alerts where no operator is watching.
 //!
 //! The same signals the strip shows, one gauge per label at the highest level any panel gave it:

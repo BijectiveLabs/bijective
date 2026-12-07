@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The layouts that cross between engines.
 //! Shared by the Data, Strategy and Control Engines: a layout in either would put one engine's vocabulary in the other's dependency graph.
 

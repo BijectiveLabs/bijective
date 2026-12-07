@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Byte-identical replay, and the checks that keep it from passing vacuously.
 
 use std::path::PathBuf;

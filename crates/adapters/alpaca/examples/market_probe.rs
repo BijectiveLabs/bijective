@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Runs the market stream against the venue for a bounded time and prints what arrived: link
 //! states, records by kind, tops and refusals. The key id and the secret key are read from
 //! standard input, one per line. Nothing secret is printed.

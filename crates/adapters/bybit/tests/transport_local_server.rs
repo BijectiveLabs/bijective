@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The socket driver against a local TCP server that stands in for a venue that does not answer.
 
 use std::sync::Arc;

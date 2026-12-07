@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Who may do what, decided the same way every time.
 //! Access control. `docs/concepts/risk_and_limits.md` carries why the table is exhaustive rather than a hierarchy.
 

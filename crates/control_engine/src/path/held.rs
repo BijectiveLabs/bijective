@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Linked proposals on the order path (decision 0013): held, then released through the same
 //! admission and risk gates as any proposal.
 

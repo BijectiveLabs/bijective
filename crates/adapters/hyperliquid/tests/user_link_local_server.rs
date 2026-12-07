@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The account stream's driver against a local server that answers as the venue documents
 //! (WebSocket and Subscriptions pages): it subscribes, reports a change, and lapses when the server
 //! goes away.

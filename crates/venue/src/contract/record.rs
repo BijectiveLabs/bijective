@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! What every market record an adapter emits must satisfy, checked where it is emitted.
 //! A record that fails is refused at the adapter, never passed upward to be discovered later.
 

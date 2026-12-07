@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The profile's instrument rules reach the store once per change.
 
 use bijective_model::InstrumentId;

@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The stream's documented frames read, the link's state machine on injected events, and the
 //! records a quote and a trade become.
 

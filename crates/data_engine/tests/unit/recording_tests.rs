@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! Reading a recording line: the arrival time is part of the frame's record, never invented.
 
 use crate::replay::extract_frame;

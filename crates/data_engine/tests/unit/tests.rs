@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The layout round-trips byte for byte, and refuses a payload that does not fit it.
 
 use super::*;

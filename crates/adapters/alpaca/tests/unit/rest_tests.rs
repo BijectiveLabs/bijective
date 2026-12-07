@@ -14,8 +14,6 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-// Copyright 2026 Bijective Labs
-
 //! The client's pure pieces: the scales it trades on and query encoding.
 
 use bijective_venue::normalise::Scale;
