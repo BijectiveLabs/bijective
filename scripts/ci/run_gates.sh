@@ -1109,8 +1109,9 @@ gate_comment_punctuation() {
         record "NOT RUN" "Comment punctuation" "no recorded count alongside this runner"
         return
     fi
-    local baseline count
+    local baseline count examined
     baseline="$(grep -v '^#' "$baseline_file" | grep -m1 -oE '[0-9]+')"
+    examined="$(cd "${CORE}" && git ls-files -- '*.rs' '*.py' '*.sh' '*.js' '*.css' | grep -c . || true)"
     count="$(cd "${CORE}" && git ls-files -z -- '*.rs' '*.py' '*.sh' '*.js' '*.css' \
         | xargs -0 -r awk '
             /Licensed under the Apache License, Version 2\.0 \(the "License"\);/ { next }
@@ -1124,7 +1125,7 @@ gate_comment_punctuation() {
     elif [ "$count" -lt "$baseline" ]; then
         record "FAIL" "Comment punctuation" "${count} comment line(s) with a semicolon, below the recorded ${baseline}: lower ${baseline_file##*/} to ${count}"
     else
-        record "PASS" "Comment punctuation" "${count} comment line(s) with a semicolon, none added" "$count"
+        record "PASS" "Comment punctuation" "${count} comment line(s) with a semicolon, none added" "$examined"
     fi
 }
 
