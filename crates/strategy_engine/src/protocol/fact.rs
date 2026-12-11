@@ -98,7 +98,7 @@ pub fn fact_line(fact_position: u64, update: &FactUpdate, venue: Option<&str>) -
     })
 }
 
-fn values_of(fact: &MarketFact) -> Option<FactValues> {
+pub(crate) fn values_of(fact: &MarketFact) -> Option<FactValues> {
     Some(match fact {
         MarketFact::Trade(t) => FactValues::Trade {
             trade_id: t.trade_id.clone(),
@@ -145,7 +145,7 @@ fn values_of(fact: &MarketFact) -> Option<FactValues> {
     })
 }
 
-fn open_interest(oi: OpenInterest) -> FactValues {
+pub(crate) fn open_interest(oi: OpenInterest) -> FactValues {
     match oi {
         OpenInterest::BaseQuantity { quantity_scaled } => FactValues::OpenInterest {
             base_quantity_scaled: Some(quantity_scaled.to_string()),

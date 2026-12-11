@@ -118,7 +118,17 @@ enum Stream {
     Compressed(Box<CompressedWebSocketStream<Transport>>),
 }
 
+impl core::fmt::Debug for Stream {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            Self::Plain(_) => f.debug_tuple("Plain").finish(),
+            Self::Compressed(_) => f.debug_tuple("Compressed").finish(),
+        }
+    }
+}
+
 /// One open connection.
+#[derive(Debug)]
 pub struct Socket {
     stream: Stream,
 }
@@ -258,7 +268,7 @@ impl Target {
             "ws" => false,
             other => return Err(SocketError::Address(format!("{other} is not ws or wss"))),
         };
-        let host = parsed.host_str().ok_or_else(|| SocketError::Address("no host".into()))?;
+        let host = parsed.host_str().filter(|h| !h.is_empty()).ok_or_else(|| SocketError::Address("no host".into()))?;
         let port = parsed.port_or_known_default().unwrap_or(if secure { 443 } else { 80 });
         let authority = match parsed.port() {
             Some(port) => format!("{host}:{port}"),
@@ -365,3 +375,104 @@ fn accepted_deflate(extensions: Option<&str>) -> Result<Option<DeflateConfig>, S
 #[cfg(test)]
 #[path = "../tests/unit/tests.rs"]
 mod tests;
+
+#[cfg(test)]
+mod unit_tests {
+    use super::*;
+    use std::time::Duration;
+    use tokio::net::TcpListener;
+
+    fn test_limits() -> Limits {
+        Limits { connect_timeout: Duration::from_secs(5), max_message_bytes: 1024 }
+    }
+
+    #[test]
+    fn target_parse_rejects_invalid_scheme() {
+        assert!(matches!(Target::parse("http://example.com"), Err(SocketError::Address(_))));
+        assert!(matches!(Target::parse("ftp://example.com"), Err(SocketError::Address(_))));
+    }
+
+    #[test]
+    fn target_parse_handles_default_ports() {
+        let wss = Target::parse("wss://example.com/path").expect("parsed");
+        assert_eq!(wss.port, 443);
+        let ws = Target::parse("ws://example.com/path").expect("parsed");
+        assert_eq!(ws.port, 80);
+    }
+
+    #[test]
+    fn target_parse_explicit_port_overrides_default() {
+        let target = Target::parse("wss://example.com:9443/path").expect("parsed");
+        assert_eq!(target.port, 9443);
+        assert_eq!(target.authority, "example.com:9443");
+    }
+
+    #[test]
+    fn target_parse_empty_host_is_error() {
+        // URL with empty authority (no host) - three slashes
+        let result = Target::parse("wss:///");
+        eprintln!("Result for wss:///: {:?}", result);
+        assert!(matches!(result, Err(SocketError::Address(_))));
+    }
+
+    #[test]
+    fn socket_error_fault_mapping_complete() {
+        assert_eq!(SocketError::Address("x".into()).fault(), LinkFault::Other { detail: "x".into() });
+        assert_eq!(SocketError::Connect("x".into()).fault(), LinkFault::Other { detail: "x".into() });
+        assert_eq!(SocketError::Send("x".into()).fault(), LinkFault::Other { detail: "x".into() });
+    }
+
+    #[test]
+    fn accepted_deflate_rejects_unknown_extension() {
+        let err = accepted_deflate(Some("permessage-deflate; unknown_param=1")).expect_err("should fail");
+        assert!(matches!(err, SocketError::Handshake(_)));
+    }
+
+    #[test]
+    fn accepted_deflate_rejects_invalid_parameters() {
+        let err = accepted_deflate(Some("permessage-deflate; client_max_window_bits=999")).expect_err("should fail");
+        assert!(matches!(err, SocketError::Handshake(_)));
+    }
+
+    #[test]
+    fn limits_struct_creation() {
+        let limits = test_limits();
+        assert_eq!(limits.connect_timeout, Duration::from_secs(5));
+        assert_eq!(limits.max_message_bytes, 1024);
+    }
+
+    #[test]
+    fn socket_error_display_messages() {
+        assert!(format!("{}", SocketError::TimedOut).contains("timed out"));
+        assert!(format!("{}", SocketError::Resolve("dns fail".into())).contains("did not resolve"));
+        assert!(format!("{}", SocketError::Refused("conn refused".into())).contains("refused"));
+        assert!(format!("{}", SocketError::Tls("tls error".into())).contains("TLS failed"));
+        assert!(format!("{}", SocketError::Handshake("hs error".into())).contains("websocket upgrade failed"));
+    }
+
+    #[tokio::test]
+    async fn connect_times_out_on_unreachable() {
+        let listener = TcpListener::bind("127.0.0.1:0").await.expect("bind");
+        let port = listener.local_addr().unwrap().port();
+        drop(listener); // Close immediately so connection is refused
+        let url = format!("ws://127.0.0.1:{port}/");
+        let err = connect(&url, test_limits()).await.expect_err("should fail");
+        // Connection refused or timed out depending on timing
+        assert!(matches!(err, SocketError::Refused(_) | SocketError::TimedOut | SocketError::Connect(_)));
+    }
+
+    #[tokio::test]
+    async fn connect_fails_on_invalid_url() {
+        let err = connect("not-a-url", test_limits()).await.expect_err("should fail");
+        assert!(matches!(err, SocketError::Address(_)));
+    }
+
+    #[tokio::test]
+    async fn tls_config_caches_result() {
+        // First call initializes the OnceLock
+        let cfg1 = tls_config().expect("first config");
+        // Second call should return cached value
+        let cfg2 = tls_config().expect("second config");
+        assert!(Arc::ptr_eq(&cfg1, &cfg2), "tls_config should cache the result");
+    }
+}

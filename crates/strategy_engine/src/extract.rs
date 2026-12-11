@@ -69,3 +69,7 @@ pub fn materialise<A: Authority>(
 
     Ok(entries.len())
 }
+
+#[cfg(test)]
+#[path = "../tests/unit/extract_tests.rs"]
+mod extract_tests;

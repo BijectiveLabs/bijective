@@ -130,3 +130,7 @@ impl Projection for SentThrough {
         Ok(())
     }
 }
+
+#[cfg(test)]
+#[path = "../tests/unit/session_tests.rs"]
+mod session_tests;

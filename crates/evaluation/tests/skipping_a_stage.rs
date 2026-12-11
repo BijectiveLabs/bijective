@@ -28,7 +28,7 @@ fn compiles(body: &str) -> (bool, String) {
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("src")).expect("a place to write");
 
-    let here = env!("CARGO_MANIFEST_DIR");
+    let here = env!("CARGO_MANIFEST_DIR").replace('\\', "/");
     let store = format!("{here}/../event_store");
     std::fs::write(
         dir.join("Cargo.toml"),

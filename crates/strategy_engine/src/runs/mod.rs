@@ -423,3 +423,7 @@ impl<A: Authority> Collector<A> {
 #[cfg(test)]
 #[path = "../../tests/unit/runs/tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "../../tests/unit/runs/ledger_tests.rs"]
+mod ledger_tests;

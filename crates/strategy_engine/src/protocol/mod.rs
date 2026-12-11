@@ -21,6 +21,10 @@
 #[path = "../../tests/unit/protocol/tests.rs"]
 mod tests;
 
+#[cfg(test)]
+#[path = "../../tests/unit/protocol/fact_tests.rs"]
+mod fact_tests;
+
 mod fact;
 pub use fact::{FactValues, fact_line};
 

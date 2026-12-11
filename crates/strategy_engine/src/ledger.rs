@@ -155,3 +155,7 @@ impl Projection for Ledger {
         Ok(())
     }
 }
+
+#[cfg(test)]
+#[path = "../tests/unit/ledger_tests.rs"]
+mod ledger_tests;

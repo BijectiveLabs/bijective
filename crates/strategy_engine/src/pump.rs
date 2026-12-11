@@ -301,3 +301,7 @@ pub fn market(
 
     Ok(updates)
 }
+
+#[cfg(test)]
+#[path = "../tests/unit/pump_tests.rs"]
+mod pump_tests;
