@@ -16,9 +16,8 @@
 
 //! Unit tests for the ledger module.
 
-use super::*;
 use crate::ledger::{Ledger, LedgerError, LedgerEvent, RUNS, Recorded, attribute, record};
-use crate::runs::ledger::{ADMITTED_VERSION, Admitted, decode_admitted, encode_admitted};
+use crate::runs::ledger::{Admitted, encode_admitted};
 use crate::runs::{ExitReason, RunLedgerEntry};
 use bijective_event_store::digest::Digest;
 use bijective_event_store::projection::Projection;

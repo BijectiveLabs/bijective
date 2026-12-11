@@ -30,6 +30,8 @@ fn compiles(body: &str) -> (bool, String) {
 
     let here = env!("CARGO_MANIFEST_DIR").replace('\\', "/");
     let store = format!("{here}/../event_store");
+    let lock = format!("{here}/../../Cargo.lock");
+    std::fs::copy(&lock, dir.join("Cargo.lock")).expect("workspace lockfile");
     std::fs::write(
         dir.join("Cargo.toml"),
         format!(

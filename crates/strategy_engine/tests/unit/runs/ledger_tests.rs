@@ -3,7 +3,7 @@
 //  Copyright 2026 Bijective Labs
 //  https://bijectivelabs.dev
 //
-//  Licensed under the Apache License, Version 2.0 (the License);
+//  Licensed under the Apache License, Version 2.0 (the "License");
 //  you may not use this file except in compliance with the License.
 //  You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
 //
@@ -16,11 +16,10 @@
 
 //! Unit tests for the runs::ledger module.
 
-use super::*;
 use crate::runs::ledger::{
     Admitted, ExitReason, RunLedgerEntry, decode, decode_admitted, encode, encode_admitted,
 };
-use bijective_event_store::digest::{Digest, sha256};
+use bijective_event_store::digest::sha256;
 
 fn make_entry() -> RunLedgerEntry {
     let spec_bytes = b"test specification for run ledger entry";

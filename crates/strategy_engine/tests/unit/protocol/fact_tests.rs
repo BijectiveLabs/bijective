@@ -16,9 +16,7 @@
 
 //! Unit tests for the protocol::fact module.
 
-use super::*;
-use crate::protocol::Inbound;
-use crate::protocol::fact::{FactValues, fact_line, open_interest, values_of};
+use crate::protocol::fact::{FactValues, open_interest, values_of};
 use bijective_model::market::{
     Aggressor, ExchangeTime, Funding, Liquidation, LongShortRatio, MarketFact, OpenInterest,
     ScaledDecimal, Trade,

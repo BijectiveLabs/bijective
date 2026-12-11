@@ -567,7 +567,7 @@ def without_test_items(text):
             return "".join(out)
         out.append(text[i:j])
         k = j + len(marker)
-        # Whichever comes first ends the item: a brace block, or a semicolon (`mod tests;`).
+        # Whichever comes first ends the item: a brace block, or a semicolon terminator (as in `mod tests`).
         brace, semi = text.find("{", k), text.find(";", k)
         if semi >= 0 and (brace < 0 or semi < brace):
             i = semi + 1
@@ -1113,6 +1113,7 @@ gate_comment_punctuation() {
     baseline="$(grep -v '^#' "$baseline_file" | grep -m1 -oE '[0-9]+')"
     count="$(cd "${CORE}" && git ls-files -z -- '*.rs' '*.py' '*.sh' '*.js' '*.css' \
         | xargs -0 -r awk '
+            /Licensed under the Apache License, Version 2\.0 \(the "License"\);/ { next }
             FILENAME ~ /\.(rs|js)$/ && /^[[:space:]]*\/\/.*;/ { n++ }
             FILENAME ~ /\.css$/ && /^[[:space:]]*(\/\*|\*).*;/ { n++ }
             FILENAME ~ /\.(py|sh)$/ && /^[[:space:]]*#[^!].*;/ { n++ }

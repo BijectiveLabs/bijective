@@ -56,7 +56,7 @@ fn attempt(url: &str) -> Result<Socket, SocketError> {
 /// `.invalid` never resolves (RFC 2606), with or without a network.
 #[test]
 fn a_host_name_that_does_not_resolve_is_classified_as_such() {
-    let failed = attempt("ws://bijective.invalid:80/").err().expect("no connection");
+    let failed = attempt("ws://bijective.invalid:80/").expect_err("no connection");
     assert!(matches!(failed, SocketError::Resolve(_)), "{failed:?}");
     assert!(matches!(failed.fault(), LinkFault::NameNotResolved { .. }));
 }
@@ -66,7 +66,7 @@ fn a_host_name_that_does_not_resolve_is_classified_as_such() {
 fn a_refused_connection_is_classified_as_refused() {
     let port =
         std::net::TcpListener::bind("127.0.0.1:0").expect("bind").local_addr().unwrap().port();
-    let failed = attempt(&format!("ws://127.0.0.1:{port}/")).err().expect("no connection");
+    let failed = attempt(&format!("ws://127.0.0.1:{port}/")).expect_err("no connection");
     assert!(matches!(failed.fault(), LinkFault::Refused { .. }), "{failed:?}");
 }
 
@@ -76,4 +76,101 @@ fn every_class_reads_as_the_cause_an_operator_fixes() {
     assert!(matches!(SocketError::Tls("x".into()).fault(), LinkFault::Tls { .. }));
     assert!(matches!(SocketError::Handshake("x".into()).fault(), LinkFault::Upgrade { .. }));
     assert!(matches!(SocketError::Send("x".into()).fault(), LinkFault::Other { .. }));
+}
+
+fn test_limits() -> Limits {
+    Limits { connect_timeout: Duration::from_secs(5), max_message_bytes: 1024 }
+}
+
+#[test]
+fn target_parse_rejects_invalid_scheme() {
+    assert!(matches!(Target::parse("http://example.com"), Err(SocketError::Address(_))));
+    assert!(matches!(Target::parse("ftp://example.com"), Err(SocketError::Address(_))));
+}
+
+#[test]
+fn target_parse_handles_default_ports() {
+    let wss = Target::parse("wss://example.com/path").expect("parsed");
+    assert_eq!(wss.port, 443);
+    let ws = Target::parse("ws://example.com/path").expect("parsed");
+    assert_eq!(ws.port, 80);
+}
+
+#[test]
+fn target_parse_explicit_port_overrides_default() {
+    let target = Target::parse("wss://example.com:9443/path").expect("parsed");
+    assert_eq!(target.port, 9443);
+    assert_eq!(target.authority, "example.com:9443");
+}
+
+#[test]
+fn target_parse_empty_host_is_error() {
+    let result = Target::parse("wss:///");
+    assert!(matches!(result, Err(SocketError::Address(_))));
+}
+
+#[test]
+fn socket_error_fault_mapping_complete() {
+    assert_eq!(SocketError::Address("x".into()).fault(), LinkFault::Other { detail: "x".into() });
+    assert_eq!(SocketError::Connect("x".into()).fault(), LinkFault::Other { detail: "x".into() });
+    assert_eq!(SocketError::Send("x".into()).fault(), LinkFault::Other { detail: "x".into() });
+}
+
+#[test]
+fn accepted_deflate_rejects_unknown_extension() {
+    let err =
+        accepted_deflate(Some("permessage-deflate; unknown_param=1")).expect_err("should fail");
+    assert!(matches!(err, SocketError::Handshake(_)));
+}
+
+#[test]
+fn accepted_deflate_rejects_invalid_parameters() {
+    let err = accepted_deflate(Some("permessage-deflate; client_max_window_bits=999"))
+        .expect_err("should fail");
+    assert!(matches!(err, SocketError::Handshake(_)));
+}
+
+#[test]
+fn limits_struct_creation() {
+    let limits = test_limits();
+    assert_eq!(limits.connect_timeout, Duration::from_secs(5));
+    assert_eq!(limits.max_message_bytes, 1024);
+}
+
+#[test]
+fn socket_error_display_messages() {
+    assert!(format!("{}", SocketError::TimedOut).contains("timed out"));
+    assert!(format!("{}", SocketError::Resolve("dns fail".into())).contains("did not resolve"));
+    assert!(format!("{}", SocketError::Refused("conn refused".into())).contains("refused"));
+    assert!(format!("{}", SocketError::Tls("tls error".into())).contains("TLS failed"));
+    assert!(
+        format!("{}", SocketError::Handshake("hs error".into()))
+            .contains("websocket upgrade failed")
+    );
+}
+
+#[tokio::test]
+async fn connect_times_out_on_unreachable() {
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.expect("bind");
+    let port = listener.local_addr().unwrap().port();
+    drop(listener);
+    let url = format!("ws://127.0.0.1:{port}/");
+    let err = connect(&url, test_limits()).await.expect_err("should fail");
+    assert!(matches!(
+        err,
+        SocketError::Refused(_) | SocketError::TimedOut | SocketError::Connect(_)
+    ));
+}
+
+#[tokio::test]
+async fn connect_fails_on_invalid_url() {
+    let err = connect("not-a-url", test_limits()).await.expect_err("should fail");
+    assert!(matches!(err, SocketError::Address(_)));
+}
+
+#[tokio::test]
+async fn tls_config_caches_result() {
+    let cfg1 = tls_config().expect("first config");
+    let cfg2 = tls_config().expect("second config");
+    assert!(Arc::ptr_eq(&cfg1, &cfg2), "tls_config should cache the result");
 }

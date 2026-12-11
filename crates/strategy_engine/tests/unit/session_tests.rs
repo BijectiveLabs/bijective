@@ -16,7 +16,6 @@
 
 //! Unit tests for the session module.
 
-use super::*;
 use crate::session::{
     SentThrough, SessionMark, VERSION, decode as decode_mark, encode as encode_mark,
 };

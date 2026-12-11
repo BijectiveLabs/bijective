@@ -16,9 +16,8 @@
 
 //! Unit tests for the extract module.
 
-use super::*;
 use crate::extract::{ExtractError, materialise};
-use crate::runs::{Auditor, Authority, Live, Research, RunSpec, Window};
+use crate::runs::{Auditor, Live, Research, RunSpec};
 use bijective_event_store::store::StreamWriter;
 use std::collections::BTreeMap;
 use std::fs;

@@ -14,20 +14,14 @@
 //  limitations under the License.
 // -------------------------------------------------------------------------------------------------
 
-//!
-use super::*;
-use crate::protocol::{Batch, DecidedAt, Sent};
-use crate::pump::{
-    Admitting, Fed, PumpError, Refused, admit_lines, admit_result, is_facts, market, opening,
-    read_fed, read_fed_after, since, window,
-};
+//! Unit tests for the pump module.
+
+use crate::protocol::{Batch, Sent};
+use crate::pump::{Admitting, Fed, PumpError, Refused, admit_lines, is_facts, opening, window};
 use bijective_event_store::store::StreamWriter;
 use bijective_model::{InstrumentId, Sequence};
-use bijective_serialization::codec::{DecodeError, writer::EncodeError};
-use bijective_serialization::signal::fees::FeesError;
-use bijective_serialization::signal::instruments::InstrumentsError;
+use bijective_serialization::codec::DecodeError;
 use bijective_serialization::signal::market::BookUpdate;
-use std::collections::BTreeMap;
 use std::fs;
 use std::path::PathBuf;
 
