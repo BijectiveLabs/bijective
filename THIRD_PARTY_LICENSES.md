@@ -197,10 +197,10 @@ check regenerates this file and refuses a difference.
 | security-framework-sys | 2.17.0 | MIT OR Apache-2.0 | MIT |
 | semver | 1.0.28 | MIT OR Apache-2.0 | MIT |
 | seq-macro | 0.3.6 | MIT OR Apache-2.0 | MIT |
-| serde | 1.0.229 | MIT OR Apache-2.0 | MIT |
-| serde_core | 1.0.229 | MIT OR Apache-2.0 | MIT |
-| serde_derive | 1.0.229 | MIT OR Apache-2.0 | MIT |
-| serde_json | 1.0.151 | MIT OR Apache-2.0 | MIT |
+| serde | 1.0.230 | MIT OR Apache-2.0 | MIT |
+| serde_core | 1.0.230 | MIT OR Apache-2.0 | MIT |
+| serde_derive | 1.0.230 | MIT OR Apache-2.0 | MIT |
+| serde_json | 1.0.157 | MIT OR Apache-2.0 | MIT |
 | serde_spanned | 1.1.1 | MIT OR Apache-2.0 | MIT |
 | serdect | 0.4.3 | Apache-2.0 OR MIT | MIT |
 | sha1 | 0.11.0 | MIT OR Apache-2.0 | MIT |

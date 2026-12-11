@@ -219,3 +219,78 @@ fn every_registered_venue_names_its_credential_shape() {
     }
     assert!(credential_shape("Bybit").is_err());
 }
+
+#[test]
+fn every_registered_venue_opens_market_feed_and_reports_stream_credential() {
+    let s = scales();
+    for venue in REGISTERED {
+        assert!(open_market_feed(venue, &s).is_ok(), "{venue}");
+        assert!(market_stream_credential(venue).is_ok(), "{venue}");
+    }
+    assert_eq!(market_stream_credential("alpaca").unwrap(), Some(CredentialShape::KeyAndSecret));
+    assert_eq!(market_stream_credential("bybit").unwrap(), None);
+    assert!(market_stream_credential("unknown").is_err());
+}
+
+#[test]
+fn non_observable_venues_refuse_observe_instrument() {
+    for venue in ["polymarket", "alpaca"] {
+        match observe_instrument(venue, "{}", "BTC") {
+            Err(ConnectError::NotPermitted { detail }) => {
+                assert!(detail.contains("no instrument rules"), "{detail}");
+            }
+            other => panic!("expected refusal for {venue}, got {other:?}"),
+        }
+    }
+}
+
+#[test]
+fn open_execution_refuses_mismatched_credentials_and_unknown_endpoints() {
+    assert!(open_execution("hyperliquid", setup_declaring(SupportDepth::Full)).is_err());
+    assert!(open_execution("polymarket", setup_declaring(SupportDepth::Full)).is_err());
+    assert!(open_execution("unknown-venue", setup_declaring(SupportDepth::Full)).is_err());
+
+    let mut hl_bad_ep = setup_declaring(SupportDepth::Full);
+    hl_bad_ep.credential = VenueCredential::WalletKey {
+        key: Credential::new(vec![1u8; 32]),
+        account_address: "0x0000000000000000000000000000000000000001".into(),
+    };
+    assert!(open_execution("hyperliquid", hl_bad_ep).is_err());
+
+    let mut pm_bad_ep = setup_declaring(SupportDepth::Full);
+    pm_bad_ep.credential = VenueCredential::WalletKeyAndApiKey {
+        key: Credential::new(vec![1u8; 32]),
+        deposit_wallet: None,
+        api_key: "k".into(),
+        secret: Credential::new(b"s".to_vec()),
+        passphrase: Credential::new(b"p".to_vec()),
+    };
+    assert!(open_execution("polymarket", pm_bad_ep).is_err());
+
+    let mut bybit_bad_cred = setup_declaring(SupportDepth::Full);
+    bybit_bad_cred.credential = VenueCredential::WalletKey {
+        key: Credential::new(vec![1u8; 32]),
+        account_address: "0x1".into(),
+    };
+    assert!(open_execution("bybit", bybit_bad_cred).is_err());
+
+    let mut alpaca_bad_cred = setup_declaring(SupportDepth::Full);
+    alpaca_bad_cred.credential = VenueCredential::WalletKey {
+        key: Credential::new(vec![1u8; 32]),
+        account_address: "0x1".into(),
+    };
+    assert!(open_execution("alpaca", alpaca_bad_cred).is_err());
+}
+
+#[tokio::test]
+async fn run_market_stream_refuses_missing_alpaca_credential_and_unknown_venue() {
+    let (tx, _rx) = tokio::sync::mpsc::channel(1);
+    let req = StreamRequest {
+        endpoint: "ws://127.0.0.1:9".into(),
+        instruments: vec![],
+        scales: scales(),
+        clock: Arc::new(bijective_common::clock::WallClock::new()),
+    };
+    assert!(run_market_stream("alpaca", &req, None, tx.clone()).await.is_err());
+    assert!(run_market_stream("unknown", &req, None, tx).await.is_err());
+}

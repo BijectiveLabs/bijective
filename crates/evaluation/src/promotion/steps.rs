@@ -301,3 +301,7 @@ fn next_action(not: &NotCleared, gathered: &Gathered) -> String {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "../../tests/unit/promotion/steps_tests.rs"]
+mod steps_tests;
