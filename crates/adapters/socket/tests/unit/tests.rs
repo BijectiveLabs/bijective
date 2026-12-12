@@ -206,6 +206,7 @@ async fn connect_and_exchange_frames_over_local_ws() {
     let mut sock = connect(&format!("ws://127.0.0.1:{port}/stream?x=1"), test_limits())
         .await
         .expect("connected");
+    assert!(format!("{sock:?}").contains("Plain"));
     sock.send_text("hello".to_string()).await.expect("send_text");
     assert_eq!(sock.next().await, Inbound::Text("pong-text".into()));
     assert_eq!(sock.next().await, Inbound::Binary(vec![1, 2]));

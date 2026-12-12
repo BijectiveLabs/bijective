@@ -73,6 +73,7 @@ async fn a_venue_that_accepts_deflate_is_read_and_written_compressed() {
     });
     let mut socket = connect(&url, LIMITS).await.expect("connected");
     assert!(socket.is_compressed(), "the venue accepted deflate");
+    assert!(format!("{socket:?}").contains("Compressed"));
     socket.send_text("{\"op\":\"subscribe\"}".into()).await.expect("sent");
     assert_eq!(socket.next().await, Inbound::Text(book));
     assert_eq!(socket.next().await, Inbound::Closed);
