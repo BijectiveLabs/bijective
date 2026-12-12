@@ -160,3 +160,16 @@ All programs are built, released and installed together and carry one version. T
 single host. Programs communicate only through the store, so distribution is a deployment choice.
 No outbound telemetry, no external assets, and the console binds loopback unless given HTTPS with client certificates. See
 [Deployment](deployment.md).
+
+## Domain and crate map
+
+Every crate in the workspace belongs to one architectural area in `scripts/ci/areas.txt`. An engine area (`data`, `control`, `strategy`) may depend only on `core`, `adapters`, and its own area.
+
+| Domain area | Crates and packages | Binaries | Concept page |
+| :--- | :--- | :--- | :--- |
+| `core` | `authority`, `common`, `decision_capture`, `determinism`, `event_store`, `identity`, `lifecycle`, `model`, `secrets_broker`, `serialization` | `bijective`, `bijective-secrets` | [Event sourcing](event_sourcing.md), [Secrets](secrets.md) |
+| `adapters` | `venue`, `adapters/registry`, `adapters/alpaca`, `adapters/bybit`, `adapters/hyperliquid`, `adapters/polymarket`, `adapters/simulated`, `adapters/socket` | `bijective-profile` | [Adapters](adapters.md), [Simulated venue](simulated_venue.md) |
+| `data` | `data_engine`, `archive` | `bijective-data-engine`, `bijective-import`, `bijective-archive`, `bijective-journal` | [Data engine](data_engine.md), [Market archive](market_archive.md) |
+| `control` | `control_engine`, `risk`, `limits` | `bijective-control-engine` | [Control engine](control_engine.md), [Risk and limits](risk_and_limits.md), [Order path](order_path.md) |
+| `strategy` | `strategy_engine`, `sandbox`, `evaluation`, `mcp`, `python/bijective-strategy` | `bijective-strategy-engine`, `bijective-backtest`, `bijective-paper`, `bijective-promote`, `bijective-report` | [Strategy engine](strategy_engine.md), [Strategies](strategies.md), [Evaluation and promotion](evaluation.md) |
+| `operational` | `cli`, `console`, `deployment`, `ordering`, `paper_compare`, `reconciliation`, `venue_assurance`, `python/bijective-attribution`, `python/bijective-detection` | `bijective-console`, `bijective-deploy`, `bijective-operational-host`, `bijective-verify-venue`, `bijective-check-ordering` | [Reconciliation](reconciliation.md), [Execution quality](execution_quality.md), [Observability](observability.md), [Deployment](deployment.md) |
