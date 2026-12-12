@@ -1,4 +1,6 @@
-# <img src="assets/bijective_banner.svg" alt="Bijective" width="100%">
+<img src="assets/bijective_banner.svg" alt="Bijective" width="100%">
+
+# Bijective: Self-Hosted Multi-Asset Algorithmic Trading Platform
 
 <div align="center">
 
