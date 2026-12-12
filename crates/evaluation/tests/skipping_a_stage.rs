@@ -1,5 +1,18 @@
-// SPDX-License-Identifier: Apache-2.0
-// Copyright 2026 Bijective Labs
+// -------------------------------------------------------------------------------------------------
+//  SPDX-License-Identifier: Apache-2.0
+//  Copyright 2026 Bijective Labs
+//  https://bijectivelabs.dev
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//  limitations under the License.
+// -------------------------------------------------------------------------------------------------
 
 //! A promotion that skips a stage does not compile. The expression is handed to
 //! the compiler as text. The positive case runs too, so "does not compile" is not true of everything.
@@ -15,8 +28,10 @@ fn compiles(body: &str) -> (bool, String) {
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("src")).expect("a place to write");
 
-    let here = env!("CARGO_MANIFEST_DIR");
+    let here = env!("CARGO_MANIFEST_DIR").replace('\\', "/");
     let store = format!("{here}/../event_store");
+    let lock = format!("{here}/../../Cargo.lock");
+    std::fs::copy(&lock, dir.join("Cargo.lock")).expect("workspace lockfile");
     std::fs::write(
         dir.join("Cargo.toml"),
         format!(

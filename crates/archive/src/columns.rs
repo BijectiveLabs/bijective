@@ -1,5 +1,18 @@
-// SPDX-License-Identifier: Apache-2.0
-// Copyright 2026 Bijective Labs
+// -------------------------------------------------------------------------------------------------
+//  SPDX-License-Identifier: Apache-2.0
+//  Copyright 2026 Bijective Labs
+//  https://bijectivelabs.dev
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//  limitations under the License.
+// -------------------------------------------------------------------------------------------------
 
 //! Rows to columns and back. The inverse is exact: a row read back equals the row written,
 //! and a column set that cannot be read back into rows is refused with the column named.
@@ -117,7 +130,7 @@ pub fn gap_columns(rows: &[GapRow]) -> Vec<Column> {
 }
 
 /// A column expanded back to one entry per row. `None` where the row holds no value.
-fn expand<T: Clone>(
+pub fn expand<T: Clone>(
     values: &[T],
     defs: Option<&[i16]>,
     rows: usize,
@@ -259,3 +272,7 @@ pub fn gap_rows_from(columns: &[Column]) -> Result<Vec<GapRow>, String> {
         })
         .collect()
 }
+
+#[cfg(test)]
+#[path = "../tests/unit/columns_tests.rs"]
+mod tests;

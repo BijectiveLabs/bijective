@@ -1,4 +1,6 @@
-# <img src="assets/bijective_banner.svg" alt="Bijective" width="100%">
+<img src="assets/bijective_banner.svg" alt="Bijective" width="100%">
+
+<h1 align="center">Self-Hosted Multi-Asset Algorithmic Trading Platform</h1>
 
 <div align="center">
 
@@ -16,14 +18,21 @@
 
 </div>
 
-Trading systems often separate research scripts from live execution, letting strategies drift between backtest and production or reach a venue without an enforced risk check and audit trail.
+<br>
 
-- **One execution path from research to live:** Backtest, paper, and live runs execute the same strategy process through the same Rust order path and write the same event record.
-- **Deterministic risk gate:** Every order requires a clearance minted by six-level risk evaluation, and nodes fail closed on stale inputs or unrecovered limits.
-- **Sandboxed strategies in any language:** Strategies run in isolated Linux cgroup v2 processes over JSON lines, with a Python library provided and no access to venue keys.
-- **Multi-asset, multi-venue architecture:** One core model across crypto spot and perpetuals (Bybit, Hyperliquid), US equities (Alpaca), and prediction markets (Polymarket).
-- **Self-hosted Rust core and append-only record:** Built in Rust with documented binary formats so every decision, fill, and limit check can be replayed and verified offline.
-- **MCP integration for research agents:** `bijective-mcp` connects AI agent clients to the research programs in read-only mode, with no path to submit or modify live orders.
+## Introduction
+
+Bijective is a self-hosted, multi-asset trading platform: crypto spot and perpetuals on centralised
+and decentralised venues, prediction-market outcomes and US equities. It is built so that no
+decision reaches a venue without passing risk evaluation, and every decision can be reconstructed
+afterwards.
+
+The core is written in Rust. Strategies run as separate, sandboxed processes and may be written in
+any language that reads and writes lines of JSON. A Python library is provided. Backtest, paper and
+live run the same strategy program through the same order path and write the same record.
+
+The operator owns the node, the keys, the data and the record. Nothing calls home, and every format
+the node writes is documented, so everything it holds can be read without anything else from us.
 
 <table align="center">
   <tr><th>Branch</th><th>Version</th><th>Build</th></tr>
@@ -54,34 +63,26 @@ command started outside Linux names the fix for that computer.
 - About us: [www.bijectivelabs.dev/about](https://www.bijectivelabs.dev/about)
 - Contact us: [www.bijectivelabs.dev/contact](https://www.bijectivelabs.dev/contact)
 
-## Introduction
+## Why Bijective
 
-Bijective is a self-hosted, multi-asset trading platform: crypto spot and perpetuals on centralised
-and decentralised venues, prediction-market outcomes and US equities. It is built so that no
-decision reaches a venue without passing risk evaluation, and every decision can be reconstructed
-afterwards.
+Most trading software forces a choice between fragile scripting setups and monolithic engines where strategy code shares a process with exchange keys and order execution. Bijective provides institutional trading engine standards alongside process-level capital protection so individuals and firms can run the same strategy from research to production without exposing credentials or bypassing risk.
 
-The core is written in Rust. Strategies run as separate, sandboxed processes and may be written in
-any language that reads and writes lines of JSON. A Python library is provided. Backtest, paper and
-live run the same strategy program through the same order path and write the same record.
-
-The operator owns the node, the keys, the data and the record. Nothing calls home, and every format
-the node writes is documented, so everything it holds can be read without anything else from us.
+- Modular, event-sourced Rust core: Strict dependency direction across `core`, `adapters`, `data`, `control`, and `strategy` crates, backed by an append-only hash-chained event store (`crates/event_store`) and Parquet market archive (`crates/archive`).
+- Research-to-live parity with nanosecond resolution: `backtest`, `paper`, and `live` execute the same strategy process through the same Rust order path using scaled integer arithmetic and a unified clock abstraction.
+- Native multi-asset adapters and order terms: Isolated venue adapters across crypto spot and perpetuals, US equities, and prediction markets supporting time in force, post-only, stop orders, reduce-only, linked orders, price collars, and expiry sweeps.
+- Sandboxed strategies in any language: Strategies run inside Linux namespaces and cgroup v2 memory and PID bounds (`crates/sandbox`) over JSON lines, with a Python library provided and no access to venue keys.
+- Mandatory risk gate and fail-closed recovery: Every order requires a `Clearance` minted by six-level risk evaluation (`bijective-control-engine`), nodes start halted, and uncertain timeouts reconcile against the venue.
+- Read-only MCP for research agents: `bijective-mcp` connects AI agents to backtest and evaluation programs with no route to submit or modify live orders.
 
 ## Status
 
-Early development: version 0.1.3, and interfaces will change before 1.0. Status as of
-2026-11-29, with the evidence for each venue on its [integration page](docs/integrations/index.md).
+Early development: version 0.1.3, and interfaces will change before 1.0. Status as of 2026-12-12.
 
 | Area | State |
 |---|---|
 | Event store, clock, bus, deterministic replay | Built |
 | Risk limits at six scope levels, safe states, order path with mandatory clearance | Built |
 | Order terms: time in force, post-only, stop orders, linked orders, expiry at a time, price collar, flatten | Built (decisions 0009 to 0014) |
-| Bybit adapter | Market data, account read, private streams, submit, cancel and stop orders exercised end to end through a node |
-| Alpaca adapter (US equities) | Market data, session gate, submit, cancel, evidence and stop orders exercised end to end through a node |
-| Hyperliquid adapter | Market data verified against the live venue. Signing, account read, submit, cancel and evidence built, not yet exercised against the venue |
-| Polymarket adapter | Market data verified against the live venue. Signing, submit, cancel and evidence built, not yet exercised against the venue |
 | Simulated venue, paper runs | Built: orders, fills, positions and reconciliation run the live code with no order leaving the node. A paper venue is rebuilt from its record at start (decision 0018) and reconciled once more when the run stops |
 | Backtest | Built: proposals measured against the recorded market and, given a node configuration, placed on simulated venues through the order path (decision 0015, stage 1). The strategy is not yet told of its fills in a backtest (stage 2) |
 | Strategy sandbox, live sessions, promotion stages | Built (Linux, cgroup v2) |
@@ -90,6 +91,22 @@ Early development: version 0.1.3, and interfaces will change before 1.0. Status 
 | Reconciliation, execution cost, failure detection | Reconciliation on a cadence and on venue reports, and an execution cost table against the book at the decision, built. Missing-event evaluation planned |
 | Operator console | Built: one console for every run mode (decision 0017), TLS with client certificates, signed commands, tables and an event stream for programs, OpenMetrics |
 | Deployment kit | Built: release artefact and systemd units verified, container composition from the same manifest, a paper node in containers drilled on every change. The release workflow publishes the artefact and the node image from a version tag |
+
+## Venues
+
+Integration status as of 2026-12-12. Full adapter details and venue documentation references live on the [integrations page](docs/integrations/index.md).
+
+| Venue | Status |
+| :--- | :--- |
+| [Bybit](docs/integrations/bybit.md) | ![Stable](https://img.shields.io/badge/Stable-0e8a5f?style=flat-square) |
+| [Alpaca](docs/integrations/alpaca.md) | ![Stable](https://img.shields.io/badge/Stable-0e8a5f?style=flat-square) |
+| [Hyperliquid](docs/integrations/hyperliquid.md) | ![Beta](https://img.shields.io/badge/Beta-d97706?style=flat-square) |
+| [Polymarket](docs/integrations/polymarket.md) | ![Beta](https://img.shields.io/badge/Beta-d97706?style=flat-square) |
+| Binance | ![In development](https://img.shields.io/badge/In%20development-4b5563?style=flat-square) |
+| OKX | ![In development](https://img.shields.io/badge/In%20development-4b5563?style=flat-square) |
+| Bitget | ![In development](https://img.shields.io/badge/In%20development-4b5563?style=flat-square) |
+| Kalshi | ![In development](https://img.shields.io/badge/In%20development-4b5563?style=flat-square) |
+| Interactive Brokers | ![In development](https://img.shields.io/badge/In%20development-4b5563?style=flat-square) |
 
 ## Design commitments
 

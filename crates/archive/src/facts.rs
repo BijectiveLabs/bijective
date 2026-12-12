@@ -1,5 +1,18 @@
-// SPDX-License-Identifier: Apache-2.0
-// Copyright 2026 Bijective Labs
+// -------------------------------------------------------------------------------------------------
+//  SPDX-License-Identifier: Apache-2.0
+//  Copyright 2026 Bijective Labs
+//  https://bijectivelabs.dev
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//  limitations under the License.
+// -------------------------------------------------------------------------------------------------
 
 //! The facts table: every market record that is not a book, one row each.
 //!
@@ -43,7 +56,7 @@ pub enum FactSide {
     Sell,
 }
 
-const KINDS: [(&str, FactKind); 8] = [
+pub const KINDS: [(&str, FactKind); 8] = [
     ("trade", FactKind::Trade),
     ("liquidation", FactKind::Liquidation),
     ("funding", FactKind::Funding),
@@ -54,18 +67,18 @@ const KINDS: [(&str, FactKind); 8] = [
     ("resolution", FactKind::Resolution),
 ];
 
-const SIDES: [(&str, FactSide); 4] = [
+pub const SIDES: [(&str, FactSide); 4] = [
     ("buyer", FactSide::Buyer),
     ("seller", FactSide::Seller),
     ("buy", FactSide::Buy),
     ("sell", FactSide::Sell),
 ];
 
-fn name_of<T: PartialEq + Copy>(table: &[(&'static str, T)], value: T) -> &'static str {
+pub fn name_of<T: PartialEq + Copy>(table: &[(&'static str, T)], value: T) -> &'static str {
     table.iter().find(|(_, v)| *v == value).map_or("", |(n, _)| n)
 }
 
-fn value_of<T: Copy>(table: &[(&str, T)], name: &str, column: &str) -> Result<T, String> {
+pub fn value_of<T: Copy>(table: &[(&str, T)], name: &str, column: &str) -> Result<T, String> {
     table
         .iter()
         .find(|(n, _)| *n == name)

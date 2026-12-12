@@ -1,5 +1,18 @@
-// SPDX-License-Identifier: Apache-2.0
-// Copyright 2026 Bijective Labs
+// -------------------------------------------------------------------------------------------------
+//  SPDX-License-Identifier: Apache-2.0
+//  Copyright 2026 Bijective Labs
+//  https://bijectivelabs.dev
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//  limitations under the License.
+// -------------------------------------------------------------------------------------------------
 
 //! The websocket every venue adapter connects through. TLS is verified against the host's roots,
 //! and the client offers permessage-deflate (RFC 7692): a venue that accepts it sends a fraction
@@ -105,7 +118,17 @@ enum Stream {
     Compressed(Box<CompressedWebSocketStream<Transport>>),
 }
 
+impl core::fmt::Debug for Stream {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            Self::Plain(_) => f.debug_tuple("Plain").finish(),
+            Self::Compressed(_) => f.debug_tuple("Compressed").finish(),
+        }
+    }
+}
+
 /// One open connection.
+#[derive(Debug)]
 pub struct Socket {
     stream: Stream,
 }
@@ -245,7 +268,10 @@ impl Target {
             "ws" => false,
             other => return Err(SocketError::Address(format!("{other} is not ws or wss"))),
         };
-        let host = parsed.host_str().ok_or_else(|| SocketError::Address("no host".into()))?;
+        let host = parsed
+            .host_str()
+            .filter(|h| !h.is_empty())
+            .ok_or_else(|| SocketError::Address("no host".into()))?;
         let port = parsed.port_or_known_default().unwrap_or(if secure { 443 } else { 80 });
         let authority = match parsed.port() {
             Some(port) => format!("{host}:{port}"),
