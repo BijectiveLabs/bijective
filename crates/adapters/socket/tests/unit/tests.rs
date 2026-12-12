@@ -174,3 +174,76 @@ async fn tls_config_caches_result() {
     let cfg2 = tls_config().expect("second config");
     assert!(Arc::ptr_eq(&cfg1, &cfg2), "tls_config should cache the result");
 }
+
+#[tokio::test]
+async fn connect_and_exchange_frames_over_local_ws() {
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.expect("bind");
+    let port = listener.local_addr().unwrap().port();
+    let server = tokio::spawn(async move {
+        let (mut stream, _) = listener.accept().await.expect("accept");
+        let mut buf = [0u8; 2048];
+        let n = stream.read(&mut buf).await.expect("read req");
+        let req = String::from_utf8_lossy(&buf[..n]);
+        let key = req
+            .lines()
+            .find_map(|l| {
+                l.strip_prefix("Sec-WebSocket-Key:")
+                    .or_else(|| l.strip_prefix("sec-websocket-key:"))
+            })
+            .map(str::trim)
+            .expect("ws key");
+        let accept = sockudo_ws::handshake::generate_accept_key(key);
+        let answer = sockudo_ws::handshake::build_response(&accept, None, None);
+        stream.write_all(&answer).await.expect("write resp");
+        let mut ws = WebSocketStream::server(stream, Config::default());
+        let msg = ws.next().await.expect("frame").expect("ok");
+        assert!(matches!(msg, Message::Text(_)));
+        ws.send(Message::Text(Bytes::from_static(b"pong-text"))).await.expect("send text");
+        ws.send(Message::Binary(Bytes::from_static(b"\x01\x02"))).await.expect("send bin");
+        let _ = ws.close(1000, "").await;
+    });
+
+    let mut sock = connect(&format!("ws://127.0.0.1:{port}/stream?x=1"), test_limits())
+        .await
+        .expect("connected");
+    sock.send_text("hello".to_string()).await.expect("send_text");
+    assert_eq!(sock.next().await, Inbound::Text("pong-text".into()));
+    assert_eq!(sock.next().await, Inbound::Binary(vec![1, 2]));
+    sock.send_ping().await.ok();
+    sock.close().await;
+    let _ = server.await;
+}
+
+#[tokio::test]
+async fn upgrade_rejects_early_close_and_bad_accept_key() {
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.expect("bind");
+    let port = listener.local_addr().unwrap().port();
+    let server = tokio::spawn(async move {
+        let (stream, _) = listener.accept().await.expect("accept");
+        drop(stream);
+        let (mut stream2, _) = listener.accept().await.expect("accept2");
+        let mut buf = [0u8; 1024];
+        let _ = stream2.read(&mut buf).await;
+        let resp = "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: invalid\r\n\r\n";
+        let _ = stream2.write_all(resp.as_bytes()).await;
+    });
+
+    let err1 = connect(&format!("ws://127.0.0.1:{port}/"), test_limits())
+        .await
+        .expect_err("closed during upgrade");
+    assert!(matches!(err1, SocketError::Handshake(_)));
+
+    let err2 = connect(&format!("ws://127.0.0.1:{port}/"), test_limits())
+        .await
+        .expect_err("bad accept key");
+    assert!(matches!(err2, SocketError::Handshake(_)));
+    let _ = server.await;
+}
+
+#[test]
+fn target_parse_handles_empty_host_and_query_paths() {
+    assert!(matches!(Target::parse("ws://:8080/path"), Err(SocketError::Address(_))));
+    let t = Target::parse("ws://example.com:8080/ws?a=1").expect("parsed");
+    assert_eq!(t.authority, "example.com:8080");
+    assert_eq!(t.resource, "/ws?a=1");
+}

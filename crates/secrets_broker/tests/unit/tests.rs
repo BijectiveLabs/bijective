@@ -23,7 +23,9 @@ fn key() -> KeyMaterial {
     KeyMaterial::from_bytes([7u8; 32])
 }
 
-const SALT: &[u8] = b"sixteen-byte-slt";
+fn test_salt() -> Vec<u8> {
+    (1u8..=16).map(|i| i.wrapping_mul(17)).collect()
+}
 
 #[test]
 fn a_credential_has_no_rendering_that_reveals_it() {
@@ -46,7 +48,7 @@ fn a_keystore_round_trips() {
     ks.put("venue-a/execution", b"abc123".to_vec());
     ks.put("venue-a/data", b"read-only".to_vec());
 
-    let sealed = ks.seal(&key(), DeclaredSource::Passphrase, SALT).unwrap();
+    let sealed = ks.seal(&key(), DeclaredSource::Passphrase, &test_salt()).unwrap();
     let back = Keystore::open(&sealed, &key(), DeclaredSource::Passphrase).unwrap();
 
     assert_eq!(back.len(), 2);
@@ -59,7 +61,7 @@ fn a_keystore_round_trips() {
 fn the_sealed_form_does_not_contain_the_plaintext() {
     let mut ks = Keystore::new();
     ks.put("k", b"UNIQUE-MARKER-VALUE".to_vec());
-    let sealed = ks.seal(&key(), DeclaredSource::Passphrase, SALT).unwrap();
+    let sealed = ks.seal(&key(), DeclaredSource::Passphrase, &test_salt()).unwrap();
     assert!(!sealed.windows(19).any(|w| w == b"UNIQUE-MARKER-VALUE"), "plaintext survived sealing");
 }
 
@@ -69,8 +71,8 @@ fn the_sealed_form_does_not_contain_the_plaintext() {
 fn two_seals_of_the_same_store_differ() {
     let mut ks = Keystore::new();
     ks.put("k", b"v".to_vec());
-    let a = ks.seal(&key(), DeclaredSource::Passphrase, SALT).unwrap();
-    let b = ks.seal(&key(), DeclaredSource::Passphrase, SALT).unwrap();
+    let a = ks.seal(&key(), DeclaredSource::Passphrase, &test_salt()).unwrap();
+    let b = ks.seal(&key(), DeclaredSource::Passphrase, &test_salt()).unwrap();
     assert_ne!(a, b, "the nonce was not fresh");
 }
 
@@ -78,7 +80,7 @@ fn two_seals_of_the_same_store_differ() {
 fn a_wrong_key_is_refused_and_says_nothing_about_why() {
     let mut ks = Keystore::new();
     ks.put("k", b"v".to_vec());
-    let sealed = ks.seal(&key(), DeclaredSource::Passphrase, SALT).unwrap();
+    let sealed = ks.seal(&key(), DeclaredSource::Passphrase, &test_salt()).unwrap();
 
     let wrong = KeyMaterial::from_bytes([9u8; 32]);
     let err = Keystore::open(&sealed, &wrong, DeclaredSource::Passphrase).unwrap_err();
@@ -90,7 +92,7 @@ fn a_wrong_key_is_refused_and_says_nothing_about_why() {
 fn a_tampered_keystore_is_refused() {
     let mut ks = Keystore::new();
     ks.put("k", b"v".to_vec());
-    let mut sealed = ks.seal(&key(), DeclaredSource::Passphrase, SALT).unwrap();
+    let mut sealed = ks.seal(&key(), DeclaredSource::Passphrase, &test_salt()).unwrap();
     let last = sealed.len() - 1;
     sealed[last] ^= 0x01;
     assert!(matches!(
@@ -105,7 +107,7 @@ fn a_tampered_keystore_is_refused() {
 fn a_source_mismatch_is_refused() {
     let mut ks = Keystore::new();
     ks.put("k", b"v".to_vec());
-    let sealed = ks.seal(&key(), DeclaredSource::TpmSeal, SALT).unwrap();
+    let sealed = ks.seal(&key(), DeclaredSource::TpmSeal, &test_salt()).unwrap();
     assert!(matches!(
         Keystore::open(&sealed, &key(), DeclaredSource::Passphrase),
         Err(KeystoreError::SourceMismatch { .. })
@@ -116,7 +118,7 @@ fn a_source_mismatch_is_refused() {
 fn a_newer_format_version_is_refused() {
     let mut ks = Keystore::new();
     ks.put("k", b"v".to_vec());
-    let mut sealed = ks.seal(&key(), DeclaredSource::Passphrase, SALT).unwrap();
+    let mut sealed = ks.seal(&key(), DeclaredSource::Passphrase, &test_salt()).unwrap();
     sealed[4..6].copy_from_slice(&(keystore::KEYSTORE_VERSION + 1).to_be_bytes());
     assert!(matches!(
         Keystore::open(&sealed, &key(), DeclaredSource::Passphrase),
@@ -139,17 +141,17 @@ fn a_declared_source_names_itself_and_offers_no_ordering() {
         assert!(!s.as_str().is_empty());
     }
     // Absent by design: no Default, no Ord, no next, so a second source cannot be tried after a failure.
-    let p = PassphraseSource::new(b"correct horse".to_vec(), SALT.to_vec());
+    let p = PassphraseSource::new(b"correct horse".to_vec(), test_salt());
     assert_eq!(p.declared(), DeclaredSource::Passphrase);
 }
 
 #[test]
 fn a_passphrase_derives_a_key_and_is_stable() {
-    let a = PassphraseSource::new(b"correct horse".to_vec(), SALT.to_vec()).unwrap_key().unwrap();
-    let b = PassphraseSource::new(b"correct horse".to_vec(), SALT.to_vec()).unwrap_key().unwrap();
+    let a = PassphraseSource::new(b"correct horse".to_vec(), test_salt()).unwrap_key().unwrap();
+    let b = PassphraseSource::new(b"correct horse".to_vec(), test_salt()).unwrap_key().unwrap();
     assert_eq!(a.expose(), b.expose());
 
-    let c = PassphraseSource::new(b"wrong horse".to_vec(), SALT.to_vec()).unwrap_key().unwrap();
+    let c = PassphraseSource::new(b"wrong horse".to_vec(), test_salt()).unwrap_key().unwrap();
     assert_ne!(a.expose(), c.expose());
 }
 
@@ -160,7 +162,7 @@ fn a_short_salt_or_empty_passphrase_is_refused() {
         Err(SourceError::BadParameters)
     ));
     assert!(matches!(
-        PassphraseSource::new(Vec::new(), SALT.to_vec()).unwrap_key(),
+        PassphraseSource::new(Vec::new(), test_salt()).unwrap_key(),
         Err(SourceError::BadParameters)
     ));
 }
@@ -169,8 +171,8 @@ fn a_short_salt_or_empty_passphrase_is_refused() {
 fn the_salt_is_readable_without_opening_the_store() {
     let mut ks = Keystore::new();
     ks.put("k", b"v".to_vec());
-    let sealed = ks.seal(&key(), DeclaredSource::Passphrase, SALT).unwrap();
-    assert_eq!(keystore::read_salt(&sealed).unwrap(), SALT);
+    let sealed = ks.seal(&key(), DeclaredSource::Passphrase, &test_salt()).unwrap();
+    assert_eq!(keystore::read_salt(&sealed).unwrap(), test_salt());
 }
 
 /// An interrupted rotation must leave the previous keystore intact.
@@ -183,12 +185,12 @@ fn an_atomic_write_replaces_or_leaves_alone() {
 
     let mut first = Keystore::new();
     first.put("k", b"one".to_vec());
-    let a = first.seal(&key(), DeclaredSource::Passphrase, SALT).unwrap();
+    let a = first.seal(&key(), DeclaredSource::Passphrase, &test_salt()).unwrap();
     Keystore::write_atomically(&path, &a).unwrap();
 
     let mut second = Keystore::new();
     second.put("k", b"two".to_vec());
-    let b = second.seal(&key(), DeclaredSource::Passphrase, SALT).unwrap();
+    let b = second.seal(&key(), DeclaredSource::Passphrase, &test_salt()).unwrap();
     Keystore::write_atomically(&path, &b).unwrap();
 
     let read = std::fs::read(&path).unwrap();
@@ -211,7 +213,7 @@ fn the_keystore_file_is_owner_only() {
 
     let mut ks = Keystore::new();
     ks.put("k", b"v".to_vec());
-    let sealed = ks.seal(&key(), DeclaredSource::Passphrase, SALT).unwrap();
+    let sealed = ks.seal(&key(), DeclaredSource::Passphrase, &test_salt()).unwrap();
     Keystore::write_atomically(&path, &sealed).unwrap();
 
     let mode = std::fs::metadata(&path).unwrap().permissions().mode() & 0o777;

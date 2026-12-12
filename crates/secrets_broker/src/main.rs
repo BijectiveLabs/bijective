@@ -105,11 +105,16 @@ fn read_line(stdin: &mut impl BufRead, what: &str) -> Result<Vec<u8>, String> {
 /// Sixteen bytes from the operating system's own generator.
 /// `/dev/urandom` rather than a crate: a salt only has to be unique, not secret.
 fn fresh_salt() -> Result<Vec<u8>, String> {
-    let mut file = std::fs::File::open("/dev/urandom")
+    let file = std::fs::File::open("/dev/urandom")
         .map_err(|e| format!("no system randomness available: {e}"))?;
-    let mut salt = vec![0u8; SALT_LEN];
-    file.read_exact(&mut salt).map_err(|e| format!("could not read randomness: {e}"))?;
-    Ok(salt)
+    let mut buf = Vec::with_capacity(SALT_LEN);
+    file.take(SALT_LEN as u64)
+        .read_to_end(&mut buf)
+        .map_err(|e| format!("could not read randomness: {e}"))?;
+    if buf.len() != SALT_LEN {
+        return Err("short read from system randomness".to_string());
+    }
+    Ok(buf)
 }
 
 /// The key, its declared source and the salt it is sealed with. A passphrase is read here. The
@@ -135,7 +140,7 @@ fn key_for(
             let key = source
                 .unwrap_key()
                 .map_err(|e| format!("could not read the init credential: {e}"))?;
-            Ok((key, DeclaredSource::InitCredential, vec![0u8; SALT_LEN]))
+            Ok((key, DeclaredSource::InitCredential, fresh_salt()?))
         }
     }
 }

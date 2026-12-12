@@ -48,8 +48,23 @@ fn main() -> std::process::ExitCode {
         store.put(name, value.as_bytes().to_vec());
     }
 
-    // The salt is recorded though this source does not use it: a header that varied by source would force readers to branch.
-    let salt = [0u8; 16];
+    let salt = {
+        use std::io::Read as _;
+        let Ok(file) = std::fs::File::open("/dev/urandom") else {
+            eprintln!("no system randomness available");
+            return std::process::ExitCode::FAILURE;
+        };
+        let mut buf = Vec::with_capacity(16);
+        if let Err(e) = file.take(16).read_to_end(&mut buf) {
+            eprintln!("could not read randomness: {e}");
+            return std::process::ExitCode::FAILURE;
+        }
+        if buf.len() != 16 {
+            eprintln!("short read from system randomness");
+            return std::process::ExitCode::FAILURE;
+        }
+        buf
+    };
     match store.seal(&key, DeclaredSource::InitCredential, &salt) {
         Ok(bytes) => match std::fs::write(&out, bytes) {
             Ok(()) => {
