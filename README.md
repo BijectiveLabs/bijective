@@ -92,15 +92,15 @@ Integration status as of 2026-12-12. Full adapter details and venue documentatio
 
 | Venue | Status |
 | :--- | :--- |
-| [Bybit](docs/integrations/bybit.md) | Stable |
-| [Alpaca](docs/integrations/alpaca.md) | Stable |
-| [Hyperliquid](docs/integrations/hyperliquid.md) | Beta |
-| [Polymarket](docs/integrations/polymarket.md) | Beta |
-| Binance | In development |
-| OKX | In development |
-| Bitget | In development |
-| Kalshi | In development |
-| Interactive Brokers | In development |
+| [Bybit](docs/integrations/bybit.md) | ![Stable](https://img.shields.io/badge/Stable-0e8a5f?style=flat-square) |
+| [Alpaca](docs/integrations/alpaca.md) | ![Stable](https://img.shields.io/badge/Stable-0e8a5f?style=flat-square) |
+| [Hyperliquid](docs/integrations/hyperliquid.md) | ![Beta](https://img.shields.io/badge/Beta-d97706?style=flat-square) |
+| [Polymarket](docs/integrations/polymarket.md) | ![Beta](https://img.shields.io/badge/Beta-d97706?style=flat-square) |
+| Binance | ![In development](https://img.shields.io/badge/In%20development-4b5563?style=flat-square) |
+| OKX | ![In development](https://img.shields.io/badge/In%20development-4b5563?style=flat-square) |
+| Bitget | ![In development](https://img.shields.io/badge/In%20development-4b5563?style=flat-square) |
+| Kalshi | ![In development](https://img.shields.io/badge/In%20development-4b5563?style=flat-square) |
+| Interactive Brokers | ![In development](https://img.shields.io/badge/In%20development-4b5563?style=flat-square) |
 
 ## Design commitments
 
