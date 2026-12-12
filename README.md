@@ -1,6 +1,6 @@
 <img src="assets/bijective_banner.svg" alt="Bijective" width="100%">
 
-# Bijective: Self-Hosted Multi-Asset Algorithmic Trading Platform
+<h1 align="center">Self-Hosted Multi-Asset Algorithmic Trading Platform</h1>
 
 <div align="center">
 
@@ -17,6 +17,8 @@
 [![Insight](https://img.shields.io/badge/INSIGHT-7c3aed?style=for-the-badge)](https://www.bijectivelabs.dev/insights)
 
 </div>
+
+<br>
 
 ## Introduction
 
