@@ -16,14 +16,16 @@
 
 </div>
 
-Trading systems often separate research scripts from live execution, letting strategies drift between backtest and production or reach a venue without an enforced risk check and audit trail.
+## Why Bijective
 
-- **One execution path from research to live:** Backtest, paper, and live runs execute the same strategy process through the same Rust order path and write the same event record.
-- **Deterministic risk gate:** Every order requires a clearance minted by six-level risk evaluation, and nodes fail closed on stale inputs or unrecovered limits.
-- **Sandboxed strategies in any language:** Strategies run in isolated Linux cgroup v2 processes over JSON lines, with a Python library provided and no access to venue keys.
-- **Multi-asset, multi-venue architecture:** One core model across crypto spot and perpetuals (Bybit, Hyperliquid), US equities (Alpaca), and prediction markets (Polymarket).
-- **Self-hosted Rust core and append-only record:** Built in Rust with documented binary formats so every decision, fill, and limit check can be replayed and verified offline.
-- **MCP integration for research agents:** `bijective-mcp` connects AI agent clients to the research programs in read-only mode, with no path to submit or modify live orders.
+Most trading software forces a choice between fragile scripting setups and monolithic engines where strategy code shares a process with exchange keys and order execution. Bijective provides institutional trading engine standards alongside process-level capital protection so individuals and firms can run the same strategy from research to production without exposing credentials or bypassing risk.
+
+- Modular, event-sourced Rust core: Strict dependency direction across `core`, `adapters`, `data`, `control`, and `strategy` crates, backed by an append-only hash-chained event store (`crates/event_store`) and Parquet market archive (`crates/archive`).
+- Research-to-live parity with nanosecond resolution: `backtest`, `paper`, and `live` execute the same strategy process through the same Rust order path using scaled integer arithmetic and a unified clock abstraction.
+- Native multi-asset adapters and order terms: Isolated venue adapters across crypto spot and perpetuals, US equities, and prediction markets supporting time in force, post-only, stop orders, reduce-only, linked orders, price collars, and expiry sweeps.
+- Sandboxed strategies in any language: Strategies run inside Linux namespaces and cgroup v2 memory and PID bounds (`crates/sandbox`) over JSON lines, with a Python library provided and no access to venue keys.
+- Mandatory risk gate and fail-closed recovery: Every order requires a `Clearance` minted by six-level risk evaluation (`bijective-control-engine`), nodes start halted, and uncertain timeouts reconcile against the venue.
+- Read-only MCP for research agents: `bijective-mcp` connects AI agents to backtest and evaluation programs with no route to submit or modify live orders.
 
 <table align="center">
   <tr><th>Branch</th><th>Version</th><th>Build</th></tr>
