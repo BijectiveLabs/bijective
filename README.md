@@ -94,8 +94,8 @@ Integration status as of 2026-12-12. Full adapter details and venue documentatio
 | :--- | :--- |
 | [Bybit](docs/integrations/bybit.md) | Stable |
 | [Alpaca](docs/integrations/alpaca.md) | Stable |
-| [Hyperliquid](docs/integrations/hyperliquid.md) | In development |
-| [Polymarket](docs/integrations/polymarket.md) | In development |
+| [Hyperliquid](docs/integrations/hyperliquid.md) | Beta |
+| [Polymarket](docs/integrations/polymarket.md) | Beta |
 | Binance | In development |
 | OKX | In development |
 | Bitget | In development |

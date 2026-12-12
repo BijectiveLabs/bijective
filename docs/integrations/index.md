@@ -6,8 +6,8 @@ The target venue portfolio covers crypto, prediction markets, and US equities ([
 | :--- | :--- |
 | [Bybit](bybit.md) | Stable |
 | [Alpaca](alpaca.md) | Stable |
-| [Hyperliquid](hyperliquid.md) | In development |
-| [Polymarket](polymarket.md) | In development |
+| [Hyperliquid](hyperliquid.md) | Beta |
+| [Polymarket](polymarket.md) | Beta |
 | Binance | In development |
 | OKX | In development |
 | Bitget | In development |
