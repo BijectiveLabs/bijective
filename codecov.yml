@@ -1,0 +1,23 @@
+# Codecov configuration (CLAUDE.md 6.6, CEO decision 2026-12-12).
+# Prioritize patch coverage (>= 80%) and critical library paths over chasing 100% total coverage.
+# Binary entrypoints are verified by end-to-end drills under scripts/verify/.
+
+coverage:
+  precision: 2
+  round: down
+  status:
+    project:
+      default:
+        target: auto
+        threshold: 1%
+        informational: true
+    patch:
+      default:
+        target: 80%
+        threshold: 5%
+
+ignore:
+  - "**/src/bin/**"
+  - "**/src/main.rs"
+  - "**/examples/**"
+  - "**/tests/**"

@@ -175,7 +175,7 @@ lower case with every other character a dash. `/api/panels` lists them.
 ### Detections
 
 A detection is what a detector concluded about one subject: a venue answering slower than it did,
-fills reaching the node late, rejections bunching. The platform's open core runs no calibrated
+fills reaching the node late, rejections bunching. The platform runs no calibrated
 detector. It defines the format, reads the detections stream of its run mode (below), and shows it on the
 detections page (open conclusions, and the conclusions as written) and on the strip (`detections`,
 at alarm while any conclusion at alarm stands). Any program may write the stream, an operator's
@@ -206,7 +206,7 @@ Each entry is one JSON object:
 ### Strategy performance
 
 What a desk's strategy came to on one instrument: its fills, position, realized and unrealized
-profit and loss, fees, net, drawdown, arrival cost and markouts. The open core computes none of
+profit and loss, fees, net, drawdown, arrival cost and markouts. The platform computes none of
 it. It defines the format, reads the performance stream of its run mode, and shows the newest
 entry per subject and the entries as written on the strategies page. Any program may write the
 stream, an operator's own as well as a vendor's, and is shown the same way.

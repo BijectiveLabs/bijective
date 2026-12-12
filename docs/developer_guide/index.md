@@ -1,6 +1,7 @@
 # Developer Guide
 
 - [Environment setup](environment_setup.md): toolchains, building, and running the drills on Linux.
+- [Benchmarking](benchmarking.md): measuring arrival rates, backpressure, exchange cost, and recording baselines.
 - [Quality gates](ci_gates.md): the checks every change passes before it merges.
 
 How to propose a change is described in [CONTRIBUTING.md](../../CONTRIBUTING.md).

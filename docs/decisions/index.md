@@ -1,7 +1,9 @@
 # Decision records
 
 A decision that changes what the platform measures, records or refuses is written here before
-the code that carries it out.
+the code that carries it out. Decisions that trade off throughput, latency, durability, or sizing
+record their measured baselines under [BENCHMARKING.md](../../BENCHMARKING.md) and the
+[Benchmarking guide](../developer_guide/benchmarking.md).
 
 | Record | Decision |
 |---|---|

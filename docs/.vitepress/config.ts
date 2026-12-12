@@ -120,10 +120,7 @@ export default defineConfig({
     logo: { light: '/bijective_docs_logo_black.svg', dark: '/bijective_docs_logo.svg', alt: 'BIJECTIVE' },
     siteTitle: false,
     search: { provider: 'local' },
-    socialLinks: [{ icon: 'github', link: repo }],
     nav: [
-      { text: 'Platform', link: '/' },
-      { text: 'Releases', link: `${repo}/releases` },
       { text: 'Bijective Labs', link: 'https://www.bijectivelabs.dev/bijective' }
     ],
     sidebar: sidebar(),

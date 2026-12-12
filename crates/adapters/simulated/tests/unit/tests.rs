@@ -1,5 +1,18 @@
-// SPDX-License-Identifier: Apache-2.0
-// Copyright 2026 Bijective Labs
+// -------------------------------------------------------------------------------------------------
+//  SPDX-License-Identifier: Apache-2.0
+//  Copyright 2026 Bijective Labs
+//  https://bijectivelabs.dev
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//  limitations under the License.
+// -------------------------------------------------------------------------------------------------
 
 //! The matching rules, each shown by the market that triggers it, and the parity that the venue's
 //! evidence reconciles with a platform ledger built from the fills it reported.
@@ -16,7 +29,7 @@ use bijective_venue::contract::conformance::{CheckOutcome, check_execution};
 use bijective_venue::normalise::{Rejection, VenueOutcome};
 use bijective_venue::profile::{CapabilityDeclaration, VenueProfile};
 
-use crate::{Engine, FillModel, LatencyModel, SimulatedVenue, SimulationModel};
+use crate::{Account, Engine, FeeRates, FillModel, LatencyModel, SimulatedVenue, SimulationModel};
 
 fn declaration() -> CapabilityDeclaration {
     let profile = r#"{
@@ -481,4 +494,50 @@ fn a_venue_restored_from_its_record_continues_as_it_was() {
     let ids: Vec<&str> =
         again.ledger().orders().filter_map(|o| o.venue_order_id.as_deref()).collect();
     assert!(ids.contains(&"sim-4"), "a new order follows the restored identifiers: {ids:?}");
+}
+
+#[test]
+fn simulated_venue_new_creates_instance() {
+    let venue = SimulatedVenue::new(declaration(), model(FillModel::TradeThrough, 0));
+    assert!(venue.engine().ledger().orders().next().is_none());
+}
+
+#[test]
+fn simulated_venue_with_account_creates_instance() {
+    let account = Account::new(
+        [("usdt".to_string(), 1_000_000)].into_iter().collect(),
+        FeeRates { taker_bps_scaled: Some(1_000_000_000), maker_bps_scaled: None },
+    );
+    let venue =
+        SimulatedVenue::with_account(declaration(), model(FillModel::TradeThrough, 0), account);
+    assert!(venue.engine().ledger().orders().next().is_none());
+}
+
+#[test]
+fn engine_accessors_return_engine() {
+    let mut venue = SimulatedVenue::new(declaration(), model(FillModel::TradeThrough, 0));
+    let engine_ptr = venue.engine() as *const Engine;
+    let engine_mut_ptr = venue.engine_mut() as *const Engine;
+    assert_eq!(engine_ptr, engine_mut_ptr);
+}
+
+#[test]
+fn account_now_returns_snapshot_with_positions() {
+    let mut venue = SimulatedVenue::new(declaration(), model(FillModel::TradeThrough, 0));
+    venue.engine_mut().on_record(&book(1));
+    venue.engine_mut().submit(&declaration(), &order("a", Side::Buy, 8, Some(1_010)), 2);
+    venue.engine_mut().settle(2);
+
+    let account = venue.account_now(3).expect("account");
+    assert_eq!(account.positions.len(), 1);
+    assert_eq!(account.positions[0].instrument, VenueSymbol::new("AAA"));
+    assert_eq!(account.positions[0].quantity_scaled, 8);
+    assert_eq!(account.positions[0].entry_price_scaled, 1_003);
+}
+
+#[test]
+fn account_now_with_no_positions_returns_empty() {
+    let venue = SimulatedVenue::new(declaration(), model(FillModel::TradeThrough, 0));
+    let account = venue.account_now(0).expect("account");
+    assert!(account.positions.is_empty());
 }
