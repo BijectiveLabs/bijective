@@ -70,18 +70,13 @@ the node writes is documented, so everything it holds can be read without anythi
 
 ## Status
 
-Early development: version 0.1.3, and interfaces will change before 1.0. Status as of
-2026-11-29, with the evidence for each venue on its [integration page](docs/integrations/index.md).
+Early development: version 0.1.3, and interfaces will change before 1.0. Status as of 2026-12-12.
 
 | Area | State |
 |---|---|
 | Event store, clock, bus, deterministic replay | Built |
 | Risk limits at six scope levels, safe states, order path with mandatory clearance | Built |
 | Order terms: time in force, post-only, stop orders, linked orders, expiry at a time, price collar, flatten | Built (decisions 0009 to 0014) |
-| Bybit adapter | Market data, account read, private streams, submit, cancel and stop orders exercised end to end through a node |
-| Alpaca adapter (US equities) | Market data, session gate, submit, cancel, evidence and stop orders exercised end to end through a node |
-| Hyperliquid adapter | Market data verified against the live venue. Signing, account read, submit, cancel and evidence built, not yet exercised against the venue |
-| Polymarket adapter | Market data verified against the live venue. Signing, submit, cancel and evidence built, not yet exercised against the venue |
 | Simulated venue, paper runs | Built: orders, fills, positions and reconciliation run the live code with no order leaving the node. A paper venue is rebuilt from its record at start (decision 0018) and reconciled once more when the run stops |
 | Backtest | Built: proposals measured against the recorded market and, given a node configuration, placed on simulated venues through the order path (decision 0015, stage 1). The strategy is not yet told of its fills in a backtest (stage 2) |
 | Strategy sandbox, live sessions, promotion stages | Built (Linux, cgroup v2) |
@@ -90,6 +85,22 @@ Early development: version 0.1.3, and interfaces will change before 1.0. Status 
 | Reconciliation, execution cost, failure detection | Reconciliation on a cadence and on venue reports, and an execution cost table against the book at the decision, built. Missing-event evaluation planned |
 | Operator console | Built: one console for every run mode (decision 0017), TLS with client certificates, signed commands, tables and an event stream for programs, OpenMetrics |
 | Deployment kit | Built: release artefact and systemd units verified, container composition from the same manifest, a paper node in containers drilled on every change. The release workflow publishes the artefact and the node image from a version tag |
+
+## Venues
+
+Integration status as of 2026-12-12. Full adapter details and venue documentation references live on the [integrations page](docs/integrations/index.md).
+
+| Venue | Status |
+| :--- | :--- |
+| [Bybit](docs/integrations/bybit.md) | Stable |
+| [Alpaca](docs/integrations/alpaca.md) | Stable |
+| [Hyperliquid](docs/integrations/hyperliquid.md) | In development |
+| [Polymarket](docs/integrations/polymarket.md) | In development |
+| Binance | In development |
+| OKX | In development |
+| Bitget | In development |
+| Kalshi | In development |
+| Interactive Brokers | In development |
 
 ## Design commitments
 
