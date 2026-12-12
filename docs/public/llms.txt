@@ -6,7 +6,7 @@
 - Product page: https://www.bijectivelabs.dev/bijective
 - Documentation: https://docs.bijectivelabs.dev/bijective/
 - Python strategy SDK: https://pypi.org/project/bijective-strategy/
-- License: Apache-2.0 (latest release: v0.1.3)
+- License: Apache-2.0 (latest release: v0.1.4)
 
 ## Documentation
 

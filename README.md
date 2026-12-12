@@ -38,7 +38,7 @@ the node writes is documented, so everything it holds can be read without anythi
   <tr><th>Branch</th><th>Version</th><th>Build</th></tr>
   <tr>
     <td><code>master</code></td>
-    <td>0.1.3, the latest release</td>
+    <td>0.1.4, the latest release</td>
     <td><a href="https://github.com/BijectiveLabs/bijective/actions/workflows/ci.yml"><img src="https://github.com/BijectiveLabs/bijective/actions/workflows/ci.yml/badge.svg?branch=master" alt="build"></a></td>
   </tr>
   <tr>
@@ -76,7 +76,7 @@ Most trading software forces a choice between fragile scripting setups and monol
 
 ## Status
 
-Early development: version 0.1.3, and interfaces will change before 1.0. Status as of 2026-12-12.
+Early development: version 0.1.4, and interfaces will change before 1.0. Status as of 2026-12-12.
 
 | Area | State |
 |---|---|

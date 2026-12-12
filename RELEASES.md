@@ -6,6 +6,22 @@ GitHub release with the artefact, its SHA-256 digest and the strategy library, a
 at `ghcr.io/bijectivelabs/bijective`. Verify an artefact before installing it with
 [Verify a release before installing it](docs/how_to/verify_a_release.md).
 
+## 0.1.4
+
+Nothing in the event store or the shipped deployment manifest changes from 0.1.3.
+
+- Licensing and supply chain: applied the 15-line Apache-2.0 SPDX header across all 594 open-source
+  files, updated `serde` (`1.0.230`) and `serde_json` (`1.0.157`), and regenerated
+  `THIRD_PARTY_LICENSES.md` and `scripts/ci/licence_attestation.tsv`.
+- Security and testing: `bijective-secrets-broker` now reads salt bytes directly from
+  `/dev/urandom`, resolving CodeQL alerts; `codecov.yml` enforces 80% patch coverage on changed
+  lines; and unit test coverage expanded across `strategy_engine`, `evaluation`, `archive`,
+  `registry`, and `bijective-venue-socket` with inline unit tests moved under `tests/unit/`.
+- Documentation and portal: added domain engine concept pages (`docs/concepts/`), `BENCHMARKING.md`,
+  D2 architecture diagrams, simplified venue status tables (`Venue` and `Status` badges with
+  Hyperliquid and Polymarket marked `Beta`), SEO metadata (`llms.txt`, `robots.txt`, OpenGraph and
+  JSON-LD), and a live repository status badge in the documentation navbar.
+
 ## 0.1.3
 
 Before upgrading: the shipped manifest's data engine now reads its venue profile from

@@ -102,7 +102,7 @@ export default defineConfig({
         url: 'https://docs.bijectivelabs.dev/bijective/',
         codeRepository: 'https://github.com/BijectiveLabs/bijective',
         programmingLanguage: ['Rust', 'Python'],
-        version: '0.1.3',
+        version: '0.1.4',
         license: 'https://opensource.org/licenses/Apache-2.0',
         sameAs: [
           'https://github.com/BijectiveLabs/bijective',
