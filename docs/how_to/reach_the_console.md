@@ -1,6 +1,6 @@
 # Reach the console from another machine
 
-Platform-Version: 0.1.3
+Platform-Version: 0.1.4
 Drill: scripts/verify/console_tls.sh
 Applies-To: an operator who reads or controls a node from a machine other than the node's host
 

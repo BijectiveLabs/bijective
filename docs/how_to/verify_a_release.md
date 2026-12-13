@@ -1,6 +1,6 @@
 # Verify a release before installing it
 
-Platform-Version: 0.1.3
+Platform-Version: 0.1.4
 Drill: scripts/verify/release.sh
 Applies-To: any host, before the first install and before every upgrade
 

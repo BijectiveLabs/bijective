@@ -1,6 +1,6 @@
 # Connect a research agent
 
-Platform-Version: 0.1.3
+Platform-Version: 0.1.4
 Drill: scripts/verify/mcp.sh
 Applies-To: a researcher who wants an AI agent to write, run and judge strategies on a node
 

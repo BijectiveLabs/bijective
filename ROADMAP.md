@@ -1,7 +1,7 @@
 # Roadmap
 
 Priorities change as the platform is built and operated. This page states direction without target
-dates. It reflects the tree as of 2026-11-29.
+dates. It reflects the tree as of 2026-12-12.
 
 ## Built
 

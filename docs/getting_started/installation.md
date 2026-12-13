@@ -70,7 +70,7 @@ it, `gh attestation verify install.sh --repo BijectiveLabs/bijective`. To remove
 The same, by hand:
 
 ```bash
-v=0.1.3
+v=0.1.4
 a=$(uname -m)
 base=https://github.com/BijectiveLabs/bijective/releases/download/v$v
 curl -fsSLO $base/bijective-$v-linux-$a.tar.gz

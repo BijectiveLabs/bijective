@@ -55,7 +55,7 @@ const repoName = 'bijective'
 const repoUrl = `https://github.com/${owner}/${repoName}`
 const cacheKey = `gh-repo-widget:${owner}/${repoName}`
 
-const version = ref('0.1.3')
+const version = ref('0.1.4')
 const stars = ref<number | null>(11)
 const forks = ref<number | null>(2)
 
