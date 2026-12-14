@@ -17,16 +17,6 @@ replay fold the same events to the same state.
 
 </div>
 
-```
-Created -> Submitted -> Accepted -> PartiallyFilled -> Filled
-               |            |              |
-               |            +-> CancelPending -> Canceled
-               +-> Rejected                 |
-               +-> Canceled / Expired       +-> back to Accepted or PartiallyFilled (cancel rejected)
-               +-> NotSent
-               +-> Unknown -> Reconciling -> Accepted | PartiallyFilled | Filled | Rejected | Canceled | Expired
-```
-
 | State | Meaning | May still execute |
 |---|---|---|
 | `Created` | Cleared and recorded, not yet sent | No |

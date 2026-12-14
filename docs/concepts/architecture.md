@@ -17,20 +17,6 @@ can halt trading.
 
 </div>
 
-```
-Market data       (venue adapters -> data engine)
-  |
-Strategy          (strategy engine: produces proposals only)
-  |
-Risk              (control engine: limits, pre-trade check, clearance)
-  |
-Execution         (control engine: order path, budget, settlement)
-  |
-Venue adapter     (venue protocol translation)
-  |
-Venue
-```
-
 The direction is enforced, not documented:
 
 - Execution depends on risk. Risk never depends on execution. Submitting an order requires a

@@ -30,18 +30,6 @@ risk gate, the order path and the record of every decision.
 
 </div>
 
-```
-venue -> adapter -> data engine -> market stream
-                                       |
-                    strategy run (sandboxed) reads the stream, emits proposals
-                                       |
-            control engine: admission -> risk evaluation -> clearance -> intent recorded
-                                       |
-                              adapter submit -> venue answer -> settlement recorded
-                                       |
-                    reconciliation, attribution and the console read the record
-```
-
 ## Where to go next
 
 - [Architecture](architecture.md): the programs and the dependency rules between them.

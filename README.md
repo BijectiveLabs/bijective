@@ -14,7 +14,7 @@
 
 [![Website](https://img.shields.io/badge/WEBSITE-1f6feb?style=for-the-badge)](https://www.bijectivelabs.dev/bijective)
 [![Docs](https://img.shields.io/badge/DOCS-0e8a5f?style=for-the-badge)](https://docs.bijectivelabs.dev/bijective/)
-[![Insight](https://img.shields.io/badge/INSIGHT-7c3aed?style=for-the-badge)](https://www.bijectivelabs.dev/insights)
+[![Blog](https://img.shields.io/badge/BLOG-7c3aed?style=for-the-badge)](https://bijectivelabs.dev/blog)
 
 </div>
 
